@@ -79,6 +79,10 @@ impl Workspace {
         Self::init(Connection::open_in_memory()?)
     }
 
+    pub(crate) fn conn(&self) -> &Connection {
+        &self.conn
+    }
+
     fn init(conn: Connection) -> Result<Self> {
         conn.execute_batch(SCHEMA)?;
         Ok(Self { conn })
@@ -181,7 +185,7 @@ impl Workspace {
             .query_row(&format!("SELECT count(*) FROM {}", quote_ident(name)), [], |row| row.get(0))?)
     }
 
-    fn columns(&self, name: &str) -> Result<Vec<ColumnInfo>> {
+    pub(crate) fn columns(&self, name: &str) -> Result<Vec<ColumnInfo>> {
         let mut stmt = self.conn.prepare(
             "SELECT column_name, data_type FROM information_schema.columns
              WHERE table_schema = 'main' AND table_name = ? ORDER BY ordinal_position",

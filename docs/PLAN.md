@@ -118,7 +118,7 @@ Chosen direction: Lumen (C's structure with A's light and motion). Principles:
 | # | Goal | Done when |
 |---|---|---|
 | M0 | Spike: Tauri 2 + DuckDB (`bundled`) + React builds an `.exe` on Windows via GitHub Actions | Installer runs on a clean Windows VM and queries a CSV |
-| M1 | Ingest + profile + data health panel | Drop a messy CSV, see typed columns and issues |
+| M1 | Ingest + profile + data health + **automatic story** (trend, biggest move and its driver, written up in plain sentences, big animated chart) | Drop a CSV with dates, see what changed and why without asking |
 | M2 | Cleaning recipes with preview/undo/replay | Replace the file, recipe re-applies |
 | M3 | LLM layer + ask pipeline + number check + eval set | ≥80% on eval set with one API model; local model result reported |
 | M4 | Answer cards + charts + motion system | Design direction implemented end to end |

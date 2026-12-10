@@ -15,7 +15,8 @@
   --hero: #1b1a2e;
   --note: #fff4c9;
   --note-ink: #1b1a2e;
-  --glow: rgba(48, 70, 224, 0);
+  --glow: rgba(48, 70, 224, 0.18);
+  --area-top: 0.2;
   --shadow: 0 12px 32px rgba(20, 16, 60, 0.16);
   color-scheme: light;
 }
@@ -36,6 +37,7 @@
   --note: #2e2a1a;
   --note-ink: #fff1c2;
   --glow: rgba(124, 196, 255, 0.55);
+  --area-top: 0.32;
   --shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   color-scheme: dark;
 }
@@ -95,6 +97,7 @@ button {
 
 .shell__glow {
   position: absolute;
+  z-index: 0;
   left: 40%;
   top: -260px;
   width: 820px;
@@ -527,4 +530,200 @@ button {
   .tile--wide {
     grid-column: 1 / -1;
   }
+}
+
+/* Story: the big trend chart and its sentences */
+.story {
+  gap: 6px;
+  padding: 26px 28px 18px;
+  overflow: hidden;
+}
+
+.story__headline {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  max-width: 900px;
+  text-wrap: balance;
+}
+
+.story__headline mark {
+  background: none;
+  color: var(--hot-text);
+}
+
+.story__detail {
+  margin: 4px 0 0;
+  color: var(--mut);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 720px;
+}
+
+.trend {
+  position: relative;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.trend svg {
+  display: block;
+  overflow: visible;
+  cursor: crosshair;
+}
+
+.trend__line {
+  filter: drop-shadow(0 0 8px var(--glow));
+}
+
+.trend__axis {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--mut);
+}
+
+.trend__axis--hot {
+  fill: var(--hot-text);
+}
+
+.trend__value {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  fill: var(--ink);
+}
+
+.trend__value--hot {
+  fill: var(--hot-text);
+  font-weight: 500;
+}
+
+.trend__pill,
+.trend__tip {
+  position: absolute;
+  translate: -50% 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.trend__pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 9px;
+  border-radius: 999px;
+  background: var(--note);
+  color: var(--note-ink);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.trend__pill-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hot);
+}
+
+.trend__tip {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--hero);
+  color: #f4f3fb;
+  font-size: 12px;
+  box-shadow: var(--shadow);
+  z-index: 2;
+}
+
+.trend__tip b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.ring {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+
+.notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.notes li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.notes__mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--chip);
+  color: var(--acc-text);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  translate: 0 4px;
+}
+
+.split-bar {
+  display: flex;
+  height: 40px;
+  border-radius: 12px;
+  overflow: hidden;
+  gap: 3px;
+}
+
+.split-bar > div {
+  background: var(--hot);
+  transform-origin: left;
+  min-width: 4px;
+}
+
+.split-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.split-rows div {
+  display: flex;
+  justify-content: space-between;
+  color: var(--mut);
+}
+
+.split-rows div:first-child {
+  color: var(--ink);
+}
+
+.split-rows b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.split-rows div:first-child b {
+  color: var(--hot-text);
+}
+
+.section-title {
+  margin: 10px 0 -4px 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  grid-column: 1 / -1;
 }

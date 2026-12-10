@@ -4,7 +4,7 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
-use ledger_core::{DatasetInfo, Preview, Profile, Workspace};
+use ledger_core::{DatasetInfo, Insights, Preview, Profile, Workspace};
 use tauri::Manager;
 
 struct AppState {
@@ -61,6 +61,15 @@ async fn profile_dataset(state: tauri::State<'_, AppState>, name: String) -> Res
     with_workspace(state, move |ws| ws.profile(&name)).await
 }
 
+/// The main trend and what stands out in it; `None` when the data has no dates.
+#[tauri::command]
+async fn dataset_insights(
+    state: tauri::State<'_, AppState>,
+    name: String,
+) -> Result<Option<Insights>, String> {
+    with_workspace(state, move |ws| ws.insights(&name)).await
+}
+
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
@@ -75,7 +84,8 @@ pub fn run() {
             list_datasets,
             import_files,
             preview_dataset,
-            profile_dataset
+            profile_dataset,
+            dataset_insights
         ])
         .run(tauri::generate_context!())
         .expect("error while running Ledgerlight");

@@ -1,7 +1,7 @@
 // A stand-in backend for working on the UI in a browser. It serves a small made-up
 // bakery dataset so every screen can be seen without the desktop shell.
 import type { Api } from "./api";
-import type { DatasetInfo, Preview, Profile } from "./types";
+import type { DatasetInfo, Insights, Preview, Profile } from "./types";
 
 const stores = ["Riverside", "Harbor", "Old Town", "Online"];
 const products = ["Sourdough", "Croissant", "Baguette", "Cinnamon bun", "Rye loaf"];
@@ -64,6 +64,51 @@ export const mockApi: Api = {
         { name: "qty", dataType: "BIGINT", min: "1", max: "64", approxUnique: 61, nullPercent: 0 },
         { name: "price", dataType: "DOUBLE", min: "2.8", max: "6.5", approxUnique: 9, nullPercent: 0.17 },
       ],
+    };
+  },
+  async insights(): Promise<Insights> {
+    await wait(250);
+    const values = [48600, 50200, 41200, 47900, 53400, 56100];
+    const series = values.map((value, i) => ({ period: `2026-0${i + 1}-01`, value }));
+    return {
+      dateColumn: "day",
+      measure: { label: "sales", explanation: "price × qty", kind: "money" },
+      grain: "month",
+      series,
+      partialLast: false,
+      first: series[0],
+      last: series[5],
+      overallPercent: 0.1543,
+      biggestDrop: {
+        index: 2,
+        period: "2026-03-01",
+        previousPeriod: "2026-02-01",
+        value: 41200,
+        previousValue: 50200,
+        change: -9000,
+        percent: -0.1793,
+        driver: { column: "store", category: "Riverside", change: -6300, share: 0.7 },
+        breakdown: [
+          { category: "Riverside", change: -6300 },
+          { category: "Harbor", change: -1900 },
+          { category: "Old Town", change: -800 },
+          { category: "Online", change: 0 },
+        ],
+      },
+      biggestRise: {
+        index: 3,
+        period: "2026-04-01",
+        previousPeriod: "2026-03-01",
+        value: 47900,
+        previousValue: 41200,
+        change: 6700,
+        percent: 0.1626,
+        driver: { column: "store", category: "Riverside", change: 5500, share: 0.82 },
+        breakdown: [],
+      },
+      peak: series[5],
+      risingStreak: 3,
+      topCategory: { column: "store", category: "Riverside", value: 103500, share: 0.346 },
     };
   },
   async pickFiles() {

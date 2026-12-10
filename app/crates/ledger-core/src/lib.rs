@@ -6,7 +6,9 @@
 
 mod error;
 mod ident;
+mod insights;
 mod workspace;
 
 pub use error::{Error, Result};
+pub use insights::{CategoryChange, CategoryShare, Driver, Insights, Measure, Move, Point};
 pub use workspace::{ColumnInfo, ColumnProfile, DatasetInfo, Preview, Profile, Workspace};
