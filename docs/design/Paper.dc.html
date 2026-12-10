@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paper and Ink: asking why sales dropped</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E3D7}
+a{color:#2F4BD6}a:hover{color:#1A2E99}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes mark{from{background-size:0% 38%}to{background-size:100% 38%}}
+.rv{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.bar{transform-origin:bottom;transform-box:fill-box;animation:bar .9s cubic-bezier(.2,.8,.2,1) both}
+.hl{background-image:linear-gradient(#F2B48F,#F2B48F);background-repeat:no-repeat;background-position:0 88%;animation:mark .8s ease 1.1s both}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: #F6F2EA; color: #1D1B17; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+  <header style="height: 60px; display: flex; align-items: center; gap: 28px; padding: 0 48px; border-bottom: 1px solid #1D1B17">
+    <div style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 24px; letter-spacing: -0.01em">Ledgerlight</div>
+    <nav aria-label="Workspace" style="display: flex; gap: 4px; font-size: 13px">
+      <a href="#" style="padding: 8px 12px; color: #1D1B17; text-decoration: none; border-bottom: 2px solid #1D1B17">Bakery sales</a>
+      <a href="#" style="padding: 8px 12px; color: #5E584D; text-decoration: none">Monthly review</a>
+      <a href="#" style="padding: 8px 12px; color: #5E584D; text-decoration: none">Store health</a>
+    </nav>
+    <div style="flex: 1"></div>
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5E584D">Claude via API key · data stays local</span>
+  </header>
+  <div style="flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; padding: 28px 48px 24px; min-height: 0">
+    <article style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+      <form class="rv" style="display: flex; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #D8D0C1">
+        <label for="q2" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E584D">You asked</label>
+        <input id="q2" value="Why did sales drop in March?" style="flex: 1; background: transparent; border: 0; outline: none; font: italic 400 20px Fraunces, Georgia, serif; color: #1D1B17">
+        <button type="button" style="height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid #1D1B17; background: #1D1B17; color: #F6F2EA; font: 500 13px Inter, sans-serif; cursor: pointer">Ask again</button>
+      </form>
+      <h1 class="rv" style="animation-delay: .15s; margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 46px; line-height: 1.06; letter-spacing: -0.025em; text-wrap: balance">March slipped 18%, and almost all of it was <span class="hl">one store having a bad week.</span></h1>
+      <p class="rv" style="animation-delay: .3s; margin: 0; font-size: 15px; line-height: 1.6; color: #4A453C; max-width: 640px">Sales fell from $50.2k in February to $41.2k in March. Riverside alone lost $6.3k of that. Every month since has been higher than the one before.</p>
+      <figure class="rv" style="animation-delay: .4s; margin: 6px 0 0; display: flex; flex-direction: column; gap: 8px">
+        <svg viewBox="0 0 760 250" width="100%" role="img" aria-label="Bar chart of monthly sales, January to June. March is the lowest at 41.2 thousand dollars.">
+          <line x1="0" y1="220" x2="760" y2="220" stroke="#1D1B17"></line>
+          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#5E584D" text-anchor="middle">
+            <text x="65" y="240">JAN</text><text x="191" y="240">FEB</text><text x="317" y="240" fill="#B5480F">MAR</text><text x="443" y="240">APR</text><text x="569" y="240">MAY</text><text x="695" y="240">JUN</text>
+          </g>
+          <rect class="bar" style="animation-delay: .5s" x="30" y="74.2" width="70" height="145.8" fill="#CFC6B5"></rect>
+          <rect class="bar" style="animation-delay: .58s" x="156" y="69.4" width="70" height="150.6" fill="#CFC6B5"></rect>
+          <rect class="bar" style="animation-delay: .66s" x="282" y="96.4" width="70" height="123.6" fill="#C4561B"></rect>
+          <rect class="bar" style="animation-delay: .74s" x="408" y="76.3" width="70" height="143.7" fill="#CFC6B5"></rect>
+          <rect class="bar" style="animation-delay: .82s" x="534" y="59.8" width="70" height="160.2" fill="#CFC6B5"></rect>
+          <rect class="bar" style="animation-delay: .9s" x="660" y="51.7" width="70" height="168.3" fill="#2F4BD6"></rect>
+          <g font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle" fill="#1D1B17">
+            <text x="65" y="66">48.6k</text><text x="191" y="61">50.2k</text><text x="317" y="88" fill="#B5480F" font-weight="500">41.2k</text><text x="443" y="68">47.9k</text><text x="569" y="52">53.4k</text><text x="695" y="44" fill="#2F4BD6" font-weight="500">56.1k</text>
+          </g>
+          <path d="M352,104 C380,104 380,20 420,20" fill="none" stroke="#B5480F" stroke-width="1"></path>
+          <text x="426" y="24" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="14" fill="#B5480F">Riverside closed 9 days</text>
+        </svg>
+        <figcaption style="font-size: 12px; color: #5E584D">Monthly sales, all stores. Bars start at zero. Source: Bakery sales 2026.xlsx, 8,412 rows.</figcaption>
+      </figure>
+    </article>
+    <aside style="display: flex; flex-direction: column; gap: 22px; border-left: 1px solid #D8D0C1; padding-left: 28px; min-width: 0">
+      <section class="rv" style="animation-delay: .6s; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E584D">Where the $9.0k went</h2>
+        <p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 17px; line-height: 1.45">Riverside <span style="color: #B5480F">−$6.3k</span>, Harbor −$1.9k, Old Town −$0.8k. Online sales did not change.</p>
+      </section>
+      <section class="rv" style="animation-delay: .75s; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E584D">Margin notes</h2>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: #FFFDF8; border: 1px solid #D8D0C1">
+          <div style="font-size: 12px; color: #5E584D">Priya · on the March bar</div>
+          <div style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.4">“Riverside was shut Mar 4–12 while the oven was repaired.”</div>
+        </div>
+        <label for="n2" style="font-size: 12px; color: #5E584D">Add a note</label>
+        <input id="n2" placeholder="Explain a number for whoever reads next" style="height: 40px; padding: 0 12px; border: 1px solid #BDB3A1; background: transparent; font: 400 13px Inter, sans-serif; color: #1D1B17">
+      </section>
+      <section class="rv" style="animation-delay: .9s; display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E584D">How I got this</h2>
+        <pre style="margin: 0; padding: 12px; background: #EDE7DB; font: 400 11px/1.6 'IBM Plex Mono', monospace; color: #3A362F; white-space: pre-wrap">SELECT month, store,
+  sum(price * qty) AS sales
+FROM bakery_sales
+GROUP BY ALL;</pre>
+      </section>
+      <a href="#" class="rv" style="animation-delay: 1s; font-size: 13px; font-weight: 500">Pin this page to Monthly review →</a>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
