@@ -527,27 +527,27 @@ button {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .tile--wide {
+  .tile--wide,
+  .story-text {
     grid-column: 1 / -1;
   }
 }
 
-/* Story: the big trend chart and its sentences */
-.story {
-  gap: 6px;
-  padding: 26px 28px 18px;
-  overflow: hidden;
+/* Story: the sentences on the left, the big trend chart on the right */
+.story-text {
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 26px;
 }
 
 .story__headline {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(26px, 2.6vw, 36px);
-  line-height: 1.12;
+  font-size: clamp(24px, 2.1vw, 30px);
+  line-height: 1.14;
   letter-spacing: -0.02em;
-  max-width: 900px;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .story__headline mark {
@@ -556,11 +556,23 @@ button {
 }
 
 .story__detail {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--mut);
   font-size: 15px;
   line-height: 1.55;
-  max-width: 720px;
+}
+
+.story__meta {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--mut);
+}
+
+.story-chart {
+  gap: 0;
+  padding: 22px 20px 12px;
+  overflow: hidden;
 }
 
 .trend {

@@ -139,16 +139,24 @@ function Highlighted({ text, marks }: { text: string; marks: string[] }) {
 
 function StoryTile({ insights, story, order }: { insights: Insights; story: Story; order: number }) {
   return (
-    <motion.section className="tile tile--full story" variants={tiles} initial="hidden" animate="shown" custom={order}>
-      <span className="mono-label">
-        What the data says · {insights.measure.label} by {insights.grain}
-      </span>
-      <h2 className="story__headline">
-        <Highlighted text={story.headline.text} marks={story.headline.highlights} />
-      </h2>
-      <p className="story__detail">{story.detail}</p>
-      <TrendChart insights={insights} focus={story.focus} label={`${story.headline.text} ${story.detail}`} />
-    </motion.section>
+    <>
+      <motion.section className="tile story-text" variants={tiles} initial="hidden" animate="shown" custom={order}>
+        <span className="mono-label">What the data says</span>
+        <h2 className="story__headline">
+          <Highlighted text={story.headline.text} marks={story.headline.highlights} />
+        </h2>
+        <p className="story__detail">{story.detail}</p>
+        <span className="story__meta">
+          {insights.measure.label} by {insights.grain} · from “{insights.dateColumn}”
+        </span>
+      </motion.section>
+      <motion.section className="tile tile--wide story-chart" variants={tiles} initial="hidden" animate="shown" custom={order + 0.5}>
+        <span className="mono-label">
+          {insights.measure.label} by {insights.grain}
+        </span>
+        <TrendChart insights={insights} focus={story.focus} label={`${story.headline.text} ${story.detail}`} />
+      </motion.section>
+    </>
   );
 }
 
