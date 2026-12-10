@@ -57,6 +57,8 @@ npm run tauri dev      # desktop app with hot reload
 npm run tauri build    # installer in app/target/release/bundle/
 npm run dev            # UI only, in a browser, with sample data
 cargo test -p ledger-core
+# import files into a workspace without the UI (e.g. for a demo)
+cargo run -p ledger-core --example seed -- <workspace.duckdb> <file.csv>
 ```
 
 The first Rust build compiles DuckDB from source and takes several minutes; later builds are fast.
