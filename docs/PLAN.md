@@ -101,7 +101,7 @@ up and to share by hand, which is the first step towards collaboration.
 
 ## 4. UI and motion principles
 
-Three visual directions are on the design canvas (A Darkroom, B Paper & Ink, C Soft Instrument). Whichever we pick:
+Chosen direction: Lumen (C's structure with A's light and motion). Principles:
 - **Words first, chart second.** The answer is a sentence a 12-year-old can read; highlighted numbers are clickable and
   point to the part of the chart they come from.
 - **One orchestrated reveal per answer**: question settles → sentence appears → chart draws → breakdown grows → notes
@@ -133,8 +133,9 @@ database/Google Sheets connectors, plugin system around D (Metabase/Superset) on
 Move the existing `frontend/` and `backend/` into `legacy/` when M0 starts, so the history stays but the repo
 reflects the new app. Reused ideas: the chart-suggestion prompt, the column summary logic, the chart-type set.
 
-## 7. Decisions needed
+## 7. Decisions
 
-1. Design direction: A, B, C, or a mix.
-2. Name: keep "Ledgerlight" or choose another.
-3. Confirm Rust/Tauri (vs Java), and moving v1 to `legacy/`.
+1. Design direction: **Lumen**, a mix of C (tiles, chunky type, sticky notes, ask dock) with A (glow, mono labels,
+   drawn line chart, dark theme). One component set with light and dark token sets. Mockups: `docs/design/Lumen*.dc.html`.
+2. Name: "Ledgerlight" (working name, still open).
+3. Rust + Tauri 2 confirmed; v1 moved to `legacy/`. M0 started.

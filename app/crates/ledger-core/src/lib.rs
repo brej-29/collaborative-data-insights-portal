@@ -1,0 +1,12 @@
+//! Ledgerlight's data engine.
+//!
+//! A [`Workspace`] wraps one DuckDB database file. Datasets are imported into it as
+//! tables, and everything the app shows (previews, profiles, answers) is computed here,
+//! on the user's machine.
+
+mod error;
+mod ident;
+mod workspace;
+
+pub use error::{Error, Result};
+pub use workspace::{ColumnInfo, ColumnProfile, DatasetInfo, Preview, Profile, Workspace};

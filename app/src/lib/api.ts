@@ -1,0 +1,49 @@
+import type { DatasetInfo, ImportResult, Preview, Profile } from "./types";
+import { mockApi } from "./mock";
+
+/** True inside the desktop app; false in a plain browser (`npm run dev`), where a mock backend is used. */
+export const inDesktop = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+
+async function call<T>(cmd: string, args?: Record<string, unknown>): Promise<T> {
+  const { invoke } = await import("@tauri-apps/api/core");
+  return invoke<T>(cmd, args);
+}
+
+export interface Api {
+  listDatasets(): Promise<DatasetInfo[]>;
+  importFiles(paths: string[]): Promise<ImportResult[]>;
+  preview(name: string, limit?: number): Promise<Preview>;
+  profile(name: string): Promise<Profile>;
+  pickFiles(): Promise<string[]>;
+  onFileDrop(handlers: { over: (on: boolean) => void; drop: (paths: string[]) => void }): Promise<() => void>;
+}
+
+const desktopApi: Api = {
+  listDatasets: () => call("list_datasets"),
+  importFiles: (paths) => call("import_files", { paths }),
+  preview: (name, limit) => call("preview_dataset", { name, limit }),
+  profile: (name) => call("profile_dataset", { name }),
+  async pickFiles() {
+    const { open } = await import("@tauri-apps/plugin-dialog");
+    const picked = await open({
+      multiple: true,
+      filters: [{ name: "Spreadsheets", extensions: ["csv", "tsv", "txt"] }],
+    });
+    if (!picked) return [];
+    return Array.isArray(picked) ? picked : [picked];
+  },
+  async onFileDrop({ over, drop }) {
+    const { getCurrentWebview } = await import("@tauri-apps/api/webview");
+    return getCurrentWebview().onDragDropEvent((event) => {
+      const p = event.payload;
+      if (p.type === "enter" || p.type === "over") over(true);
+      else if (p.type === "leave") over(false);
+      else if (p.type === "drop") {
+        over(false);
+        drop(p.paths);
+      }
+    });
+  },
+};
+
+export const api: Api = inDesktop ? desktopApi : mockApi;
