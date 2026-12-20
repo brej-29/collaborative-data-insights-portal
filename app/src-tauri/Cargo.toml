@@ -1,0 +1,20 @@
+[package]
+name = "ledgerlight"
+description = "Ask your spreadsheet questions, get answers you can read"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "ledgerlight_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+ledger-core = { path = "../crates/ledger-core" }
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"

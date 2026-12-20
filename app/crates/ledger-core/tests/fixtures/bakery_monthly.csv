@@ -1,0 +1,97 @@
+day,store,product,qty,price
+2026-01-02,Riverside,Sourdough,875,5.00
+2026-01-09,Riverside,Croissant,875,5.00
+2026-01-16,Riverside,Baguette,875,5.00
+2026-01-23,Riverside,Cinnamon bun,875,5.00
+2026-01-02,Harbor,Sourdough,740,5.00
+2026-01-09,Harbor,Croissant,740,5.00
+2026-01-16,Harbor,Baguette,740,5.00
+2026-01-23,Harbor,Cinnamon bun,740,5.00
+2026-01-02,Old Town,Sourdough,440,5.00
+2026-01-09,Old Town,Croissant,440,5.00
+2026-01-16,Old Town,Baguette,440,5.00
+2026-01-23,Old Town,Cinnamon bun,440,5.00
+2026-01-02,Online,Sourdough,375,5.00
+2026-01-09,Online,Croissant,375,5.00
+2026-01-16,Online,Baguette,375,5.00
+2026-01-23,Online,Cinnamon bun,375,5.00
+2026-02-02,Riverside,Sourdough,900,5.00
+2026-02-09,Riverside,Croissant,900,5.00
+2026-02-16,Riverside,Baguette,900,5.00
+2026-02-23,Riverside,Cinnamon bun,900,5.00
+2026-02-02,Harbor,Sourdough,760,5.00
+2026-02-09,Harbor,Croissant,760,5.00
+2026-02-16,Harbor,Baguette,760,5.00
+2026-02-23,Harbor,Cinnamon bun,760,5.00
+2026-02-02,Old Town,Sourdough,450,5.00
+2026-02-09,Old Town,Croissant,450,5.00
+2026-02-16,Old Town,Baguette,450,5.00
+2026-02-23,Old Town,Cinnamon bun,450,5.00
+2026-02-02,Online,Sourdough,400,5.00
+2026-02-09,Online,Croissant,400,5.00
+2026-02-16,Online,Baguette,400,5.00
+2026-02-23,Online,Cinnamon bun,400,5.00
+2026-03-02,Riverside,Sourdough,585,5.00
+2026-03-09,Riverside,Croissant,585,5.00
+2026-03-16,Riverside,Baguette,585,5.00
+2026-03-23,Riverside,Cinnamon bun,585,5.00
+2026-03-02,Harbor,Sourdough,665,5.00
+2026-03-09,Harbor,Croissant,665,5.00
+2026-03-16,Harbor,Baguette,665,5.00
+2026-03-23,Harbor,Cinnamon bun,665,5.00
+2026-03-02,Old Town,Sourdough,410,5.00
+2026-03-09,Old Town,Croissant,410,5.00
+2026-03-16,Old Town,Baguette,410,5.00
+2026-03-23,Old Town,Cinnamon bun,410,5.00
+2026-03-02,Online,Sourdough,400,5.00
+2026-03-09,Online,Croissant,400,5.00
+2026-03-16,Online,Baguette,400,5.00
+2026-03-23,Online,Cinnamon bun,400,5.00
+2026-04-02,Riverside,Sourdough,860,5.00
+2026-04-09,Riverside,Croissant,860,5.00
+2026-04-16,Riverside,Baguette,860,5.00
+2026-04-23,Riverside,Cinnamon bun,860,5.00
+2026-04-02,Harbor,Sourdough,730,5.00
+2026-04-09,Harbor,Croissant,730,5.00
+2026-04-16,Harbor,Baguette,730,5.00
+2026-04-23,Harbor,Cinnamon bun,730,5.00
+2026-04-02,Old Town,Sourdough,430,5.00
+2026-04-09,Old Town,Croissant,430,5.00
+2026-04-16,Old Town,Baguette,430,5.00
+2026-04-23,Old Town,Cinnamon bun,430,5.00
+2026-04-02,Online,Sourdough,375,5.00
+2026-04-09,Online,Croissant,375,5.00
+2026-04-16,Online,Baguette,375,5.00
+2026-04-23,Online,Cinnamon bun,375,5.00
+2026-05-02,Riverside,Sourdough,950,5.00
+2026-05-09,Riverside,Croissant,950,5.00
+2026-05-16,Riverside,Baguette,950,5.00
+2026-05-23,Riverside,Cinnamon bun,950,5.00
+2026-05-02,Harbor,Sourdough,810,5.00
+2026-05-09,Harbor,Croissant,810,5.00
+2026-05-16,Harbor,Baguette,810,5.00
+2026-05-23,Harbor,Cinnamon bun,810,5.00
+2026-05-02,Old Town,Sourdough,480,5.00
+2026-05-09,Old Town,Croissant,480,5.00
+2026-05-16,Old Town,Baguette,480,5.00
+2026-05-23,Old Town,Cinnamon bun,480,5.00
+2026-05-02,Online,Sourdough,430,5.00
+2026-05-09,Online,Croissant,430,5.00
+2026-05-16,Online,Baguette,430,5.00
+2026-05-23,Online,Cinnamon bun,430,5.00
+2026-06-02,Riverside,Sourdough,1005,5.00
+2026-06-09,Riverside,Croissant,1005,5.00
+2026-06-16,Riverside,Baguette,1005,5.00
+2026-06-23,Riverside,Cinnamon bun,1005,5.00
+2026-06-02,Harbor,Sourdough,850,5.00
+2026-06-09,Harbor,Croissant,850,5.00
+2026-06-16,Harbor,Baguette,850,5.00
+2026-06-23,Harbor,Cinnamon bun,850,5.00
+2026-06-02,Old Town,Sourdough,505,5.00
+2026-06-09,Old Town,Croissant,505,5.00
+2026-06-16,Old Town,Baguette,505,5.00
+2026-06-23,Old Town,Cinnamon bun,505,5.00
+2026-06-02,Online,Sourdough,445,5.00
+2026-06-09,Online,Croissant,445,5.00
+2026-06-16,Online,Baguette,445,5.00
+2026-06-23,Online,Cinnamon bun,445,5.00
