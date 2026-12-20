@@ -1,5 +1,7 @@
 # Ledgerlight: rebuild plan
 
+> **Superseded where they differ by [PRODUCT_PLAN.md](PRODUCT_PLAN.md) (draft, 2026-12-20).**
+
 Date: 2026-12-10. Working name "Ledgerlight" (rename freely). Builds on [RESEARCH.md](RESEARCH.md).
 
 ## 1. What we are building
