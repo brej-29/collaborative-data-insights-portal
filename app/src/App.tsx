@@ -21,6 +21,7 @@ export function App() {
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [removing, setRemoving] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -71,6 +72,18 @@ export function App() {
     };
   }, [importPaths]);
 
+  async function remove(name: string) {
+    setRemoving(false);
+    try {
+      await api.removeDataset(name);
+      const list = await api.listDatasets();
+      setDatasets(list);
+      setSelected(list.length ? list[list.length - 1].name : null);
+    } catch (e) {
+      setToast(`Could not remove it: ${String(e)}`);
+    }
+  }
+
   const pick = async () => importPaths(await api.pickFiles());
   const current = datasets?.find((d) => d.name === selected) ?? null;
 
@@ -93,7 +106,10 @@ export function App() {
                     <span className="visually-hidden">Dataset</span>
                     <select
                       value={current.name}
-                      onChange={(e) => setSelected(e.target.value)}
+                      onChange={(e) => {
+                        setSelected(e.target.value);
+                        setRemoving(false);
+                      }}
                       style={{ border: 0, background: "transparent", color: "inherit", font: "inherit" }}
                     >
                       {datasets.map((d) => (
@@ -107,6 +123,21 @@ export function App() {
                 <button className="chip chip--outline chip--button" onClick={pick} disabled={busy}>
                   <PlusIcon /> {busy ? "Reading…" : "Add data"}
                 </button>
+                {removing ? (
+                  <span className="chip chip--outline" role="group" aria-label="Remove this data?">
+                    Remove from Ledgerlight? Your file stays.
+                    <button className="link-btn" onClick={() => remove(current.name)}>
+                      Remove
+                    </button>
+                    <button className="link-btn" onClick={() => setRemoving(false)} autoFocus>
+                      Keep
+                    </button>
+                  </span>
+                ) : (
+                  <button className="chip chip--outline chip--button" onClick={() => setRemoving(true)} disabled={busy}>
+                    Remove
+                  </button>
+                )}
                 {!inDesktop && <span className="chip">Browser preview · sample data</span>}
               </header>
               <DatasetView dataset={current} />

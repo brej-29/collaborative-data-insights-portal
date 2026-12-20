@@ -1,4 +1,4 @@
-// Mirrors the serde types in crates/ledger-core/src/workspace.rs.
+// Mirrors the serde types in crates/ledger-core.
 
 export interface DatasetInfo {
   name: string;
@@ -92,4 +92,83 @@ export interface Insights {
   peak: Point | null;
   risingStreak: number;
   topCategory: CategoryShare | null;
+}
+
+export interface Unreadable {
+  column: string;
+  cells: number;
+  examples: string[];
+}
+
+export interface ImportReport {
+  headerRow: number;
+  titleRows: number;
+  totalRows: number;
+  unreadable: Unreadable[];
+  sheet: string | null;
+  otherSheets: string[];
+}
+
+export type MeasureChoice =
+  | { type: "sum"; column: string }
+  | { type: "product"; price: string; quantity: string }
+  | { type: "average"; column: string }
+  | { type: "count" };
+
+/** What the columns mean and which rows count. Chosen by the owner, applied on reading. */
+export interface Meaning {
+  dateColumn: string | null;
+  dayFirst: boolean;
+  measure: MeasureChoice;
+  categories: string[];
+  personal: string[];
+  statusColumn: string | null;
+  excludedValues: string[];
+  removeDuplicates: boolean;
+}
+
+export interface ValueCount {
+  value: string;
+  rows: number;
+}
+
+export interface Check {
+  meaning: Meaning;
+  confirmed: boolean;
+  reused: boolean;
+  dateOptions: string[];
+  amountOptions: string[];
+  categoryOptions: string[];
+  statusValues: ValueCount[];
+  dateAmbiguous: boolean;
+  duplicateRows: number;
+  rowsTotal: number;
+  rowsUsed: number;
+  report: ImportReport;
+}
+
+export interface Effect {
+  now: number;
+  typical: number;
+  contribution: number;
+}
+
+export interface Note {
+  grain: "week" | "month";
+  period: string;
+  periodEnd: string;
+  value: number;
+  previous: number | null;
+  typical: number | null;
+  typicalPeriods: number;
+  versusTypical: number | null;
+  unusual: boolean;
+  volume: Effect | null;
+  average: Effect | null;
+  drivers: CategoryChange[];
+  driverColumn: string | null;
+  closedBefore: string[];
+  ignoredPartial: string | null;
+  blankMeasureRows: number;
+  rowsUsed: number;
 }

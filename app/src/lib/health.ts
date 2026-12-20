@@ -13,7 +13,7 @@ export function healthIssues(profile: Profile): HealthIssue[] {
     const n = profile.duplicateRows;
     issues.push({
       id: "dupes",
-      text: `${formatWhole(n)} ${n === 1 ? "row appears" : "rows appear"} twice. Totals will be too high until ${n === 1 ? "it is" : "they are"} removed.`,
+      text: `${formatWhole(n)} ${n === 1 ? "row appears" : "rows appear"} twice. If ${n === 1 ? "that is a mistake" : "those are mistakes"}, totals are too high.`,
     });
   }
   for (const col of profile.columns) {

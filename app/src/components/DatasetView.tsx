@@ -3,8 +3,10 @@ import { Fragment, useEffect, useState } from "react";
 import { api } from "../lib/api";
 import { formatCompact, formatWhole, friendlyType } from "../lib/format";
 import { healthIssues } from "../lib/health";
+import { buildNote, howIGotThis, type NoteText } from "../lib/note";
 import { amount, buildStory, percent, periodName, signedAmount, type Story } from "../lib/story";
-import type { DatasetInfo, Insights, Move, Preview, Profile } from "../lib/types";
+import type { Check, DatasetInfo, Insights, Move, Note, Preview, Profile } from "../lib/types";
+import { CheckPanel } from "./CheckPanel";
 import { CountUp } from "./CountUp";
 import { TrendChart } from "./TrendChart";
 
@@ -24,35 +26,68 @@ interface Loaded {
   preview: Preview;
   profile: Profile;
   insights: Insights | null;
+  note: Note | null;
+  check: Check;
 }
 
 export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
   const [data, setData] = useState<Loaded | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     let live = true;
     setData(null);
     setError(null);
-    Promise.all([api.preview(dataset.name, 100), api.profile(dataset.name), api.insights(dataset.name)])
-      .then(([preview, profile, insights]) => live && setData({ preview, profile, insights }))
+    setEditing(false);
+    Promise.all([
+      api.preview(dataset.name, 100),
+      api.profile(dataset.name),
+      api.insights(dataset.name),
+      api.note(dataset.name),
+      api.check(dataset.name),
+    ])
+      .then(([preview, profile, insights, note, check]) => live && setData({ preview, profile, insights, note, check }))
       .catch((e) => live && setError(String(e)));
     return () => {
       live = false;
     };
-  }, [dataset.name]);
+  }, [dataset.name, version]);
 
   if (error) return <p role="alert">Could not read this dataset: {error}</p>;
   if (!data) return <p className="muted">Reading {dataset.label}…</p>;
 
-  const { preview, profile, insights } = data;
+  const { preview, profile, insights, note, check } = data;
+  if (editing || !(check.confirmed || check.reused)) {
+    return (
+      <CheckPanel
+        dataset={dataset}
+        initial={check}
+        onDone={() => setVersion((v) => v + 1)}
+        onCancel={editing ? () => setEditing(false) : undefined}
+      />
+    );
+  }
   const story = insights ? buildStory(insights) : null;
   let n = 0;
 
   return (
     <div className="grid" key={dataset.name}>
+      <div className="meaning-bar">
+        <span className="muted">
+          {check.reused
+            ? "I used the same choices as your last file with these columns."
+            : `Using ${formatWhole(check.rowsUsed)} of ${formatWhole(check.rowsTotal)} rows.`}
+        </span>
+        <button className="chip chip--outline chip--button" onClick={() => setEditing(true)}>
+          Change what this means
+        </button>
+      </div>
+      {note && <NoteTile note={note} check={check} order={n++} />}
       {insights && story ? (
         <>
+          {note && <h2 className="section-title">The longer view</h2>}
           <StoryTile insights={insights} story={story} order={n++} />
           <MoveTile insights={insights} focus={story.focus} order={n++} />
           {story.focus && story.focus.breakdown.length > 1 && (
@@ -69,8 +104,8 @@ export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
       ) : (
         <motion.section className="tile tile--full" variants={tiles} initial="hidden" animate="shown" custom={n++}>
           <span className="mono-label">What the data says</span>
-          <h2>No dates in this file, so there is no trend to show yet.</h2>
-          <span className="muted">When a file has a date column, Ledgerlight draws how things changed over time here.</span>
+          <h2>{check.meaning.dateColumn ? "There is not enough history to show a trend yet." : "No date column is chosen, so there is no trend to show."}</h2>
+          <span className="muted">Ledgerlight needs a date on each row, and a few weeks or months of them.</span>
         </motion.section>
       )}
 
@@ -134,6 +169,49 @@ function Highlighted({ text, marks }: { text: string; marks: string[] }) {
     <>
       {parts.map((p, i) => (marks.includes(p) ? <mark key={i}>{p}</mark> : <Fragment key={i}>{p}</Fragment>))}
     </>
+  );
+}
+
+function NoteTile({ note, check, order }: { note: Note; check: Check; order: number }) {
+  const text = buildNote(note, check.meaning.measure);
+  const working = howIGotThis(note, check);
+  const [copied, setCopied] = useState(false);
+  async function copy(t: NoteText) {
+    await navigator.clipboard.writeText([t.headline, ...t.details, ...t.asides, working].join("\n"));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+  return (
+    <motion.section className="tile tile--full note" variants={tiles} initial="hidden" animate="shown" custom={order}>
+      <div className="note__top">
+        <span className="mono-label">Latest full {note.grain}</span>
+        <button className="chip chip--outline chip--button" onClick={() => copy(text)}>
+          {copied ? "Copied" : "Copy note"}
+        </button>
+      </div>
+      <h2 className="story__headline">
+        <Highlighted text={text.headline} marks={text.marks} />
+      </h2>
+      {text.details.map((d) => (
+        <p className="story__detail" key={d}>
+          {d}
+        </p>
+      ))}
+      {text.asides.length > 0 && (
+        <ul className="health">
+          {text.asides.map((a) => (
+            <li key={a}>
+              <span className="dot" aria-hidden="true" />
+              <span>{a}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <details className="note__how">
+        <summary>How I got this</summary>
+        <p>{working}</p>
+      </details>
+    </motion.section>
   );
 }
 
@@ -281,7 +359,7 @@ function HealthTile({ profile, order }: { profile: Profile; order: number }) {
         </ul>
       )}
       <span className="muted" style={{ fontSize: 12, marginTop: "auto" }}>
-        One-click fixes arrive in the next update.
+        These describe the whole file, before your choices about what to leave out.
       </span>
     </motion.section>
   );

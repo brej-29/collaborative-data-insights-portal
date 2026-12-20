@@ -739,3 +739,142 @@ button {
   font-size: 18px;
   grid-column: 1 / -1;
 }
+
+/* The note and the check screen */
+.meaning-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.note__top,
+.check__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.note .story__headline,
+.note .story__detail {
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.note .story__detail {
+  max-width: 68ch;
+}
+
+.note__how summary {
+  cursor: pointer;
+  color: var(--acc-text);
+  width: fit-content;
+}
+
+.note__how p {
+  color: var(--mut);
+  max-width: 72ch;
+  margin: 8px 0 0;
+}
+
+.check {
+  max-width: 820px;
+  margin: 0 auto;
+  gap: 22px;
+}
+
+.check__row {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 8px 24px;
+  align-items: start;
+}
+
+.check__row > span,
+.check__row > legend {
+  font-weight: 600;
+  padding: 0;
+}
+
+/* A legend ignores grid placement unless it floats. */
+.check__row > legend {
+  float: left;
+  width: 100%;
+}
+
+.check small {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.check select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--mut);
+  border-radius: 12px;
+  background: var(--tile);
+  color: var(--ink);
+  font: inherit;
+}
+
+.check__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--acc);
+  background: var(--chip);
+}
+
+.choice input {
+  accent-color: var(--acc);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.choice small {
+  display: inline;
+  margin-left: 4px;
+}
+
+.check__foot {
+  flex-wrap: wrap;
+}
+
+.check__foot [role="status"] {
+  flex: 1;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  padding: 4px 6px;
+  color: var(--acc-text);
+  font-weight: 600;
+  cursor: pointer;
+}

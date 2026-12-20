@@ -1,7 +1,7 @@
 // A stand-in backend for working on the UI in a browser. It serves a small made-up
 // bakery dataset so every screen can be seen without the desktop shell.
 import type { Api } from "./api";
-import type { DatasetInfo, Insights, Preview, Profile } from "./types";
+import type { Check, DatasetInfo, Insights, Meaning, Note, Preview, Profile } from "./types";
 
 const stores = ["Riverside", "Harbor", "Old Town", "Online"];
 const products = ["Sourdough", "Croissant", "Baguette", "Cinnamon bun", "Rye loaf"];
@@ -26,6 +26,38 @@ const bakery: DatasetInfo = {
 };
 
 let datasets: DatasetInfo[] = [];
+let confirmed = false;
+let meaning: Meaning = {
+  dateColumn: "day",
+  dayFirst: true,
+  measure: { type: "product", price: "price", quantity: "qty" },
+  categories: ["store", "product"],
+  personal: ["customer_name"],
+  statusColumn: "status",
+  excludedValues: ["Refunded"],
+  removeDuplicates: false,
+};
+const checkOf = (m: Meaning): Check => ({
+  meaning: m,
+  confirmed,
+  reused: false,
+  dateOptions: ["day"],
+  amountOptions: ["qty", "price"],
+  categoryOptions: ["store", "product"],
+  statusValues: m.statusColumn === "status" ? [{ value: "Paid", rows: 8371 }, { value: "Refunded", rows: 41 }] : [],
+  dateAmbiguous: true,
+  duplicateRows: 6,
+  rowsTotal: bakery.rows,
+  rowsUsed: bakery.rows - (m.excludedValues.includes("Refunded") ? 41 : 0) - (m.excludedValues.includes("Paid") ? 8371 : 0) - (m.removeDuplicates ? 6 : 0),
+  report: {
+    headerRow: 4,
+    titleRows: 3,
+    totalRows: 1,
+    unreadable: [{ column: "price", cells: 2, examples: ["ERROR"] }],
+    sheet: null,
+    otherSheets: [],
+  },
+});
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export const mockApi: Api = {
@@ -36,6 +68,7 @@ export const mockApi: Api = {
   async importFiles(paths) {
     await wait(700);
     datasets = [bakery];
+    confirmed = false;
     return paths.map(() => ({ Ok: bakery }));
   },
   async preview(): Promise<Preview> {
@@ -110,6 +143,49 @@ export const mockApi: Api = {
       risingStreak: 3,
       topCategory: { column: "store", category: "Riverside", value: 103500, share: 0.346 },
     };
+  },
+  async check() {
+    await wait(100);
+    return checkOf(meaning);
+  },
+  async tryMeaning(_name, m) {
+    await wait(60);
+    return checkOf(m);
+  },
+  async confirmMeaning(_name, m) {
+    await wait(200);
+    confirmed = true;
+    meaning = m;
+    return checkOf(m);
+  },
+  async note(): Promise<Note> {
+    await wait(150);
+    return {
+      grain: "week",
+      period: "2026-06-15",
+      periodEnd: "2026-06-21",
+      value: 11400,
+      previous: 13100,
+      typical: 12950,
+      typicalPeriods: 8,
+      versusTypical: -0.1197,
+      unusual: true,
+      volume: { now: 58, typical: 70, contribution: -2220 },
+      average: { now: 196.6, typical: 185, contribution: 670 },
+      drivers: [
+        { category: "Riverside", change: -1310 },
+        { category: "Harbor", change: -420 },
+        { category: "Old Town", change: 180 },
+      ],
+      driverColumn: "store",
+      closedBefore: ["2026-05-04"],
+      ignoredPartial: "2026-06-22",
+      blankMeasureRows: 2,
+      rowsUsed: 58,
+    };
+  },
+  async removeDataset() {
+    datasets = [];
   },
   async pickFiles() {
     return ["Bakery sales 2026.csv"];
