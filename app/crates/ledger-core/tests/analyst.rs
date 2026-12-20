@@ -220,6 +220,12 @@ fn unclear_day_month_order_is_asked_about() {
 // ---------- meaning ----------
 
 #[test]
+fn a_total_of_things_is_not_money() {
+    let ws = load("date,total_of_special_requests\n2026-01-01,2\n2026-01-02,1\n");
+    assert_eq!(ws.check("t").unwrap().meaning.measure, MeasureChoice::Count);
+}
+
+#[test]
 fn headings_are_understood_as_whole_words() {
     let ws = load("InvoiceDate,CustomerID,coffee_name,UnitPrice,Quantity,State\n2026-01-01,7,Latte,2.5,2,TN\n2026-01-02,8,Mocha,3.5,1,KL\n");
     let m = ws.check("t").unwrap().meaning;
@@ -451,4 +457,53 @@ fn workspaces_from_version_0_1_still_open() {
     ws.confirm("sales", &Meaning { remove_duplicates: true, ..c.meaning }).unwrap();
     assert_eq!(ws.note("sales").unwrap().unwrap().value, 70.0);
     ws.remove_dataset("sales").unwrap();
+}
+
+// ---------- everyday mess found in review ----------
+
+/// Six full weeks from Monday 5 January 2026, one sale of 10 a day, then whatever is added.
+fn steady(extra: &str) -> Workspace {
+    let mut text = String::from("date,branch,amount\n");
+    for i in 0..42 {
+        let (m, d) = if i < 27 { (1, 5 + i) } else { (2, i - 26) };
+        text.push_str(&format!("2026-{m:02}-{d:02},{},10\n", if i % 2 == 0 { "North" } else { "South" }));
+    }
+    load(&(text + extra))
+}
+
+#[test]
+fn rows_dated_after_today_do_not_count_yet() {
+    let ws = steady("2962-01-03,North,10\n2962-03-04,North,10\n");
+    let n = ws.note("t").unwrap().unwrap();
+    assert_eq!((n.period.as_str(), n.value, n.later, n.ignored_partial), ("2026-02-09", 70.0, None, None));
+    assert_eq!(ws.check("t").unwrap().future_rows, 2);
+    assert_eq!(ws.insights("t").unwrap().unwrap().series.last().unwrap().period, "2026-02-09");
+}
+
+#[test]
+fn a_stray_later_date_does_not_make_an_empty_week_the_latest() {
+    let n = steady("2026-05-06,North,10\n").note("t").unwrap().unwrap();
+    assert_eq!((n.period.as_str(), n.value, n.later), ("2026-02-09", 70.0, None));
+    assert_eq!(n.ignored_partial.as_deref(), Some("2026-05-04"), "the stray week is named");
+}
+
+#[test]
+fn spaces_around_a_name_do_not_make_a_new_category() {
+    let ws = steady("2026-02-15, North ,10\n");
+    let n = ws.note("t").unwrap().unwrap();
+    let names: Vec<_> = n.breakdowns[0].parts.iter().map(|p| p.category.clone()).collect();
+    assert_eq!(names.len(), 2, "{names:?}");
+    let m = Meaning { remove_duplicates: true, ..ws.check("t").unwrap().meaning };
+    ws.confirm("t", &m).unwrap();
+    assert_eq!(ws.note("t").unwrap().unwrap().breakdowns[0].parts.len(), 2);
+}
+
+#[test]
+fn a_file_imported_again_can_be_told_apart() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("sales.csv");
+    std::fs::write(&path, "date,amount\n2026-01-01,5\n").unwrap();
+    let ws = Workspace::open_in_memory().unwrap();
+    let labels: Vec<_> = (0..3).map(|_| ws.import_file(&path).unwrap().label).collect();
+    assert_eq!(labels, ["sales.csv", "sales.csv (2)", "sales.csv (3)"]);
 }

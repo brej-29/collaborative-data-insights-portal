@@ -59,9 +59,10 @@ test("spans across months and whole months", () => {
 
 test("the working and the import report name what was left out", () => {
   const check = {
-    meaning: { dateColumn: "visit_date", measure: fee }, rowsTotal: 100, rowsUsed: 93,
+    meaning: { dateColumn: "visit_date", measure: fee }, rowsTotal: 100, rowsUsed: 93, futureRows: 3,
     report: { headerRow: 5, titleRows: 4, totalRows: 1, unreadable: [{ column: "fee_paid", cells: 2, examples: ["ERROR"] }], sheet: "May", otherSheets: ["June"] },
   } as unknown as Check;
   assert.match(howIGotThis(base, check), /added up “fee_paid” for 40 rows dated 15 to 21 Jun.*average of the 8 full weeks.*7 rows were left out/);
-  assert.equal(reportLines(check).length, 4);
+  assert.equal(reportLines(check).length, 5);
+  assert.ok(reportLines(check).includes("3 rows are dated after today, so they do not count yet."));
 });

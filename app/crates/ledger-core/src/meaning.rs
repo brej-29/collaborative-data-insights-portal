@@ -48,6 +48,8 @@ pub struct Check {
     pub status_values: Vec<ValueCount>,
     pub date_ambiguous: bool,
     pub duplicate_rows: i64,
+    /// Rows dated after today, such as bookings to come. They are kept but not counted.
+    pub future_rows: i64,
     pub rows_total: i64,
     pub rows_used: i64,
     pub report: ImportReport,
@@ -165,6 +167,8 @@ fn propose_measure(numbers: &[String]) -> MeasureChoice {
                 has_word(c, list)
                     && !is_identifier(c)
                     && !has_word(c, &["tax", "gst", "vat", "discount", "balance", "due", "tip"])
+                    // "total of special requests" is a count of something, not money.
+                    && !(has_word(c, &["total"]) && has_word(c, &["of"]))
             })
             .cloned()
     };
@@ -263,7 +267,7 @@ impl Schema {
                         ),
                         "DOUBLE" => amount_sql(&v),
                         "BIGINT" => format!("try_cast({v} AS BIGINT)"),
-                        _ => c.clone(),
+                        _ => v,
                     };
                     format!("{expr} AS {c}")
                 })
@@ -496,7 +500,10 @@ impl Workspace {
     pub(crate) fn analysis(&self, name: &str) -> Result<(Meaning, String)> {
         let schema = self.schema(name)?;
         let (m, ..) = self.resolve(name, &schema)?;
-        let source = schema.source(name, &m);
+        let mut source = schema.source(name, &m);
+        if let Some(d) = &m.date_column {
+            source = format!("(SELECT * FROM {source} WHERE NOT coalesce({}, false))", in_future(d));
+        }
         Ok((m, source))
     }
 
@@ -538,6 +545,14 @@ impl Workspace {
         let (rows_total,distinct,rows_used):(i64,i64,i64) = self.conn().query_row(&format!("SELECT
             (SELECT count(*) FROM {original}), (SELECT count(*) FROM (SELECT DISTINCT * FROM {original})), (SELECT count(*) FROM {source})"),
             [],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?)))?;
+        let future_rows = match &meaning.date_column {
+            Some(d) => self.conn().query_row(
+                &format!("SELECT count(*) FROM {source} WHERE {}", in_future(d)),
+                [],
+                |r| r.get(0),
+            )?,
+            None => 0,
+        };
         let status_values = self.status_values(name, meaning.status_column.as_deref())?;
         let date_ambiguous = meaning
             .date_column
@@ -580,6 +595,7 @@ impl Workspace {
             status_values,
             date_ambiguous,
             duplicate_rows: rows_total - distinct,
+            future_rows,
             rows_total,
             rows_used,
             report: ImportReport {
@@ -606,6 +622,11 @@ impl Workspace {
         }
         Ok(tx.commit()?)
     }
+}
+
+/// A booking to come, or a mistyped year. One day of slack, because the engine's clock is UTC.
+fn in_future(date: &str) -> String {
+    format!("{}::DATE - 1 > current_date", quote_ident(date))
 }
 
 fn shape(schema: &Schema) -> String {

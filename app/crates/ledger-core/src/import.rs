@@ -350,11 +350,19 @@ impl Workspace {
             quote_ident(&name),
             typed.join(",")
         ))?;
+        // The same file name again, as with a weekly export, gets a number so the two can be told apart.
+        let file_name = path.file_name().unwrap_or_default().to_string_lossy();
+        let mut label = file_name.to_string();
+        let mut copy = 2;
+        while tx.query_row("SELECT count(*) > 0 FROM ledger_meta.datasets WHERE label=?", [&label], |r| r.get(0))? {
+            label = format!("{file_name} ({copy})");
+            copy += 1;
+        }
         tx.execute(
             "INSERT INTO ledger_meta.datasets(name,label,source_path) VALUES (?,?,?)",
             params![
                 name,
-                path.file_name().unwrap_or_default().to_string_lossy().as_ref(),
+                label,
                 path.to_string_lossy().as_ref()
             ],
         )?;
@@ -377,8 +385,9 @@ fn row_limit() -> Error {
 
 fn infer_column(conn: &Connection, name: &str, raw: &str, column: &str) -> Result<String> {
     let c = quote_ident(column);
+    let trimmed = format!("trim({c})");
     if is_identifier(column) || has_word(column, &["phone", "mobile", "telephone", "fax"]) {
-        return Ok(c);
+        return Ok(trimmed);
     }
     let amount = amount_sql("v");
     let dmy = date_sql("v", true);
@@ -417,7 +426,6 @@ fn infer_column(conn: &Connection, name: &str, raw: &str, column: &str) -> Resul
             r.get(8)?,
         ))
     })?;
-    let trimmed = format!("trim({c})");
     let day_first = d >= m;
     let (expr, valid, is_date) = if n > 0 && d.max(m) * 10 >= 9 * n {
         (date_sql(&trimmed, day_first), d.max(m), true)
@@ -433,7 +441,7 @@ fn infer_column(conn: &Connection, name: &str, raw: &str, column: &str) -> Resul
             false,
         )
     } else {
-        return Ok(c);
+        return Ok(trimmed);
     };
     let unreadable = n - valid;
     let examples = if unreadable > 0 {

@@ -135,10 +135,11 @@ impl Workspace {
         } else {
             ("month", self.periods(&source, date, &m.measure, "month")?)
         };
-        let readable = |p: &&Period| !p.partial_end && !p.partial_start && p.value.is_some();
+        // An empty period is named as closed in later notes, but has no note of its own.
+        let readable = |p: &&Period| !p.partial_end && !p.partial_start && p.value.is_some() && p.rows > 0;
         let found = match start {
             Some(s) => periods.iter().position(|p| p.start == s && readable(&p)),
-            None => periods.iter().rposition(|p| !p.partial_end && !p.partial_start),
+            None => periods.iter().rposition(|p| readable(&p)),
         };
         let Some(index) = found else { return Ok(None) };
         let now = &periods[index];

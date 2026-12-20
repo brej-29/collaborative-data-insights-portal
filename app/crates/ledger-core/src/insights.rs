@@ -138,7 +138,11 @@ impl Workspace {
         let partial_first = periods.first().is_some_and(|p| p.partial_start);
         let partial_last = periods.last().is_some_and(|p| p.partial_end);
         let start = usize::from(partial_first);
-        let end = (series.len() - usize::from(partial_last)).max(start);
+        let mut end = (series.len() - usize::from(partial_last)).max(start);
+        // Empty periods before a stray late date are not a collapse.
+        while end > start && periods[end - 1].rows == 0 {
+            end -= 1;
+        }
         let full = &series[start..end];
         if full.len() < MIN_PERIODS {
             return Ok(Some(Insights {

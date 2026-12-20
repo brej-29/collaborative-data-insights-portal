@@ -47,6 +47,7 @@ const checkOf = (m: Meaning): Check => ({
   statusValues: m.statusColumn === "status" ? [{ value: "Paid", rows: 8371 }, { value: "Refunded", rows: 41 }] : [],
   dateAmbiguous: true,
   duplicateRows: 6,
+  futureRows: 0,
   rowsTotal: bakery.rows,
   rowsUsed: bakery.rows - (m.excludedValues.includes("Refunded") ? 41 : 0) - (m.excludedValues.includes("Paid") ? 8371 : 0) - (m.removeDuplicates ? 6 : 0),
   report: {

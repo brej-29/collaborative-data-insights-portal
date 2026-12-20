@@ -142,6 +142,7 @@ export interface Check {
   statusValues: ValueCount[];
   dateAmbiguous: boolean;
   duplicateRows: number;
+  futureRows: number;
   rowsTotal: number;
   rowsUsed: number;
   report: ImportReport;

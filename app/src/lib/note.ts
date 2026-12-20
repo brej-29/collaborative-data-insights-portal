@@ -116,6 +116,9 @@ export function reportLines(check: Check): string[] {
   for (const u of r.unreadable) {
     out.push(`${plural(u.cells, "cell", "cells")} in “${u.column}” could not be read, such as “${u.examples[0] ?? ""}”. They count as blank.`);
   }
+  if (check.futureRows > 0) {
+    out.push(`${plural(check.futureRows, "row is", "rows are")} dated after today, so ${check.futureRows === 1 ? "it does" : "they do"} not count yet.`);
+  }
   if (r.otherSheets.length) out.push(`Read the sheet “${r.sheet}”. Not read: ${r.otherSheets.join(", ")}.`);
   return out;
 }
