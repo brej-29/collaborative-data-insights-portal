@@ -214,8 +214,12 @@ impl Workspace {
             })?
             .collect::<std::result::Result<Vec<_>, _>>()?;
         let rows = self.row_count(name)?;
+        // Converted dates lose their time, so copies are counted on the cells as they were read.
+        let imported: bool =
+            self.conn.query_row("SELECT count(*) > 0 FROM ledger_meta.imports WHERE name = ?", [name], |r| r.get(0))?;
+        let original = if imported { format!("ledger_raw.{table}") } else { table };
         let distinct: i64 = self.conn.query_row(
-            &format!("SELECT count(*) FROM (SELECT DISTINCT * FROM {table})"),
+            &format!("SELECT count(*) FROM (SELECT DISTINCT * FROM {original})"),
             [],
             |row| row.get(0),
         )?;

@@ -19,7 +19,10 @@ export interface Api {
   /** See what a choice would do, without saving it. */
   tryMeaning(name: string, meaning: Meaning): Promise<Check>;
   confirmMeaning(name: string, meaning: Meaning): Promise<Check>;
-  note(name: string): Promise<Note | null>;
+  /** The latest full period, or the one starting on `period`. */
+  note(name: string, period?: string): Promise<Note | null>;
+  importExample(): Promise<DatasetInfo>;
+  setTitleBar(dark: boolean): Promise<void>;
   removeDataset(name: string): Promise<void>;
   pickFiles(): Promise<string[]>;
   onFileDrop(handlers: { over: (on: boolean) => void; drop: (paths: string[]) => void }): Promise<() => void>;
@@ -34,7 +37,9 @@ const desktopApi: Api = {
   check: (name) => call("check_dataset", { name }),
   tryMeaning: (name, meaning) => call("try_meaning", { name, meaning }),
   confirmMeaning: (name, meaning) => call("confirm_meaning", { name, meaning }),
-  note: (name) => call("dataset_note", { name }),
+  note: (name, period) => call("dataset_note", { name, period }),
+  importExample: () => call("import_example"),
+  setTitleBar: (dark) => call("set_title_bar", { dark }),
   removeDataset: (name) => call("remove_dataset", { name }),
   async pickFiles() {
     const { open } = await import("@tauri-apps/plugin-dialog");

@@ -18,4 +18,4 @@ pub use workspace::{ColumnInfo, ColumnProfile, DatasetInfo, Preview, Profile, Wo
 
 pub use import::{ImportReport, Unreadable};
 pub use meaning::{Check, Meaning, MeasureChoice, ValueCount};
-pub use note::{Effect, Note};
+pub use note::{Breakdown, Effect, Note, Part};

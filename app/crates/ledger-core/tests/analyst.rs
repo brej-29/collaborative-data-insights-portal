@@ -118,6 +118,7 @@ fn excel_times_keep_separate_sales_apart() {
     ws.import_file(&fixture("times.xlsx")).unwrap();
     let c = ws.check("times").unwrap();
     assert_eq!(c.duplicate_rows, 1, "only the true copy is a duplicate");
+    assert_eq!(ws.profile("times").unwrap().duplicate_rows, 1, "both screens must agree");
     assert_eq!(c.meaning.date_column.as_deref(), Some("Sold At"));
     let p = ws.preview("times", 9).unwrap();
     assert_eq!(p.columns[0].data_type, "DATE");
@@ -282,6 +283,10 @@ fn choices_from_the_screen_are_checked() {
 /// Nine full weeks from Monday 5 January 2026. A normal week is 10 sales of 10 (6 in A, 4 in B).
 /// The last week is 8 sales worth 60 (A: 3 of 10; B: 5 of 6). Week 4 is closed when asked.
 fn shop(closed: bool) -> Note {
+    shop_workspace(closed).note("t").unwrap().unwrap()
+}
+
+fn shop_workspace(closed: bool) -> Workspace {
     let mut text = String::from("date,branch,paid_by,amount\n");
     let day = |n: i64| {
         let (mut m, mut d) = (1, 5 + n);
@@ -308,7 +313,33 @@ fn shop(closed: bool) -> Note {
             text.push_str(&format!("{},{branch},{},{amount}\n", day(week * 7 + (i as i64 % 7)), if i % 2 == 0 { "cash" } else { "card" }));
         }
     }
-    load(&text).note("t").unwrap().unwrap()
+    load(&text)
+}
+
+#[test]
+fn every_category_is_compared_with_its_usual_level() {
+    let n = shop(false);
+    let branch = n.breakdowns.iter().find(|b| b.column == "branch").unwrap();
+    let got: Vec<_> = branch.parts.iter().map(|p| (p.category.as_str(), p.now, p.typical)).collect();
+    assert_eq!(got, [("A", 30.0, 60.0), ("B", 30.0, 40.0)]);
+    for b in &n.breakdowns {
+        close(b.parts.iter().map(|p| p.now).sum(), n.value);
+        close(b.parts.iter().map(|p| p.typical).sum(), n.typical.unwrap());
+    }
+}
+
+#[test]
+fn earlier_weeks_can_be_opened_and_ignore_what_came_later() {
+    let ws = shop_workspace(false);
+    let last = ws.note("t").unwrap().unwrap();
+    assert_eq!((last.period.as_str(), last.later.clone()), ("2026-03-02", None));
+    let before = ws.note_for("t", last.earlier.as_deref()).unwrap().unwrap();
+    assert_eq!((before.period.as_str(), before.later.as_deref()), ("2026-02-23", Some("2026-03-02")));
+    assert_eq!((before.value, before.typical, before.typical_periods), (100.0, Some(100.0), 7));
+    let first = ws.note_for("t", Some("2026-01-05")).unwrap().unwrap();
+    assert_eq!((first.earlier, first.typical), (None, None));
+    assert!(ws.note_for("t", Some("2026-01-06")).unwrap().is_none());
+    assert!(ws.note_for("t", Some("' OR 1=1 --")).unwrap().is_none());
 }
 
 #[test]

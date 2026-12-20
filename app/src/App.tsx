@@ -18,6 +18,7 @@ export function App() {
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [datasets, setDatasets] = useState<DatasetInfo[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [fatal, setFatal] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -26,13 +27,17 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("ledgerlight.theme", theme);
+    api.setTitleBar(theme === "dark").catch(() => {}); // cosmetic
   }, [theme]);
 
   useEffect(() => {
-    api.listDatasets().then((list) => {
-      setDatasets(list);
-      if (list.length) setSelected(list[list.length - 1].name);
-    });
+    api
+      .listDatasets()
+      .then((list) => {
+        setDatasets(list);
+        if (list.length) setSelected(list[list.length - 1].name);
+      })
+      .catch((e) => setFatal(String(e)));
   }, []);
 
   useEffect(() => {
@@ -84,6 +89,19 @@ export function App() {
     }
   }
 
+  async function example() {
+    setBusy(true);
+    try {
+      const added = await api.importExample();
+      setDatasets(await api.listDatasets());
+      setSelected(added.name);
+    } catch (e) {
+      setToast(`Could not load the example: ${String(e)}`);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const pick = async () => importPaths(await api.pickFiles());
   const current = datasets?.find((d) => d.name === selected) ?? null;
 
@@ -93,8 +111,17 @@ export function App() {
         <div className="shell__glow" />
         <Rail theme={theme} onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")} />
         <main className="main">
-          {datasets === null ? null : datasets.length === 0 || !current ? (
-            <EmptyState busy={busy} onPick={pick} />
+          {fatal ? (
+            <section className="tile" role="alert" style={{ margin: "auto", maxWidth: 560 }}>
+              <h2>Ledgerlight could not open your saved data.</h2>
+              <p className="story__detail">{fatal}</p>
+              <p className="story__detail">
+                Your original spreadsheets are safe. Restart the computer and try again. If it still fails, move the file
+                named above somewhere else and Ledgerlight will start fresh.
+              </p>
+            </section>
+          ) : datasets === null ? null : datasets.length === 0 || !current ? (
+            <EmptyState busy={busy} onPick={pick} onExample={example} />
           ) : (
             <>
               <header className="topbar">

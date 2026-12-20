@@ -8,7 +8,8 @@ use ledger_core::{Check, DatasetInfo, Insights, Meaning, Note, Preview, Profile,
 use tauri::Manager;
 
 struct AppState {
-    workspace: Arc<Mutex<Workspace>>,
+    /// The error is kept so the window can open and say what is wrong.
+    workspace: Arc<Mutex<Result<Workspace, String>>>,
 }
 
 /// Run `f` against the workspace off the main thread, turning errors into text for the UI.
@@ -20,7 +21,7 @@ where
     let ws = Arc::clone(&state.workspace);
     tauri::async_runtime::spawn_blocking(move || {
         let ws = ws.lock().map_err(|_| "workspace lock poisoned".to_string())?;
-        f(&ws).map_err(|e| e.to_string())
+        f(ws.as_ref().map_err(Clone::clone)?).map_err(|e| e.to_string())
     })
     .await
     .map_err(|e| e.to_string())?
@@ -89,8 +90,41 @@ async fn confirm_meaning(state: tauri::State<'_, AppState>, name: String, meanin
 
 /// The latest full week or month compared with a normal one.
 #[tauri::command]
-async fn dataset_note(state: tauri::State<'_, AppState>, name: String) -> Result<Option<Note>, String> {
-    with_workspace(state, move |ws| ws.note(&name)).await
+async fn dataset_note(
+    state: tauri::State<'_, AppState>,
+    name: String,
+    period: Option<String>,
+) -> Result<Option<Note>, String> {
+    with_workspace(state, move |ws| ws.note_for(&name, period.as_deref())).await
+}
+
+/// Load the made-up bakery file that ships with the app.
+#[tauri::command]
+async fn import_example(state: tauri::State<'_, AppState>) -> Result<DatasetInfo, String> {
+    with_workspace(state, |ws| {
+        let path = std::env::temp_dir().join("Example bakery.csv");
+        std::fs::write(&path, include_bytes!("../example/Example bakery.csv"))?;
+        let info = ws.import_file(&path);
+        let _ = std::fs::remove_file(&path);
+        info
+    })
+    .await
+}
+
+/// Match the Windows title bar to the app's theme. The colours are `--bg` in app.css.
+#[tauri::command]
+fn set_title_bar(window: tauri::WebviewWindow, dark: bool) -> Result<(), String> {
+    let theme = if dark { tauri::Theme::Dark } else { tauri::Theme::Light };
+    window.set_theme(Some(theme)).map_err(|e| e.to_string())?;
+    #[cfg(windows)]
+    {
+        use windows::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_CAPTION_COLOR};
+        let colour: u32 = if dark { 0x00120d0b } else { 0x00f5ebec }; // 0x00BBGGRR
+        let hwnd = window.hwnd().map_err(|e| e.to_string())?;
+        // Windows 10 has no caption colour and keeps its own light or dark bar.
+        let _ = unsafe { DwmSetWindowAttribute(hwnd, DWMWA_CAPTION_COLOR, (&raw const colour).cast(), 4) };
+    }
+    Ok(())
 }
 
 /// Delete the app's copy of a dataset. The original file is not touched.
@@ -101,11 +135,20 @@ async fn remove_dataset(state: tauri::State<'_, AppState>, name: String) -> Resu
 
 pub fn run() {
     tauri::Builder::default()
+        // Only one copy can hold the data file, so a second start brings the first window forward.
+        .plugin(tauri_plugin_single_instance::init(|app, _, _| {
+            if let Some(window) = app.get_webview_window("main") {
+                let _ = window.unminimize();
+                let _ = window.set_focus();
+            }
+        }))
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             let dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&dir)?;
-            let workspace = Workspace::open(&dir.join("workspace.duckdb"))?;
+            let file = dir.join("workspace.duckdb");
+            let workspace =
+                Workspace::open(&file).map_err(|e| format!("Could not open your data at {}. {e}", file.display()));
             app.manage(AppState { workspace: Arc::new(Mutex::new(workspace)) });
             Ok(())
         })
@@ -119,6 +162,8 @@ pub fn run() {
             try_meaning,
             confirm_meaning,
             dataset_note,
+            import_example,
+            set_title_bar,
             remove_dataset
         ])
         .run(tauri::generate_context!())

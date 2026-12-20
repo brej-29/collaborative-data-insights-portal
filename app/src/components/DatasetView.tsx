@@ -1,24 +1,15 @@
-import { motion, type Variants } from "motion/react";
-import { Fragment, useEffect, useState } from "react";
+import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 import { formatCompact, formatWhole, friendlyType } from "../lib/format";
 import { healthIssues } from "../lib/health";
-import { buildNote, howIGotThis, type NoteText } from "../lib/note";
 import { amount, buildStory, percent, periodName, signedAmount, type Story } from "../lib/story";
 import type { Check, DatasetInfo, Insights, Move, Note, Preview, Profile } from "../lib/types";
 import { CheckPanel } from "./CheckPanel";
 import { CountUp } from "./CountUp";
+import { Highlighted, NoteTiles } from "./NoteTiles";
+import { tiles } from "./tiles";
 import { TrendChart } from "./TrendChart";
-
-const tiles: Variants = {
-  hidden: { opacity: 0, y: 16, scale: 0.985 },
-  shown: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { type: "spring", stiffness: 170, damping: 20, delay: 0.08 * i },
-  }),
-};
 
 const isNumeric = (t: string) => /INT|DOUBLE|FLOAT|DECIMAL|REAL/i.test(t);
 
@@ -70,11 +61,11 @@ export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
     );
   }
   const story = insights ? buildStory(insights) : null;
-  let n = 0;
+  let n = note ? 2 : 0;
 
   return (
     <div className="grid" key={dataset.name}>
-      <div className="meaning-bar">
+      <div className="meaning-bar no-print">
         <span className="muted">
           {check.reused
             ? "I used the same choices as your last file with these columns."
@@ -84,7 +75,7 @@ export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
           Change what this means
         </button>
       </div>
-      {note && <NoteTile note={note} check={check} order={n++} />}
+      {note && <NoteTiles dataset={dataset.name} latest={note} check={check} />}
       {insights && story ? (
         <>
           {note && <h2 className="section-title">The longer view</h2>}
@@ -99,7 +90,7 @@ export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
             insights={insights}
             order={n++}
           />
-          <h2 className="section-title">About this file</h2>
+          <h2 className="section-title no-print">About this file</h2>
         </>
       ) : (
         <motion.section className="tile tile--full" variants={tiles} initial="hidden" animate="shown" custom={n++}>
@@ -109,7 +100,7 @@ export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
         </motion.section>
       )}
 
-      <motion.section className="tile tile--hero" variants={tiles} initial="hidden" animate="shown" custom={n++} style={{ minHeight: 200 }}>
+      <motion.section className="tile tile--hero no-print" variants={tiles} initial="hidden" animate="shown" custom={n++} style={{ minHeight: 200 }}>
         <div className="hero-orb" />
         <span className="mono-label">Rows in this file</span>
         <div style={{ display: "flex", flexDirection: "column", gap: 6, position: "relative" }}>
@@ -124,7 +115,7 @@ export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
 
       <HealthTile profile={profile} order={n++} />
 
-      <motion.section className="tile tile--full" variants={tiles} initial="hidden" animate="shown" custom={n++}>
+      <motion.section className="tile tile--full no-print" variants={tiles} initial="hidden" animate="shown" custom={n++}>
         <span className="mono-label">What is in each column</span>
         <div className="columns">
           {profile.columns.map((col, i) => {
@@ -158,60 +149,6 @@ export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
 
       <PreviewTile preview={preview} label={dataset.label} order={n++} />
     </div>
-  );
-}
-
-function Highlighted({ text, marks }: { text: string; marks: string[] }) {
-  if (!marks.length) return <>{text}</>;
-  const escaped = marks.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const parts = text.split(new RegExp(`(${escaped.join("|")})`));
-  return (
-    <>
-      {parts.map((p, i) => (marks.includes(p) ? <mark key={i}>{p}</mark> : <Fragment key={i}>{p}</Fragment>))}
-    </>
-  );
-}
-
-function NoteTile({ note, check, order }: { note: Note; check: Check; order: number }) {
-  const text = buildNote(note, check.meaning.measure);
-  const working = howIGotThis(note, check);
-  const [copied, setCopied] = useState(false);
-  async function copy(t: NoteText) {
-    await navigator.clipboard.writeText([t.headline, ...t.details, ...t.asides, working].join("\n"));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }
-  return (
-    <motion.section className="tile tile--full note" variants={tiles} initial="hidden" animate="shown" custom={order}>
-      <div className="note__top">
-        <span className="mono-label">Latest full {note.grain}</span>
-        <button className="chip chip--outline chip--button" onClick={() => copy(text)}>
-          {copied ? "Copied" : "Copy note"}
-        </button>
-      </div>
-      <h2 className="story__headline">
-        <Highlighted text={text.headline} marks={text.marks} />
-      </h2>
-      {text.details.map((d) => (
-        <p className="story__detail" key={d}>
-          {d}
-        </p>
-      ))}
-      {text.asides.length > 0 && (
-        <ul className="health">
-          {text.asides.map((a) => (
-            <li key={a}>
-              <span className="dot" aria-hidden="true" />
-              <span>{a}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      <details className="note__how">
-        <summary>How I got this</summary>
-        <p>{working}</p>
-      </details>
-    </motion.section>
   );
 }
 
@@ -341,7 +278,7 @@ function NotesTile({ story, wide, insights, order }: { story: Story; wide: boole
 function HealthTile({ profile, order }: { profile: Profile; order: number }) {
   const issues = healthIssues(profile);
   return (
-    <motion.section className="tile tile--wide" variants={tiles} initial="hidden" animate="shown" custom={order}>
+    <motion.section className="tile tile--wide no-print" variants={tiles} initial="hidden" animate="shown" custom={order}>
       <span className="mono-label">Data health</span>
       <h2>
         {issues.length === 0
@@ -367,7 +304,7 @@ function HealthTile({ profile, order }: { profile: Profile; order: number }) {
 
 function PreviewTile({ preview, label, order }: { preview: Preview; label: string; order: number }) {
   return (
-    <motion.section className="tile tile--full" variants={tiles} initial="hidden" animate="shown" custom={order}>
+    <motion.section className="tile tile--full no-print" variants={tiles} initial="hidden" animate="shown" custom={order}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
         <span className="mono-label">First rows</span>
         <span className="muted" style={{ fontSize: 12 }}>

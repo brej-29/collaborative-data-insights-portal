@@ -1,5 +1,5 @@
-// Hide the console window on Windows release builds.
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+// Never open a console window on Windows: closing it would close the app.
+#![windows_subsystem = "windows"]
 
 fn main() {
     ledgerlight_lib::run();

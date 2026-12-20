@@ -158,9 +158,46 @@ export const mockApi: Api = {
     meaning = m;
     return checkOf(m);
   },
-  async note(): Promise<Note> {
+  async importExample() {
+    await wait(400);
+    datasets = [bakery];
+    confirmed = false;
+    return bakery;
+  },
+  async setTitleBar() {},
+  async note(_name, period): Promise<Note> {
     await wait(150);
+    const breakdowns = [
+      {
+        column: "store",
+        more: 0,
+        parts: [
+          { category: "Riverside", now: 3490, typical: 4800 },
+          { category: "Harbor", now: 3180, typical: 3600 },
+          { category: "Old Town", now: 2830, typical: 2650 },
+          { category: "Online", now: 1900, typical: 1900 },
+        ],
+      },
+      {
+        column: "product",
+        more: 1,
+        parts: [
+          { category: "Sourdough", now: 5100, typical: 6050 },
+          { category: "Croissant", now: 6300, typical: 6900 },
+        ],
+      },
+    ];
+    if (period === "2026-06-08") {
+      return {
+        grain: "week", period, periodEnd: "2026-06-14", value: 13100, previous: 12800, typical: 12900, typicalPeriods: 8,
+        versusTypical: 0.0155, unusual: false, volume: null, average: null, drivers: [], driverColumn: "store", closedBefore: [],
+        ignoredPartial: null, blankMeasureRows: 0, rowsUsed: 70, earlier: null, later: "2026-06-15", breakdowns,
+      };
+    }
     return {
+      earlier: "2026-06-08",
+      later: null,
+      breakdowns,
       grain: "week",
       period: "2026-06-15",
       periodEnd: "2026-06-21",

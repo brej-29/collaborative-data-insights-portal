@@ -23,7 +23,31 @@ pub struct Note {
     pub ignored_partial: Option<String>,
     pub blank_measure_rows: i64,
     pub rows_used: i64,
+    /// The nearest full periods either side that can be opened with `note_for`.
+    pub earlier: Option<String>,
+    pub later: Option<String>,
+    /// Every category column against its usual level, largest change first.
+    pub breakdowns: Vec<Breakdown>,
 }
+
+#[derive(Debug, Clone, Serialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Breakdown {
+    pub column: String,
+    pub parts: Vec<Part>,
+    /// Categories with a smaller change that are not listed.
+    pub more: usize,
+}
+
+#[derive(Debug, Clone, Serialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Part {
+    pub category: String,
+    pub now: f64,
+    pub typical: f64,
+}
+
+const MAX_PARTS: usize = 12;
 
 #[derive(Debug, Clone, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -96,7 +120,13 @@ impl Workspace {
         Ok(periods.collect::<duckdb::Result<_>>()?)
     }
 
+    /// The note for the latest full period.
     pub fn note(&self, name: &str) -> Result<Option<Note>> {
+        self.note_for(name, None)
+    }
+
+    /// The note for the full period starting on `start`, judged only against what came before it.
+    pub fn note_for(&self, name: &str, start: Option<&str>) -> Result<Option<Note>> {
         let (m, source) = self.analysis(name)?;
         let Some(date) = &m.date_column else { return Ok(None) };
         let weeks = self.periods(&source, date, &m.measure, "week")?;
@@ -105,15 +135,15 @@ impl Workspace {
         } else {
             ("month", self.periods(&source, date, &m.measure, "month")?)
         };
-        let Some((index, now)) = periods
-            .iter()
-            .enumerate()
-            .rev()
-            .find(|(_, p)| !p.partial_end && !p.partial_start)
-        else {
-            return Ok(None);
+        let readable = |p: &&Period| !p.partial_end && !p.partial_start && p.value.is_some();
+        let found = match start {
+            Some(s) => periods.iter().position(|p| p.start == s && readable(&p)),
+            None => periods.iter().rposition(|p| !p.partial_end && !p.partial_start),
         };
+        let Some(index) = found else { return Ok(None) };
+        let now = &periods[index];
         let Some(value) = now.value else { return Ok(None) };
+        let later = periods[index + 1..].iter().find(readable).map(|p| p.start.clone());
         let history = &periods[..index];
         let previous = history.last().filter(|p| !p.partial_start).and_then(|p| p.value);
         let mut closed_before = Vec::new();
@@ -146,9 +176,15 @@ impl Workspace {
             drivers: Vec::new(),
             driver_column: None,
             closed_before,
-            ignored_partial: periods.last().filter(|p| p.partial_end).map(|p| p.start.clone()),
+            ignored_partial: periods
+                .last()
+                .filter(|p| p.partial_end && later.is_none())
+                .map(|p| p.start.clone()),
             blank_measure_rows: now.blanks,
             rows_used: now.rows,
+            earlier: history.iter().rev().find(readable).map(|p| p.start.clone()),
+            later,
+            breakdowns: Vec::new(),
         };
         if let Some(base) = typical {
             let sd = (compared.iter().map(|(_, v)| (v - base).powi(2)).sum::<f64>() / n).sqrt();
@@ -171,14 +207,25 @@ impl Workspace {
                     });
                 }
                 let starts = compared.iter().map(|(p, _)| p.start.as_str()).collect::<Vec<_>>();
-                (note.driver_column, note.drivers) =
-                    self.note_drivers(&source, &m, date, grain, &now.start, &starts, (value - base, base))?;
+                let (column, all) = self.note_breakdowns(&source, &m, date, grain, &now.start, &starts, (value - base, base))?;
+                if let Some(b) = column.and_then(|i: usize| all.get(i)) {
+                    note.driver_column = Some(b.column.clone());
+                    note.drivers = b
+                        .parts
+                        .iter()
+                        .take(5)
+                        .map(|p| CategoryChange { category: p.category.clone(), change: p.now - p.typical })
+                        .collect();
+                }
+                note.breakdowns = all;
             }
         }
         Ok(Some(note))
     }
 
-    fn note_drivers(
+    /// Every category column, and the index of the one that says most about the gap.
+    #[allow(clippy::too_many_arguments)]
+    fn note_breakdowns(
         &self,
         source: &str,
         m: &Meaning,
@@ -187,9 +234,9 @@ impl Workspace {
         now: &str,
         compared: &[&str],
         (gap, typical): (f64, f64),
-    ) -> Result<(Option<String>, Vec<CategoryChange>)> {
-        let mut best = Vec::new();
-        let mut column = None;
+    ) -> Result<(Option<usize>, Vec<Breakdown>)> {
+        let mut all = Vec::new();
+        let mut best = None;
         let mut strongest = -1.;
         let baseline = compared.iter().map(|d| quote_literal(d)).collect::<Vec<_>>().join(",");
         let period = format!("date_trunc({},{})::DATE", quote_literal(grain), quote_ident(date));
@@ -198,38 +245,34 @@ impl Workspace {
             let c = quote_ident(col);
             let mut stmt = self.conn().prepare(&format!(
                 "SELECT coalesce({c}, '(blank)'),
-                coalesce(sum({expr}) FILTER (WHERE {period}=?1::DATE),0)
-                - coalesce(sum({expr}) FILTER (WHERE {period}<>?1::DATE),0)/{0} AS delta,
-                coalesce(sum({expr}) FILTER (WHERE {period}<>?1::DATE),0)/{0} AS usual
+                coalesce(sum({expr}) FILTER (WHERE {period}=?1::DATE),0)::DOUBLE AS latest,
+                coalesce(sum({expr}) FILTER (WHERE {period}<>?1::DATE),0)::DOUBLE/{0} AS usual
                 FROM {source} WHERE {period} IN (?1,{baseline}) GROUP BY {c}
-                ORDER BY abs(delta) DESC,1 LIMIT 5",
+                ORDER BY abs(latest-usual) DESC,1",
                 compared.len()
             ))?;
-            let changes = stmt
-                .query_map([now], |r| {
-                    Ok((
-                        CategoryChange {
-                            category: r.get(0)?,
-                            change: r.get(1)?,
-                        },
-                        r.get::<_, f64>(2)?,
-                    ))
-                })?
+            let mut parts = stmt
+                .query_map([now], |r| Ok(Part { category: r.get(0)?, now: r.get(1)?, typical: r.get(2)? }))?
                 .collect::<duckdb::Result<Vec<_>>>()?;
             // Every column adds up to the same gap. The useful one is where the change was least evenly spread.
-            let uneven = changes
+            let uneven = parts
                 .iter()
-                .map(|(c, usual)| {
-                    let expected = if typical != 0. { gap * usual / typical } else { 0. };
-                    (c.change - expected).abs()
+                .map(|p| {
+                    let expected = if typical != 0. { gap * p.typical / typical } else { 0. };
+                    (p.now - p.typical - expected).abs()
                 })
                 .fold(0., f64::max);
-            if !changes.is_empty() && uneven > strongest {
-                strongest = uneven;
-                column = Some(col.clone());
-                best = changes.into_iter().map(|(c, _)| c).collect();
+            if parts.is_empty() {
+                continue;
             }
+            if uneven > strongest {
+                strongest = uneven;
+                best = Some(all.len());
+            }
+            let more = parts.len().saturating_sub(MAX_PARTS);
+            parts.truncate(MAX_PARTS);
+            all.push(Breakdown { column: col.clone(), parts, more });
         }
-        Ok((column, best))
+        Ok((best, all))
     }
 }

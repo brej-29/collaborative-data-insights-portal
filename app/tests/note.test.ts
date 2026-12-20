@@ -9,6 +9,7 @@ const base: Note = {
   volume: { now: 40, typical: 41, contribution: -2300 }, average: { now: 2100, typical: 2317, contribution: -8700 },
   drivers: [{ category: "Root canal", change: -9500 }, { category: "Cleaning", change: 500 }], driverColumn: "treatment",
   closedBefore: [], ignoredPartial: null, blankMeasureRows: 0, rowsUsed: 40,
+  earlier: null, later: null, breakdowns: [],
 };
 const fee = { type: "sum", column: "fee_paid" } as const;
 

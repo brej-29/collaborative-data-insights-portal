@@ -171,4 +171,13 @@ export interface Note {
   ignoredPartial: string | null;
   blankMeasureRows: number;
   rowsUsed: number;
+  earlier: string | null;
+  later: string | null;
+  breakdowns: Breakdown[];
+}
+
+export interface Breakdown {
+  column: string;
+  parts: { category: string; now: number; typical: number }[];
+  more: number;
 }

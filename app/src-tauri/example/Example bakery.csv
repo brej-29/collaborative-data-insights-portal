@@ -1,0 +1,3668 @@
+date,store,product,qty,price,status
+2026-01-05,Riverside,Croissant,10,2.80,Paid
+2026-01-05,Riverside,Sourdough,17,6.50,Paid
+2026-01-05,Riverside,Baguette,13,3.20,Paid
+2026-01-05,Riverside,Rye loaf,7,5.90,Paid
+2026-01-05,Riverside,Cinnamon bun,10,3.75,Paid
+2026-01-05,Riverside,Sourdough,12,6.50,Paid
+2026-01-05,Riverside,Rye loaf,5,5.90,Paid
+2026-01-05,Harbor,Rye loaf,13,5.90,Paid
+2026-01-05,Harbor,Croissant,4,2.80,Paid
+2026-01-05,Harbor,Croissant,8,2.80,Paid
+2026-01-05,Harbor,Rye loaf,5,5.90,Paid
+2026-01-05,Old Town,Sourdough,13,6.50,Paid
+2026-01-05,Old Town,Croissant,9,2.80,Paid
+2026-01-05,Old Town,Sourdough,13,6.50,Paid
+2026-01-05,Old Town,Croissant,11,2.80,Paid
+2026-01-05,Online,Baguette,11,3.20,Paid
+2026-01-05,Online,Cinnamon bun,9,3.75,Paid
+2026-01-05,Online,Croissant,15,2.80,Paid
+2026-01-05,Online,Sourdough,13,6.50,Paid
+2026-01-06,Riverside,Baguette,15,3.20,Paid
+2026-01-06,Riverside,Rye loaf,5,5.90,Paid
+2026-01-06,Riverside,Cinnamon bun,6,3.75,Paid
+2026-01-06,Riverside,Croissant,18,2.80,Paid
+2026-01-06,Riverside,Sourdough,14,6.50,Paid
+2026-01-06,Riverside,Rye loaf,13,5.90,Paid
+2026-01-06,Riverside,Baguette,9,3.20,Paid
+2026-01-06,Riverside,Rye loaf,11,5.90,Paid
+2026-01-06,Harbor,Sourdough,17,6.50,Paid
+2026-01-06,Harbor,Baguette,11,3.20,Paid
+2026-01-06,Harbor,Sourdough,4,6.50,Paid
+2026-01-06,Harbor,Baguette,14,3.20,Paid
+2026-01-06,Harbor,Cinnamon bun,8,3.75,Paid
+2026-01-06,Harbor,Baguette,4,3.20,Paid
+2026-01-06,Old Town,Croissant,13,2.80,Paid
+2026-01-06,Old Town,Sourdough,7,6.50,Paid
+2026-01-06,Old Town,Croissant,15,2.80,Paid
+2026-01-06,Old Town,Cinnamon bun,18,3.75,Paid
+2026-01-06,Online,Croissant,11,2.80,Paid
+2026-01-06,Online,Baguette,18,3.20,Paid
+2026-01-07,Riverside,Rye loaf,8,5.90,Paid
+2026-01-07,Riverside,Baguette,14,3.20,Paid
+2026-01-07,Riverside,Croissant,6,2.80,Paid
+2026-01-07,Riverside,Croissant,7,2.80,Paid
+2026-01-07,Riverside,Sourdough,11,6.50,Paid
+2026-01-07,Riverside,Croissant,8,2.80,Paid
+2026-01-07,Riverside,Croissant,10,2.80,Paid
+2026-01-07,Riverside,Rye loaf,13,5.90,Paid
+2026-01-07,Harbor,Rye loaf,13,5.90,Paid
+2026-01-07,Harbor,Sourdough,11,6.50,Paid
+2026-01-07,Harbor,Rye loaf,10,5.90,Paid
+2026-01-07,Harbor,Cinnamon bun,5,3.75,Paid
+2026-01-07,Harbor,Cinnamon bun,4,3.75,Paid
+2026-01-07,Old Town,Cinnamon bun,6,3.75,Paid
+2026-01-07,Old Town,Rye loaf,4,5.90,Paid
+2026-01-07,Old Town,Rye loaf,6,5.90,Paid
+2026-01-07,Old Town,Baguette,13,3.20,Paid
+2026-01-07,Online,Rye loaf,10,5.90,Paid
+2026-01-07,Online,Baguette,9,3.20,Paid
+2026-01-07,Online,Cinnamon bun,5,3.75,Paid
+2026-01-08,Riverside,Cinnamon bun,11,3.75,Paid
+2026-01-08,Riverside,Sourdough,6,6.50,Paid
+2026-01-08,Riverside,Baguette,15,3.20,Paid
+2026-01-08,Riverside,Croissant,12,2.80,Paid
+2026-01-08,Riverside,Rye loaf,9,5.90,Paid
+2026-01-08,Riverside,Rye loaf,18,5.90,Paid
+2026-01-08,Riverside,Rye loaf,8,5.90,Paid
+2026-01-08,Riverside,Sourdough,15,6.50,Paid
+2026-01-08,Harbor,Croissant,9,2.80,Paid
+2026-01-08,Harbor,Rye loaf,12,5.90,Paid
+2026-01-08,Harbor,Baguette,14,3.20,Paid
+2026-01-08,Harbor,Croissant,16,2.80,Paid
+2026-01-08,Harbor,Cinnamon bun,15,3.75,Paid
+2026-01-08,Old Town,Rye loaf,11,5.90,Paid
+2026-01-08,Old Town,Sourdough,4,6.50,Paid
+2026-01-08,Old Town,Cinnamon bun,8,3.75,Paid
+2026-01-08,Old Town,Rye loaf,9,5.90,Paid
+2026-01-08,Online,Baguette,5,3.20,Paid
+2026-01-08,Online,Croissant,11,2.80,Paid
+2026-01-08,Online,Croissant,11,2.80,Paid
+2026-01-09,Riverside,Cinnamon bun,18,3.75,Paid
+2026-01-09,Riverside,Sourdough,17,6.50,Paid
+2026-01-09,Riverside,Cinnamon bun,16,3.75,Paid
+2026-01-09,Riverside,Croissant,11,2.80,Paid
+2026-01-09,Riverside,Cinnamon bun,16,3.75,Paid
+2026-01-09,Riverside,Sourdough,16,6.50,Paid
+2026-01-09,Harbor,Cinnamon bun,10,3.75,Paid
+2026-01-09,Harbor,Sourdough,15,6.50,Paid
+2026-01-09,Harbor,Croissant,4,2.80,Paid
+2026-01-09,Harbor,Cinnamon bun,16,3.75,Paid
+2026-01-09,Harbor,Rye loaf,17,5.90,Paid
+2026-01-09,Harbor,Cinnamon bun,14,3.75,Paid
+2026-01-09,Old Town,Rye loaf,12,5.90,Paid
+2026-01-09,Old Town,Sourdough,16,6.50,Paid
+2026-01-09,Old Town,Sourdough,12,6.50,Paid
+2026-01-09,Old Town,Croissant,10,2.80,Paid
+2026-01-09,Online,Croissant,4,2.80,Paid
+2026-01-09,Online,Baguette,12,3.20,Paid
+2026-01-09,Online,Rye loaf,9,5.90,Paid
+2026-01-10,Riverside,Croissant,4,2.80,Paid
+2026-01-10,Riverside,Baguette,18,3.20,Paid
+2026-01-10,Riverside,Rye loaf,17,5.90,Paid
+2026-01-10,Riverside,Cinnamon bun,17,3.75,Paid
+2026-01-10,Riverside,Rye loaf,6,5.90,Paid
+2026-01-10,Riverside,Rye loaf,12,5.90,Paid
+2026-01-10,Riverside,Cinnamon bun,16,3.75,Paid
+2026-01-10,Riverside,Sourdough,16,6.50,Paid
+2026-01-10,Riverside,Croissant,6,2.80,Paid
+2026-01-10,Harbor,Rye loaf,4,5.90,Paid
+2026-01-10,Harbor,Rye loaf,12,5.90,Paid
+2026-01-10,Harbor,Sourdough,18,6.50,Paid
+2026-01-10,Harbor,Croissant,7,2.80,Paid
+2026-01-10,Harbor,Sourdough,12,6.50,Paid
+2026-01-10,Old Town,Sourdough,11,6.50,Paid
+2026-01-10,Old Town,Rye loaf,13,5.90,Paid
+2026-01-10,Old Town,Baguette,11,3.20,Paid
+2026-01-10,Old Town,Cinnamon bun,12,3.75,Paid
+2026-01-10,Online,Rye loaf,18,5.90,Paid
+2026-01-10,Online,Cinnamon bun,6,3.75,Paid
+2026-01-10,Online,Cinnamon bun,11,3.75,Paid
+2026-01-10,Online,Croissant,10,2.80,Paid
+2026-01-11,Riverside,Sourdough,18,6.50,Paid
+2026-01-11,Riverside,Baguette,6,3.20,Paid
+2026-01-11,Riverside,Croissant,11,2.80,Paid
+2026-01-11,Riverside,Sourdough,10,6.50,Paid
+2026-01-11,Riverside,Croissant,14,2.80,Paid
+2026-01-11,Riverside,Croissant,15,2.80,Paid
+2026-01-11,Riverside,Rye loaf,10,5.90,Paid
+2026-01-11,Riverside,Croissant,9,2.80,Paid
+2026-01-11,Harbor,Sourdough,9,6.50,Paid
+2026-01-11,Harbor,Cinnamon bun,15,3.75,Paid
+2026-01-11,Harbor,Baguette,12,3.20,Paid
+2026-01-11,Harbor,Rye loaf,5,5.90,Paid
+2026-01-11,Harbor,Croissant,18,2.80,Paid
+2026-01-11,Harbor,Baguette,8,3.20,Paid
+2026-01-11,Old Town,Baguette,16,3.20,Paid
+2026-01-11,Old Town,Cinnamon bun,17,3.75,Paid
+2026-01-11,Old Town,Baguette,10,3.20,Paid
+2026-01-11,Old Town,Rye loaf,13,5.90,Paid
+2026-01-11,Old Town,Baguette,5,3.20,Paid
+2026-01-11,Online,Cinnamon bun,18,3.75,Paid
+2026-01-11,Online,Sourdough,14,6.50,Paid
+2026-01-11,Online,Baguette,5,3.20,Paid
+2026-01-11,Online,Croissant,5,2.80,Paid
+2026-01-12,Riverside,Cinnamon bun,4,3.75,Paid
+2026-01-12,Riverside,Rye loaf,10,5.90,Paid
+2026-01-12,Riverside,Baguette,13,3.20,Paid
+2026-01-12,Riverside,Rye loaf,15,5.90,Paid
+2026-01-12,Riverside,Sourdough,6,6.50,Paid
+2026-01-12,Riverside,Croissant,7,2.80,Paid
+2026-01-12,Harbor,Rye loaf,16,5.90,Paid
+2026-01-12,Harbor,Cinnamon bun,12,3.75,Paid
+2026-01-12,Harbor,Baguette,9,3.20,Paid
+2026-01-12,Harbor,Baguette,4,3.20,Paid
+2026-01-12,Harbor,Rye loaf,12,5.90,Paid
+2026-01-12,Old Town,Croissant,18,2.80,Paid
+2026-01-12,Old Town,Cinnamon bun,14,3.75,Paid
+2026-01-12,Old Town,Cinnamon bun,12,3.75,Paid
+2026-01-12,Old Town,Croissant,7,2.80,Paid
+2026-01-12,Old Town,Croissant,10,2.80,Paid
+2026-01-12,Online,Croissant,4,2.80,Paid
+2026-01-12,Online,Baguette,10,3.20,Paid
+2026-01-13,Riverside,Cinnamon bun,17,3.75,Paid
+2026-01-13,Riverside,Baguette,13,3.20,Paid
+2026-01-13,Riverside,Baguette,4,3.20,Paid
+2026-01-13,Riverside,Croissant,8,2.80,Paid
+2026-01-13,Riverside,Baguette,9,3.20,Paid
+2026-01-13,Riverside,Rye loaf,9,5.90,Paid
+2026-01-13,Harbor,Croissant,9,2.80,Paid
+2026-01-13,Harbor,Baguette,10,3.20,Paid
+2026-01-13,Harbor,Baguette,12,3.20,Paid
+2026-01-13,Harbor,Croissant,12,2.80,Paid
+2026-01-13,Harbor,Sourdough,8,6.50,Paid
+2026-01-13,Old Town,Cinnamon bun,13,3.75,Paid
+2026-01-13,Old Town,Sourdough,8,6.50,Paid
+2026-01-13,Old Town,Croissant,5,2.80,Paid
+2026-01-13,Old Town,Rye loaf,17,5.90,Paid
+2026-01-13,Online,Baguette,15,3.20,Paid
+2026-01-13,Online,Croissant,8,2.80,Paid
+2026-01-13,Online,Croissant,4,2.80,Paid
+2026-01-13,Online,Rye loaf,14,5.90,Paid
+2026-01-14,Riverside,Rye loaf,16,5.90,Paid
+2026-01-14,Riverside,Sourdough,17,6.50,Paid
+2026-01-14,Riverside,Croissant,5,2.80,Paid
+2026-01-14,Riverside,Croissant,14,2.80,Paid
+2026-01-14,Riverside,Sourdough,10,6.50,Paid
+2026-01-14,Riverside,Rye loaf,4,5.90,Paid
+2026-01-14,Riverside,Rye loaf,14,5.90,Paid
+2026-01-14,Harbor,Sourdough,11,6.50,Paid
+2026-01-14,Harbor,Rye loaf,18,5.90,Paid
+2026-01-14,Harbor,Rye loaf,5,5.90,Paid
+2026-01-14,Harbor,Cinnamon bun,8,3.75,Paid
+2026-01-14,Harbor,Baguette,7,3.20,Paid
+2026-01-14,Old Town,Croissant,15,2.80,Paid
+2026-01-14,Old Town,Cinnamon bun,11,3.75,Paid
+2026-01-14,Old Town,Sourdough,11,6.50,Paid
+2026-01-14,Old Town,Baguette,16,3.20,Paid
+2026-01-14,Online,Sourdough,13,6.50,Paid
+2026-01-14,Online,Baguette,14,3.20,Paid
+2026-01-14,Online,Baguette,13,3.20,Paid
+2026-01-15,Riverside,Cinnamon bun,4,3.75,Paid
+2026-01-15,Riverside,Sourdough,15,6.50,Paid
+2026-01-15,Riverside,Cinnamon bun,8,3.75,Paid
+2026-01-15,Riverside,Baguette,11,3.20,Paid
+2026-01-15,Riverside,Sourdough,18,6.50,Paid
+2026-01-15,Riverside,Baguette,5,3.20,Paid
+2026-01-15,Harbor,Baguette,11,3.20,Paid
+2026-01-15,Harbor,Rye loaf,11,5.90,Paid
+2026-01-15,Harbor,Cinnamon bun,7,3.75,Paid
+2026-01-15,Harbor,Croissant,5,2.80,Paid
+2026-01-15,Old Town,Rye loaf,8,5.90,Paid
+2026-01-15,Old Town,Croissant,13,2.80,Paid
+2026-01-15,Old Town,Rye loaf,8,5.90,Paid
+2026-01-15,Old Town,Baguette,7,3.20,Paid
+2026-01-15,Online,Cinnamon bun,4,3.75,Paid
+2026-01-15,Online,Cinnamon bun,14,3.75,Paid
+2026-01-15,Online,Baguette,15,3.20,Paid
+2026-01-15,Online,Baguette,10,3.20,Paid
+2026-01-16,Riverside,Sourdough,9,6.50,Paid
+2026-01-16,Riverside,Cinnamon bun,5,3.75,Paid
+2026-01-16,Riverside,Croissant,15,2.80,Paid
+2026-01-16,Riverside,Baguette,8,3.20,Paid
+2026-01-16,Riverside,Cinnamon bun,10,3.75,Paid
+2026-01-16,Riverside,Rye loaf,5,5.90,Paid
+2026-01-16,Riverside,Cinnamon bun,16,3.75,Paid
+2026-01-16,Harbor,Baguette,5,3.20,Paid
+2026-01-16,Harbor,Baguette,14,3.20,Paid
+2026-01-16,Harbor,Croissant,8,2.80,Paid
+2026-01-16,Harbor,Baguette,7,3.20,Paid
+2026-01-16,Old Town,Sourdough,16,6.50,Paid
+2026-01-16,Old Town,Cinnamon bun,18,3.75,Paid
+2026-01-16,Old Town,Rye loaf,12,5.90,Paid
+2026-01-16,Old Town,Sourdough,4,6.50,Paid
+2026-01-16,Old Town,Cinnamon bun,11,3.75,Paid
+2026-01-16,Online,Baguette,11,3.20,Paid
+2026-01-16,Online,Rye loaf,6,5.90,Paid
+2026-01-16,Online,Cinnamon bun,9,3.75,Paid
+2026-01-17,Riverside,Baguette,10,3.20,Paid
+2026-01-17,Riverside,Baguette,11,3.20,Paid
+2026-01-17,Riverside,Cinnamon bun,5,3.75,Paid
+2026-01-17,Riverside,Croissant,5,2.80,Paid
+2026-01-17,Riverside,Cinnamon bun,12,3.75,Paid
+2026-01-17,Riverside,Baguette,16,3.20,Paid
+2026-01-17,Riverside,Croissant,12,2.80,Paid
+2026-01-17,Riverside,Sourdough,6,6.50,Paid
+2026-01-17,Harbor,Baguette,7,3.20,Paid
+2026-01-17,Harbor,Rye loaf,7,5.90,Paid
+2026-01-17,Harbor,Cinnamon bun,10,3.75,Paid
+2026-01-17,Harbor,Rye loaf,7,5.90,Paid
+2026-01-17,Harbor,Baguette,16,3.20,Paid
+2026-01-17,Old Town,Rye loaf,9,5.90,Paid
+2026-01-17,Old Town,Rye loaf,12,5.90,Paid
+2026-01-17,Old Town,Croissant,5,2.80,Paid
+2026-01-17,Old Town,Croissant,10,2.80,Paid
+2026-01-17,Old Town,Cinnamon bun,10,3.75,Paid
+2026-01-17,Online,Croissant,4,2.80,Paid
+2026-01-17,Online,Cinnamon bun,13,3.75,Paid
+2026-01-17,Online,Sourdough,10,6.50,Paid
+2026-01-18,Riverside,Cinnamon bun,7,3.75,Paid
+2026-01-18,Riverside,Croissant,6,2.80,Paid
+2026-01-18,Riverside,Sourdough,17,6.50,Paid
+2026-01-18,Riverside,Cinnamon bun,5,3.75,Paid
+2026-01-18,Riverside,Sourdough,4,6.50,Paid
+2026-01-18,Riverside,Croissant,13,2.80,Paid
+2026-01-18,Riverside,Baguette,6,3.20,Paid
+2026-01-18,Riverside,Rye loaf,14,5.90,Paid
+2026-01-18,Riverside,Sourdough,5,6.50,Paid
+2026-01-18,Harbor,Cinnamon bun,8,3.75,Paid
+2026-01-18,Harbor,Rye loaf,4,5.90,Paid
+2026-01-18,Harbor,Baguette,11,3.20,Paid
+2026-01-18,Harbor,Baguette,14,3.20,Paid
+2026-01-18,Harbor,Croissant,11,2.80,Paid
+2026-01-18,Harbor,Rye loaf,7,5.90,Paid
+2026-01-18,Old Town,Baguette,4,3.20,Paid
+2026-01-18,Old Town,Cinnamon bun,18,3.75,Paid
+2026-01-18,Old Town,Cinnamon bun,5,3.75,Paid
+2026-01-18,Old Town,Cinnamon bun,18,3.75,Paid
+2026-01-18,Old Town,Cinnamon bun,4,3.75,Paid
+2026-01-18,Old Town,Cinnamon bun,9,3.75,Paid
+2026-01-18,Online,Sourdough,16,6.50,Paid
+2026-01-18,Online,Rye loaf,5,5.90,Paid
+2026-01-18,Online,Croissant,8,2.80,Paid
+2026-01-18,Online,Croissant,7,2.80,Paid
+2026-01-19,Riverside,Baguette,5,3.20,Paid
+2026-01-19,Riverside,Cinnamon bun,13,3.75,Paid
+2026-01-19,Riverside,Croissant,11,2.80,Paid
+2026-01-19,Riverside,Sourdough,13,6.50,Paid
+2026-01-19,Riverside,Cinnamon bun,4,3.75,Paid
+2026-01-19,Riverside,Rye loaf,6,5.90,Paid
+2026-01-19,Riverside,Sourdough,6,6.50,Paid
+2026-01-19,Harbor,Sourdough,5,6.50,Paid
+2026-01-19,Harbor,Baguette,7,3.20,Paid
+2026-01-19,Harbor,Rye loaf,15,5.90,Paid
+2026-01-19,Harbor,Baguette,14,3.20,Paid
+2026-01-19,Harbor,Baguette,9,3.20,Paid
+2026-01-19,Old Town,Sourdough,5,6.50,Paid
+2026-01-19,Old Town,Baguette,10,3.20,Paid
+2026-01-19,Old Town,Sourdough,12,6.50,Paid
+2026-01-19,Online,Cinnamon bun,9,3.75,Paid
+2026-01-19,Online,Baguette,17,3.20,Paid
+2026-01-19,Online,Sourdough,4,6.50,Paid
+2026-01-20,Riverside,Baguette,12,3.20,Paid
+2026-01-20,Riverside,Croissant,9,2.80,Paid
+2026-01-20,Riverside,Cinnamon bun,4,3.75,Paid
+2026-01-20,Riverside,Croissant,16,2.80,Paid
+2026-01-20,Riverside,Cinnamon bun,4,3.75,Paid
+2026-01-20,Riverside,Cinnamon bun,5,3.75,Paid
+2026-01-20,Riverside,Sourdough,8,6.50,Paid
+2026-01-20,Harbor,Rye loaf,9,5.90,Paid
+2026-01-20,Harbor,Baguette,13,3.20,Paid
+2026-01-20,Harbor,Baguette,18,3.20,Paid
+2026-01-20,Harbor,Sourdough,15,6.50,Paid
+2026-01-20,Old Town,Sourdough,17,6.50,Paid
+2026-01-20,Old Town,Cinnamon bun,15,3.75,Paid
+2026-01-20,Old Town,Cinnamon bun,16,3.75,Paid
+2026-01-20,Online,Cinnamon bun,6,3.75,Paid
+2026-01-20,Online,Croissant,4,2.80,Paid
+2026-01-20,Online,Baguette,17,3.20,Paid
+2026-01-20,Online,Croissant,13,2.80,Paid
+2026-01-21,Riverside,Cinnamon bun,9,3.75,Paid
+2026-01-21,Riverside,Rye loaf,5,5.90,Paid
+2026-01-21,Riverside,Cinnamon bun,16,3.75,Paid
+2026-01-21,Riverside,Cinnamon bun,5,3.75,Paid
+2026-01-21,Riverside,Cinnamon bun,12,3.75,Paid
+2026-01-21,Riverside,Croissant,10,2.80,Paid
+2026-01-21,Riverside,Sourdough,8,6.50,Paid
+2026-01-21,Harbor,Sourdough,10,6.50,Paid
+2026-01-21,Harbor,Cinnamon bun,6,3.75,Paid
+2026-01-21,Harbor,Cinnamon bun,11,3.75,Paid
+2026-01-21,Harbor,Croissant,15,2.80,Paid
+2026-01-21,Harbor,Sourdough,16,6.50,Paid
+2026-01-21,Old Town,Baguette,13,3.20,Paid
+2026-01-21,Old Town,Baguette,15,3.20,Paid
+2026-01-21,Old Town,Cinnamon bun,7,3.75,Paid
+2026-01-21,Old Town,Croissant,6,2.80,Paid
+2026-01-21,Online,Baguette,5,3.20,Paid
+2026-01-21,Online,Croissant,12,2.80,Paid
+2026-01-21,Online,Sourdough,14,6.50,Paid
+2026-01-22,Riverside,Sourdough,4,6.50,Paid
+2026-01-22,Riverside,Croissant,17,2.80,Paid
+2026-01-22,Riverside,Baguette,4,3.20,Paid
+2026-01-22,Riverside,Croissant,5,2.80,Paid
+2026-01-22,Riverside,Rye loaf,17,5.90,Paid
+2026-01-22,Riverside,Sourdough,9,6.50,Paid
+2026-01-22,Harbor,Cinnamon bun,13,3.75,Paid
+2026-01-22,Harbor,Sourdough,5,6.50,Paid
+2026-01-22,Harbor,Rye loaf,9,5.90,Paid
+2026-01-22,Harbor,Baguette,9,3.20,Paid
+2026-01-22,Harbor,Croissant,8,2.80,Paid
+2026-01-22,Old Town,Sourdough,17,6.50,Paid
+2026-01-22,Old Town,Baguette,6,3.20,Paid
+2026-01-22,Old Town,Sourdough,7,6.50,Paid
+2026-01-22,Old Town,Cinnamon bun,12,3.75,Paid
+2026-01-22,Online,Sourdough,16,6.50,Paid
+2026-01-22,Online,Rye loaf,6,5.90,Paid
+2026-01-22,Online,Sourdough,14,6.50,Paid
+2026-01-22,Online,Baguette,10,3.20,Paid
+2026-01-23,Riverside,Cinnamon bun,4,3.75,Paid
+2026-01-23,Riverside,Rye loaf,18,5.90,Paid
+2026-01-23,Riverside,Cinnamon bun,4,3.75,Paid
+2026-01-23,Riverside,Baguette,14,3.20,Paid
+2026-01-23,Riverside,Cinnamon bun,7,3.75,Paid
+2026-01-23,Riverside,Cinnamon bun,18,3.75,Paid
+2026-01-23,Riverside,Sourdough,17,6.50,Paid
+2026-01-23,Harbor,Cinnamon bun,16,3.75,Paid
+2026-01-23,Harbor,Sourdough,4,6.50,Paid
+2026-01-23,Harbor,Cinnamon bun,5,3.75,Paid
+2026-01-23,Harbor,Baguette,15,3.20,Paid
+2026-01-23,Harbor,Croissant,9,2.80,Paid
+2026-01-23,Old Town,Sourdough,5,6.50,Paid
+2026-01-23,Old Town,Croissant,8,2.80,Paid
+2026-01-23,Old Town,Sourdough,18,6.50,Paid
+2026-01-23,Old Town,Sourdough,13,6.50,Paid
+2026-01-23,Online,Sourdough,18,6.50,Paid
+2026-01-23,Online,Croissant,14,2.80,Paid
+2026-01-23,Online,Croissant,13,2.80,Paid
+2026-01-23,Online,Croissant,17,2.80,Paid
+2026-01-24,Riverside,Sourdough,10,6.50,Paid
+2026-01-24,Riverside,Croissant,10,2.80,Paid
+2026-01-24,Riverside,Croissant,7,2.80,Paid
+2026-01-24,Riverside,Croissant,4,2.80,Paid
+2026-01-24,Riverside,Sourdough,14,6.50,Paid
+2026-01-24,Riverside,Sourdough,10,6.50,Paid
+2026-01-24,Riverside,Rye loaf,17,5.90,Paid
+2026-01-24,Riverside,Baguette,14,3.20,Paid
+2026-01-24,Harbor,Cinnamon bun,10,3.75,Paid
+2026-01-24,Harbor,Cinnamon bun,12,3.75,Paid
+2026-01-24,Harbor,Sourdough,4,6.50,Paid
+2026-01-24,Harbor,Cinnamon bun,11,3.75,Paid
+2026-01-24,Harbor,Rye loaf,16,5.90,Paid
+2026-01-24,Harbor,Croissant,16,2.80,Paid
+2026-01-24,Old Town,Sourdough,6,6.50,Paid
+2026-01-24,Old Town,Baguette,5,3.20,Paid
+2026-01-24,Old Town,Rye loaf,12,5.90,Paid
+2026-01-24,Old Town,Sourdough,14,6.50,Paid
+2026-01-24,Online,Rye loaf,5,5.90,Paid
+2026-01-24,Online,Rye loaf,18,5.90,Paid
+2026-01-24,Online,Croissant,4,2.80,Paid
+2026-01-24,Online,Rye loaf,15,5.90,Paid
+2026-01-25,Riverside,Croissant,6,2.80,Paid
+2026-01-25,Riverside,Cinnamon bun,8,3.75,Paid
+2026-01-25,Riverside,Croissant,14,2.80,Paid
+2026-01-25,Riverside,Croissant,5,2.80,Paid
+2026-01-25,Riverside,Rye loaf,16,5.90,Paid
+2026-01-25,Riverside,Baguette,18,3.20,Paid
+2026-01-25,Riverside,Cinnamon bun,6,3.75,Paid
+2026-01-25,Harbor,Croissant,13,2.80,Paid
+2026-01-25,Harbor,Rye loaf,7,5.90,Paid
+2026-01-25,Harbor,Sourdough,7,6.50,Paid
+2026-01-25,Harbor,Croissant,14,2.80,Paid
+2026-01-25,Harbor,Baguette,18,3.20,Paid
+2026-01-25,Harbor,Baguette,5,3.20,Paid
+2026-01-25,Harbor,Sourdough,14,6.50,Paid
+2026-01-25,Old Town,Rye loaf,12,5.90,Paid
+2026-01-25,Old Town,Sourdough,8,6.50,Paid
+2026-01-25,Old Town,Cinnamon bun,15,3.75,Paid
+2026-01-25,Old Town,Baguette,10,3.20,Paid
+2026-01-25,Old Town,Rye loaf,6,5.90,Paid
+2026-01-25,Old Town,Sourdough,11,6.50,Paid
+2026-01-25,Online,Baguette,17,3.20,Paid
+2026-01-25,Online,Baguette,14,3.20,Paid
+2026-01-25,Online,Rye loaf,18,5.90,Paid
+2026-01-26,Riverside,Sourdough,15,6.50,Paid
+2026-01-26,Riverside,Croissant,8,2.80,Paid
+2026-01-26,Riverside,Cinnamon bun,10,3.75,Paid
+2026-01-26,Riverside,Sourdough,6,6.50,Paid
+2026-01-26,Riverside,Rye loaf,14,5.90,Paid
+2026-01-26,Riverside,Sourdough,4,6.50,Paid
+2026-01-26,Riverside,Baguette,5,3.20,Paid
+2026-01-26,Harbor,Cinnamon bun,13,3.75,Paid
+2026-01-26,Harbor,Croissant,7,2.80,Paid
+2026-01-26,Harbor,Cinnamon bun,6,3.75,Paid
+2026-01-26,Harbor,Croissant,15,2.80,Paid
+2026-01-26,Harbor,Sourdough,5,6.50,Paid
+2026-01-26,Old Town,Cinnamon bun,16,3.75,Paid
+2026-01-26,Old Town,Sourdough,4,6.50,Paid
+2026-01-26,Old Town,Rye loaf,18,5.90,Paid
+2026-01-26,Old Town,Rye loaf,11,5.90,Paid
+2026-01-26,Online,Croissant,6,2.80,Paid
+2026-01-26,Online,Sourdough,4,6.50,Paid
+2026-01-26,Online,Cinnamon bun,6,3.75,Paid
+2026-01-26,Online,Sourdough,18,6.50,Paid
+2026-01-27,Riverside,Rye loaf,12,5.90,Paid
+2026-01-27,Riverside,Croissant,6,2.80,Paid
+2026-01-27,Riverside,Rye loaf,13,5.90,Paid
+2026-01-27,Riverside,Cinnamon bun,17,3.75,Paid
+2026-01-27,Riverside,Rye loaf,8,5.90,Paid
+2026-01-27,Riverside,Sourdough,18,6.50,Paid
+2026-01-27,Harbor,Rye loaf,4,5.90,Paid
+2026-01-27,Harbor,Cinnamon bun,15,3.75,Paid
+2026-01-27,Harbor,Sourdough,15,6.50,Paid
+2026-01-27,Harbor,Croissant,7,2.80,Paid
+2026-01-27,Harbor,Baguette,7,3.20,Paid
+2026-01-27,Harbor,Sourdough,9,6.50,Paid
+2026-01-27,Old Town,Sourdough,8,6.50,Paid
+2026-01-27,Old Town,Cinnamon bun,14,3.75,Paid
+2026-01-27,Old Town,Rye loaf,8,5.90,Paid
+2026-01-27,Old Town,Croissant,5,2.80,Paid
+2026-01-27,Online,Croissant,8,2.80,Paid
+2026-01-27,Online,Croissant,6,2.80,Paid
+2026-01-28,Riverside,Croissant,18,2.80,Paid
+2026-01-28,Riverside,Rye loaf,7,5.90,Paid
+2026-01-28,Riverside,Rye loaf,11,5.90,Paid
+2026-01-28,Riverside,Rye loaf,15,5.90,Refunded
+2026-01-28,Riverside,Sourdough,10,6.50,Paid
+2026-01-28,Riverside,Croissant,13,2.80,Paid
+2026-01-28,Riverside,Croissant,10,2.80,Paid
+2026-01-28,Harbor,Rye loaf,18,5.90,Paid
+2026-01-28,Harbor,Sourdough,4,6.50,Paid
+2026-01-28,Harbor,Rye loaf,18,5.90,Paid
+2026-01-28,Harbor,Croissant,15,2.80,Paid
+2026-01-28,Old Town,Croissant,15,2.80,Paid
+2026-01-28,Old Town,Sourdough,15,6.50,Paid
+2026-01-28,Old Town,Sourdough,5,6.50,Paid
+2026-01-28,Online,Croissant,17,2.80,Paid
+2026-01-28,Online,Rye loaf,18,5.90,Paid
+2026-01-28,Online,Cinnamon bun,5,3.75,Paid
+2026-01-29,Riverside,Sourdough,4,6.50,Paid
+2026-01-29,Riverside,Sourdough,17,6.50,Paid
+2026-01-29,Riverside,Baguette,11,3.20,Paid
+2026-01-29,Riverside,Sourdough,16,6.50,Paid
+2026-01-29,Riverside,Croissant,8,2.80,Paid
+2026-01-29,Riverside,Cinnamon bun,8,3.75,Paid
+2026-01-29,Riverside,Baguette,18,3.20,Paid
+2026-01-29,Harbor,Baguette,16,3.20,Paid
+2026-01-29,Harbor,Rye loaf,11,5.90,Paid
+2026-01-29,Harbor,Rye loaf,15,5.90,Paid
+2026-01-29,Harbor,Cinnamon bun,4,3.75,Paid
+2026-01-29,Harbor,Sourdough,9,6.50,Paid
+2026-01-29,Old Town,Rye loaf,13,5.90,Paid
+2026-01-29,Old Town,Sourdough,13,6.50,Paid
+2026-01-29,Old Town,Croissant,10,2.80,Refunded
+2026-01-29,Online,Baguette,16,3.20,Paid
+2026-01-29,Online,Sourdough,4,6.50,Paid
+2026-01-29,Online,Sourdough,11,6.50,Paid
+2026-01-30,Riverside,Cinnamon bun,13,3.75,Paid
+2026-01-30,Riverside,Rye loaf,8,5.90,Paid
+2026-01-30,Riverside,Croissant,8,2.80,Paid
+2026-01-30,Riverside,Croissant,11,2.80,Paid
+2026-01-30,Riverside,Sourdough,11,6.50,Paid
+2026-01-30,Riverside,Rye loaf,16,5.90,Paid
+2026-01-30,Riverside,Baguette,9,3.20,Paid
+2026-01-30,Harbor,Sourdough,10,6.50,Paid
+2026-01-30,Harbor,Sourdough,9,6.50,Paid
+2026-01-30,Harbor,Baguette,10,3.20,Paid
+2026-01-30,Harbor,Rye loaf,6,5.90,Paid
+2026-01-30,Harbor,Croissant,11,2.80,Paid
+2026-01-30,Harbor,Rye loaf,16,5.90,Paid
+2026-01-30,Old Town,Baguette,13,3.20,Paid
+2026-01-30,Old Town,Croissant,17,2.80,Paid
+2026-01-30,Old Town,Rye loaf,15,5.90,Paid
+2026-01-30,Online,Cinnamon bun,15,3.75,Paid
+2026-01-30,Online,Rye loaf,7,5.90,Paid
+2026-01-30,Online,Cinnamon bun,14,3.75,Paid
+2026-01-30,Online,Croissant,12,2.80,Paid
+2026-01-31,Riverside,Rye loaf,6,5.90,Paid
+2026-01-31,Riverside,Croissant,15,2.80,Paid
+2026-01-31,Riverside,Rye loaf,9,5.90,Paid
+2026-01-31,Riverside,Baguette,7,3.20,Paid
+2026-01-31,Riverside,Sourdough,6,6.50,Paid
+2026-01-31,Riverside,Sourdough,7,6.50,Paid
+2026-01-31,Riverside,Croissant,16,2.80,Paid
+2026-01-31,Riverside,Baguette,10,3.20,Paid
+2026-01-31,Harbor,Sourdough,8,6.50,Paid
+2026-01-31,Harbor,Cinnamon bun,11,3.75,Paid
+2026-01-31,Harbor,Cinnamon bun,17,3.75,Paid
+2026-01-31,Harbor,Croissant,12,2.80,Paid
+2026-01-31,Harbor,Baguette,11,3.20,Paid
+2026-01-31,Old Town,Rye loaf,15,5.90,Paid
+2026-01-31,Old Town,Croissant,18,2.80,Paid
+2026-01-31,Old Town,Rye loaf,13,5.90,Paid
+2026-01-31,Old Town,Cinnamon bun,17,3.75,Paid
+2026-01-31,Old Town,Rye loaf,17,5.90,Paid
+2026-01-31,Online,Sourdough,11,6.50,Paid
+2026-01-31,Online,Baguette,14,3.20,Paid
+2026-01-31,Online,Cinnamon bun,7,3.75,Paid
+2026-01-31,Online,Croissant,8,2.80,Paid
+2026-02-01,Riverside,Cinnamon bun,4,3.75,Paid
+2026-02-01,Riverside,Cinnamon bun,12,3.75,Paid
+2026-02-01,Riverside,Croissant,18,2.80,Paid
+2026-02-01,Riverside,Sourdough,10,6.50,Paid
+2026-02-01,Riverside,Sourdough,4,6.50,Paid
+2026-02-01,Riverside,Croissant,6,2.80,Paid
+2026-02-01,Riverside,Croissant,12,2.80,Paid
+2026-02-01,Riverside,Rye loaf,11,5.90,Paid
+2026-02-01,Riverside,Cinnamon bun,12,3.75,Paid
+2026-02-01,Harbor,Rye loaf,9,5.90,Paid
+2026-02-01,Harbor,Cinnamon bun,7,3.75,Paid
+2026-02-01,Harbor,Croissant,10,2.80,Paid
+2026-02-01,Harbor,Sourdough,15,6.50,Paid
+2026-02-01,Harbor,Baguette,14,3.20,Paid
+2026-02-01,Harbor,Baguette,10,3.20,Paid
+2026-02-01,Old Town,Sourdough,10,6.50,Paid
+2026-02-01,Old Town,Baguette,13,3.20,Paid
+2026-02-01,Old Town,Croissant,8,2.80,Paid
+2026-02-01,Old Town,Rye loaf,7,5.90,Paid
+2026-02-01,Online,Cinnamon bun,7,3.75,Paid
+2026-02-01,Online,Sourdough,16,6.50,Paid
+2026-02-01,Online,Croissant,11,2.80,Paid
+2026-02-01,Online,Croissant,17,2.80,Paid
+2026-02-01,Online,Baguette,14,3.20,Paid
+2026-02-02,Riverside,Cinnamon bun,8,3.75,Paid
+2026-02-02,Riverside,Croissant,16,2.80,Paid
+2026-02-02,Riverside,Baguette,16,3.20,Paid
+2026-02-02,Riverside,Baguette,15,3.20,Paid
+2026-02-02,Riverside,Baguette,10,3.20,Paid
+2026-02-02,Riverside,Cinnamon bun,4,3.75,Paid
+2026-02-02,Riverside,Baguette,9,3.20,Paid
+2026-02-02,Riverside,Baguette,9,3.20,Paid
+2026-02-02,Harbor,Rye loaf,14,5.90,Paid
+2026-02-02,Harbor,Baguette,6,3.20,Paid
+2026-02-02,Harbor,Cinnamon bun,4,3.75,Paid
+2026-02-02,Harbor,Rye loaf,18,5.90,Paid
+2026-02-02,Harbor,Croissant,12,2.80,Paid
+2026-02-02,Harbor,Rye loaf,4,5.90,Paid
+2026-02-02,Old Town,Sourdough,14,6.50,Paid
+2026-02-02,Old Town,Rye loaf,5,5.90,Paid
+2026-02-02,Old Town,Croissant,6,2.80,Paid
+2026-02-02,Old Town,Baguette,16,3.20,Paid
+2026-02-02,Online,Rye loaf,6,5.90,Paid
+2026-02-02,Online,Rye loaf,16,5.90,Paid
+2026-02-02,Online,Rye loaf,16,5.90,Paid
+2026-02-02,Online,Baguette,7,3.20,Paid
+2026-02-03,Riverside,Rye loaf,5,5.90,Paid
+2026-02-03,Riverside,Cinnamon bun,14,3.75,Paid
+2026-02-03,Riverside,Rye loaf,5,5.90,Paid
+2026-02-03,Riverside,Croissant,17,2.80,Paid
+2026-02-03,Riverside,Cinnamon bun,12,3.75,Paid
+2026-02-03,Riverside,Cinnamon bun,18,3.75,Paid
+2026-02-03,Riverside,Cinnamon bun,7,3.75,Paid
+2026-02-03,Harbor,Croissant,17,2.80,Paid
+2026-02-03,Harbor,Rye loaf,11,5.90,Paid
+2026-02-03,Harbor,Cinnamon bun,9,3.75,Paid
+2026-02-03,Harbor,Sourdough,6,6.50,Paid
+2026-02-03,Old Town,Sourdough,13,6.50,Paid
+2026-02-03,Old Town,Baguette,16,3.20,Paid
+2026-02-03,Old Town,Rye loaf,11,5.90,Paid
+2026-02-03,Online,Sourdough,7,6.50,Paid
+2026-02-03,Online,Croissant,9,2.80,Paid
+2026-02-03,Online,Baguette,9,3.20,Paid
+2026-02-04,Riverside,Baguette,10,3.20,Paid
+2026-02-04,Riverside,Baguette,12,3.20,Paid
+2026-02-04,Riverside,Baguette,8,3.20,Paid
+2026-02-04,Riverside,Cinnamon bun,10,3.75,Paid
+2026-02-04,Riverside,Baguette,17,3.20,Paid
+2026-02-04,Riverside,Croissant,14,2.80,Paid
+2026-02-04,Riverside,Sourdough,9,6.50,Paid
+2026-02-04,Harbor,Croissant,13,2.80,Paid
+2026-02-04,Harbor,Sourdough,16,6.50,Paid
+2026-02-04,Harbor,Cinnamon bun,15,3.75,Paid
+2026-02-04,Harbor,Cinnamon bun,12,3.75,Paid
+2026-02-04,Harbor,Cinnamon bun,8,3.75,Paid
+2026-02-04,Old Town,Croissant,17,2.80,Paid
+2026-02-04,Old Town,Rye loaf,16,5.90,Paid
+2026-02-04,Old Town,Rye loaf,18,5.90,Paid
+2026-02-04,Online,Rye loaf,6,5.90,Paid
+2026-02-04,Online,Rye loaf,18,5.90,Paid
+2026-02-04,Online,Croissant,4,2.80,Paid
+2026-02-04,Online,Cinnamon bun,14,3.75,Paid
+2026-02-05,Riverside,Croissant,17,2.80,Paid
+2026-02-05,Riverside,Sourdough,18,6.50,Paid
+2026-02-05,Riverside,Sourdough,9,6.50,Paid
+2026-02-05,Riverside,Croissant,16,2.80,Paid
+2026-02-05,Riverside,Baguette,17,3.20,Paid
+2026-02-05,Riverside,Cinnamon bun,4,3.75,Paid
+2026-02-05,Harbor,Rye loaf,14,5.90,Paid
+2026-02-05,Harbor,Sourdough,11,6.50,Paid
+2026-02-05,Harbor,Sourdough,17,6.50,Paid
+2026-02-05,Harbor,Cinnamon bun,13,3.75,Paid
+2026-02-05,Harbor,Cinnamon bun,11,3.75,Paid
+2026-02-05,Harbor,Cinnamon bun,13,3.75,Paid
+2026-02-05,Old Town,Cinnamon bun,16,3.75,Paid
+2026-02-05,Old Town,Sourdough,5,6.50,Paid
+2026-02-05,Old Town,Croissant,18,2.80,Paid
+2026-02-05,Old Town,Sourdough,10,6.50,Refunded
+2026-02-05,Online,Sourdough,7,6.50,Paid
+2026-02-05,Online,Croissant,11,2.80,Paid
+2026-02-06,Riverside,Cinnamon bun,15,3.75,Paid
+2026-02-06,Riverside,Sourdough,9,6.50,Paid
+2026-02-06,Riverside,Croissant,15,2.80,Paid
+2026-02-06,Riverside,Baguette,14,3.20,Paid
+2026-02-06,Riverside,Cinnamon bun,11,3.75,Paid
+2026-02-06,Riverside,Baguette,18,3.20,Paid
+2026-02-06,Riverside,Sourdough,4,6.50,Paid
+2026-02-06,Harbor,Cinnamon bun,8,3.75,Paid
+2026-02-06,Harbor,Rye loaf,6,5.90,Paid
+2026-02-06,Harbor,Cinnamon bun,13,3.75,Paid
+2026-02-06,Harbor,Baguette,13,3.20,Paid
+2026-02-06,Old Town,Croissant,6,2.80,Paid
+2026-02-06,Old Town,Sourdough,9,6.50,Paid
+2026-02-06,Old Town,Croissant,14,2.80,Paid
+2026-02-06,Old Town,Cinnamon bun,10,3.75,Paid
+2026-02-06,Old Town,Cinnamon bun,8,3.75,Paid
+2026-02-06,Online,Baguette,8,3.20,Paid
+2026-02-06,Online,Rye loaf,9,5.90,Paid
+2026-02-06,Online,Sourdough,17,6.50,Paid
+2026-02-07,Riverside,Rye loaf,10,5.90,Paid
+2026-02-07,Riverside,Croissant,10,2.80,Paid
+2026-02-07,Riverside,Cinnamon bun,13,3.75,Paid
+2026-02-07,Riverside,Croissant,16,2.80,Paid
+2026-02-07,Riverside,Sourdough,9,6.50,Paid
+2026-02-07,Riverside,Cinnamon bun,6,3.75,Paid
+2026-02-07,Riverside,Sourdough,8,6.50,Paid
+2026-02-07,Riverside,Rye loaf,6,5.90,Paid
+2026-02-07,Harbor,Baguette,12,3.20,Paid
+2026-02-07,Harbor,Rye loaf,11,5.90,Paid
+2026-02-07,Harbor,Croissant,16,2.80,Paid
+2026-02-07,Harbor,Croissant,8,2.80,Paid
+2026-02-07,Harbor,Cinnamon bun,11,3.75,Paid
+2026-02-07,Harbor,Baguette,13,3.20,Paid
+2026-02-07,Harbor,Cinnamon bun,11,3.75,Paid
+2026-02-07,Old Town,Sourdough,7,6.50,Paid
+2026-02-07,Old Town,Rye loaf,18,5.90,Paid
+2026-02-07,Old Town,Rye loaf,9,5.90,Paid
+2026-02-07,Old Town,Rye loaf,7,5.90,Paid
+2026-02-07,Old Town,Croissant,5,2.80,Paid
+2026-02-07,Online,Baguette,13,3.20,Paid
+2026-02-07,Online,Cinnamon bun,16,3.75,Paid
+2026-02-07,Online,Croissant,7,2.80,Paid
+2026-02-07,Online,Cinnamon bun,9,3.75,Paid
+2026-02-08,Riverside,Cinnamon bun,16,3.75,Paid
+2026-02-08,Riverside,Baguette,13,3.20,Paid
+2026-02-08,Riverside,Baguette,12,3.20,Paid
+2026-02-08,Riverside,Sourdough,4,6.50,Paid
+2026-02-08,Riverside,Rye loaf,11,5.90,Paid
+2026-02-08,Riverside,Croissant,8,2.80,Paid
+2026-02-08,Riverside,Baguette,10,3.20,Paid
+2026-02-08,Riverside,Cinnamon bun,16,3.75,Paid
+2026-02-08,Harbor,Baguette,17,3.20,Paid
+2026-02-08,Harbor,Croissant,6,2.80,Paid
+2026-02-08,Harbor,Sourdough,4,6.50,Paid
+2026-02-08,Harbor,Baguette,17,3.20,Paid
+2026-02-08,Harbor,Cinnamon bun,17,3.75,Paid
+2026-02-08,Harbor,Sourdough,17,6.50,Paid
+2026-02-08,Old Town,Sourdough,15,6.50,Paid
+2026-02-08,Old Town,Baguette,9,3.20,Paid
+2026-02-08,Old Town,Sourdough,18,6.50,Paid
+2026-02-08,Old Town,Cinnamon bun,6,3.75,Paid
+2026-02-08,Old Town,Croissant,9,2.80,Paid
+2026-02-08,Old Town,Croissant,6,2.80,Paid
+2026-02-08,Online,Baguette,4,3.20,Paid
+2026-02-08,Online,Sourdough,17,6.50,Paid
+2026-02-08,Online,Baguette,16,3.20,Paid
+2026-02-08,Online,Cinnamon bun,4,3.75,Paid
+2026-02-09,Riverside,Sourdough,7,6.50,Paid
+2026-02-09,Riverside,Baguette,13,3.20,Paid
+2026-02-09,Riverside,Sourdough,11,6.50,Paid
+2026-02-09,Riverside,Baguette,10,3.20,Paid
+2026-02-09,Riverside,Cinnamon bun,10,3.75,Paid
+2026-02-09,Riverside,Croissant,16,2.80,Paid
+2026-02-09,Riverside,Sourdough,11,6.50,Paid
+2026-02-09,Harbor,Sourdough,6,6.50,Paid
+2026-02-09,Harbor,Croissant,5,2.80,Paid
+2026-02-09,Harbor,Baguette,18,3.20,Paid
+2026-02-09,Harbor,Cinnamon bun,5,3.75,Paid
+2026-02-09,Harbor,Cinnamon bun,17,3.75,Paid
+2026-02-09,Old Town,Cinnamon bun,9,3.75,Paid
+2026-02-09,Old Town,Croissant,11,2.80,Paid
+2026-02-09,Old Town,Baguette,6,3.20,Paid
+2026-02-09,Online,Croissant,15,2.80,Paid
+2026-02-09,Online,Croissant,11,2.80,Paid
+2026-02-10,Riverside,Cinnamon bun,10,3.75,Paid
+2026-02-10,Riverside,Sourdough,8,6.50,Paid
+2026-02-10,Riverside,Baguette,9,3.20,Paid
+2026-02-10,Riverside,Baguette,11,3.20,Paid
+2026-02-10,Riverside,Cinnamon bun,18,3.75,Paid
+2026-02-10,Riverside,Croissant,12,2.80,Paid
+2026-02-10,Riverside,Croissant,12,2.80,Paid
+2026-02-10,Harbor,Sourdough,8,6.50,Paid
+2026-02-10,Harbor,Baguette,10,3.20,Paid
+2026-02-10,Harbor,Croissant,18,2.80,Paid
+2026-02-10,Harbor,Cinnamon bun,8,3.75,Paid
+2026-02-10,Harbor,Croissant,4,2.80,Paid
+2026-02-10,Old Town,Croissant,14,2.80,Paid
+2026-02-10,Old Town,Rye loaf,9,5.90,Paid
+2026-02-10,Old Town,Cinnamon bun,4,3.75,Paid
+2026-02-10,Old Town,Rye loaf,8,5.90,Paid
+2026-02-10,Online,Sourdough,18,6.50,Paid
+2026-02-10,Online,Baguette,13,3.20,Paid
+2026-02-10,Online,Croissant,12,2.80,Paid
+2026-02-10,Online,Croissant,7,2.80,Paid
+2026-02-11,Riverside,Rye loaf,15,5.90,Paid
+2026-02-11,Riverside,Baguette,6,3.20,Paid
+2026-02-11,Riverside,Rye loaf,14,5.90,Paid
+2026-02-11,Riverside,Croissant,13,2.80,Paid
+2026-02-11,Riverside,Sourdough,5,6.50,Paid
+2026-02-11,Riverside,Rye loaf,10,5.90,Paid
+2026-02-11,Harbor,Rye loaf,16,5.90,Paid
+2026-02-11,Harbor,Baguette,17,3.20,Paid
+2026-02-11,Harbor,Cinnamon bun,5,3.75,Paid
+2026-02-11,Harbor,Cinnamon bun,6,3.75,Paid
+2026-02-11,Old Town,Croissant,6,2.80,Paid
+2026-02-11,Old Town,Baguette,4,3.20,Paid
+2026-02-11,Old Town,Baguette,13,3.20,Paid
+2026-02-11,Old Town,Sourdough,9,6.50,Paid
+2026-02-11,Online,Rye loaf,5,5.90,Paid
+2026-02-11,Online,Croissant,17,2.80,Paid
+2026-02-11,Online,Baguette,16,3.20,Paid
+2026-02-11,Online,Cinnamon bun,13,3.75,Paid
+2026-02-12,Riverside,Baguette,17,3.20,Paid
+2026-02-12,Riverside,Cinnamon bun,11,3.75,Paid
+2026-02-12,Riverside,Rye loaf,16,5.90,Paid
+2026-02-12,Riverside,Sourdough,7,6.50,Paid
+2026-02-12,Riverside,Croissant,13,2.80,Paid
+2026-02-12,Riverside,Sourdough,8,6.50,Paid
+2026-02-12,Harbor,Sourdough,5,6.50,Paid
+2026-02-12,Harbor,Croissant,8,2.80,Paid
+2026-02-12,Harbor,Rye loaf,14,5.90,Paid
+2026-02-12,Harbor,Rye loaf,7,5.90,Paid
+2026-02-12,Old Town,Baguette,17,3.20,Paid
+2026-02-12,Old Town,Croissant,4,2.80,Paid
+2026-02-12,Old Town,Cinnamon bun,11,3.75,Paid
+2026-02-12,Online,Sourdough,5,6.50,Paid
+2026-02-12,Online,Croissant,12,2.80,Paid
+2026-02-12,Online,Croissant,6,2.80,Paid
+2026-02-13,Riverside,Cinnamon bun,6,3.75,Paid
+2026-02-13,Riverside,Sourdough,14,6.50,Paid
+2026-02-13,Riverside,Cinnamon bun,13,3.75,Paid
+2026-02-13,Riverside,Rye loaf,4,5.90,Paid
+2026-02-13,Riverside,Sourdough,16,6.50,Paid
+2026-02-13,Riverside,Cinnamon bun,7,3.75,Paid
+2026-02-13,Riverside,Cinnamon bun,17,3.75,Paid
+2026-02-13,Riverside,Baguette,17,3.20,Paid
+2026-02-13,Harbor,Baguette,12,3.20,Paid
+2026-02-13,Harbor,Baguette,7,3.20,Paid
+2026-02-13,Harbor,Sourdough,9,6.50,Paid
+2026-02-13,Harbor,Croissant,5,2.80,Paid
+2026-02-13,Old Town,Rye loaf,14,5.90,Paid
+2026-02-13,Old Town,Croissant,10,2.80,Paid
+2026-02-13,Old Town,Cinnamon bun,14,3.75,Paid
+2026-02-13,Old Town,Sourdough,4,6.50,Paid
+2026-02-13,Online,Rye loaf,8,5.90,Paid
+2026-02-13,Online,Sourdough,13,6.50,Paid
+2026-02-13,Online,Sourdough,12,6.50,Paid
+2026-02-14,Riverside,Sourdough,8,6.50,Paid
+2026-02-14,Riverside,Baguette,14,3.20,Paid
+2026-02-14,Riverside,Sourdough,13,6.50,Paid
+2026-02-14,Riverside,Rye loaf,18,5.90,Paid
+2026-02-14,Riverside,Cinnamon bun,13,3.75,Paid
+2026-02-14,Riverside,Croissant,11,2.80,Paid
+2026-02-14,Riverside,Croissant,18,2.80,Paid
+2026-02-14,Riverside,Cinnamon bun,13,3.75,Paid
+2026-02-14,Harbor,Sourdough,15,6.50,Paid
+2026-02-14,Harbor,Cinnamon bun,13,3.75,Paid
+2026-02-14,Harbor,Croissant,14,2.80,Paid
+2026-02-14,Harbor,Rye loaf,15,5.90,Paid
+2026-02-14,Harbor,Rye loaf,8,5.90,Paid
+2026-02-14,Harbor,Cinnamon bun,17,3.75,Paid
+2026-02-14,Old Town,Baguette,7,3.20,Paid
+2026-02-14,Old Town,Rye loaf,10,5.90,Paid
+2026-02-14,Old Town,Cinnamon bun,4,3.75,Paid
+2026-02-14,Old Town,Croissant,17,2.80,Paid
+2026-02-14,Old Town,Baguette,12,3.20,Paid
+2026-02-14,Online,Baguette,18,3.20,Paid
+2026-02-14,Online,Baguette,4,3.20,Paid
+2026-02-14,Online,Croissant,12,2.80,Paid
+2026-02-14,Online,Baguette,11,3.20,Paid
+2026-02-15,Riverside,Cinnamon bun,9,3.75,Paid
+2026-02-15,Riverside,Sourdough,12,6.50,Paid
+2026-02-15,Riverside,Croissant,10,2.80,Paid
+2026-02-15,Riverside,Baguette,6,3.20,Paid
+2026-02-15,Riverside,Rye loaf,13,5.90,Paid
+2026-02-15,Riverside,Rye loaf,5,5.90,Paid
+2026-02-15,Riverside,Cinnamon bun,8,3.75,Paid
+2026-02-15,Riverside,Croissant,10,2.80,Paid
+2026-02-15,Riverside,Sourdough,10,6.50,Paid
+2026-02-15,Harbor,Cinnamon bun,10,3.75,Paid
+2026-02-15,Harbor,Rye loaf,6,5.90,Paid
+2026-02-15,Harbor,Baguette,17,3.20,Paid
+2026-02-15,Harbor,Sourdough,10,6.50,Paid
+2026-02-15,Harbor,Cinnamon bun,8,3.75,Paid
+2026-02-15,Old Town,Baguette,10,3.20,Paid
+2026-02-15,Old Town,Rye loaf,10,5.90,Paid
+2026-02-15,Old Town,Sourdough,16,6.50,Paid
+2026-02-15,Old Town,Cinnamon bun,10,3.75,Paid
+2026-02-15,Old Town,Croissant,12,2.80,Paid
+2026-02-15,Online,Cinnamon bun,13,3.75,Paid
+2026-02-15,Online,Croissant,5,2.80,Paid
+2026-02-15,Online,Baguette,9,3.20,Paid
+2026-02-15,Online,Rye loaf,17,5.90,Paid
+2026-02-16,Riverside,Croissant,10,2.80,Paid
+2026-02-16,Riverside,Sourdough,4,6.50,Paid
+2026-02-16,Riverside,Rye loaf,18,5.90,Paid
+2026-02-16,Riverside,Rye loaf,16,5.90,Paid
+2026-02-16,Riverside,Rye loaf,10,5.90,Paid
+2026-02-16,Riverside,Rye loaf,15,5.90,Paid
+2026-02-16,Riverside,Cinnamon bun,11,3.75,Paid
+2026-02-16,Harbor,Cinnamon bun,4,3.75,Paid
+2026-02-16,Harbor,Rye loaf,7,5.90,Paid
+2026-02-16,Harbor,Baguette,12,3.20,Paid
+2026-02-16,Harbor,Rye loaf,18,5.90,Paid
+2026-02-16,Harbor,Croissant,10,2.80,Paid
+2026-02-16,Old Town,Rye loaf,18,5.90,Paid
+2026-02-16,Old Town,Baguette,15,3.20,Paid
+2026-02-16,Old Town,Sourdough,6,6.50,Paid
+2026-02-16,Old Town,Baguette,5,3.20,Paid
+2026-02-16,Old Town,Rye loaf,6,5.90,Paid
+2026-02-16,Online,Baguette,17,3.20,Paid
+2026-02-16,Online,Rye loaf,18,5.90,Paid
+2026-02-16,Online,Croissant,12,2.80,Paid
+2026-02-17,Riverside,Rye loaf,18,5.90,Paid
+2026-02-17,Riverside,Croissant,4,2.80,Paid
+2026-02-17,Riverside,Rye loaf,5,5.90,Paid
+2026-02-17,Riverside,Sourdough,15,6.50,Paid
+2026-02-17,Riverside,Sourdough,8,6.50,Paid
+2026-02-17,Riverside,Rye loaf,4,5.90,Paid
+2026-02-17,Riverside,Cinnamon bun,17,3.75,Paid
+2026-02-17,Harbor,Sourdough,7,6.50,Paid
+2026-02-17,Harbor,Rye loaf,13,5.90,Paid
+2026-02-17,Harbor,Rye loaf,12,5.90,Paid
+2026-02-17,Harbor,Rye loaf,7,5.90,Paid
+2026-02-17,Old Town,Croissant,6,2.80,Paid
+2026-02-17,Old Town,Rye loaf,5,5.90,Paid
+2026-02-17,Old Town,Sourdough,6,6.50,Paid
+2026-02-17,Online,Cinnamon bun,13,3.75,Paid
+2026-02-17,Online,Sourdough,14,6.50,Paid
+2026-02-17,Online,Rye loaf,9,5.90,Paid
+2026-02-17,Online,Croissant,9,2.80,Paid
+2026-02-18,Riverside,Baguette,14,3.20,Paid
+2026-02-18,Riverside,Rye loaf,5,5.90,Paid
+2026-02-18,Riverside,Cinnamon bun,13,3.75,Paid
+2026-02-18,Riverside,Sourdough,7,6.50,Paid
+2026-02-18,Riverside,Rye loaf,16,5.90,Paid
+2026-02-18,Riverside,Cinnamon bun,4,3.75,Paid
+2026-02-18,Harbor,Croissant,4,2.80,Paid
+2026-02-18,Harbor,Rye loaf,17,5.90,Paid
+2026-02-18,Harbor,Sourdough,18,6.50,Paid
+2026-02-18,Harbor,Cinnamon bun,8,3.75,Paid
+2026-02-18,Harbor,Baguette,18,3.20,Paid
+2026-02-18,Old Town,Croissant,14,2.80,Paid
+2026-02-18,Old Town,Rye loaf,7,5.90,Paid
+2026-02-18,Old Town,Cinnamon bun,18,3.75,Paid
+2026-02-18,Online,Croissant,5,2.80,Paid
+2026-02-18,Online,Baguette,10,3.20,Paid
+2026-02-19,Riverside,Cinnamon bun,12,3.75,Paid
+2026-02-19,Riverside,Baguette,12,3.20,Paid
+2026-02-19,Riverside,Baguette,10,3.20,Paid
+2026-02-19,Riverside,Sourdough,10,6.50,Paid
+2026-02-19,Riverside,Baguette,12,3.20,Paid
+2026-02-19,Riverside,Croissant,11,2.80,Paid
+2026-02-19,Riverside,Croissant,10,2.80,Paid
+2026-02-19,Harbor,Baguette,16,3.20,Paid
+2026-02-19,Harbor,Croissant,5,2.80,Paid
+2026-02-19,Harbor,Rye loaf,17,5.90,Paid
+2026-02-19,Harbor,Rye loaf,11,5.90,Paid
+2026-02-19,Old Town,Croissant,9,2.80,Paid
+2026-02-19,Old Town,Cinnamon bun,10,3.75,Paid
+2026-02-19,Old Town,Rye loaf,7,5.90,Paid
+2026-02-19,Old Town,Cinnamon bun,12,3.75,Paid
+2026-02-19,Online,Croissant,15,2.80,Paid
+2026-02-19,Online,Rye loaf,18,5.90,Paid
+2026-02-19,Online,Baguette,12,3.20,Paid
+2026-02-19,Online,Rye loaf,12,5.90,Paid
+2026-02-20,Riverside,Rye loaf,5,5.90,Paid
+2026-02-20,Riverside,Baguette,15,3.20,Paid
+2026-02-20,Riverside,Cinnamon bun,4,3.75,Paid
+2026-02-20,Riverside,Rye loaf,6,5.90,Paid
+2026-02-20,Riverside,Cinnamon bun,15,3.75,Paid
+2026-02-20,Riverside,Croissant,16,2.80,Paid
+2026-02-20,Harbor,Croissant,14,2.80,Paid
+2026-02-20,Harbor,Sourdough,12,6.50,Paid
+2026-02-20,Harbor,Rye loaf,16,5.90,Paid
+2026-02-20,Harbor,Sourdough,15,6.50,Paid
+2026-02-20,Harbor,Croissant,8,2.80,Paid
+2026-02-20,Old Town,Baguette,9,3.20,Paid
+2026-02-20,Old Town,Cinnamon bun,16,3.75,Paid
+2026-02-20,Old Town,Croissant,18,2.80,Paid
+2026-02-20,Old Town,Sourdough,9,6.50,Paid
+2026-02-20,Old Town,Baguette,18,3.20,Paid
+2026-02-20,Online,Croissant,17,2.80,Paid
+2026-02-20,Online,Sourdough,6,6.50,Paid
+2026-02-20,Online,Baguette,18,3.20,Paid
+2026-02-20,Online,Croissant,15,2.80,Paid
+2026-02-21,Riverside,Sourdough,13,6.50,Paid
+2026-02-21,Riverside,Croissant,16,2.80,Paid
+2026-02-21,Riverside,Cinnamon bun,15,3.75,Paid
+2026-02-21,Riverside,Baguette,14,3.20,Paid
+2026-02-21,Riverside,Croissant,13,2.80,Paid
+2026-02-21,Riverside,Rye loaf,11,5.90,Paid
+2026-02-21,Riverside,Baguette,18,3.20,Paid
+2026-02-21,Riverside,Rye loaf,9,5.90,Paid
+2026-02-21,Riverside,Sourdough,17,6.50,Paid
+2026-02-21,Harbor,Sourdough,18,6.50,Paid
+2026-02-21,Harbor,Rye loaf,15,5.90,Paid
+2026-02-21,Harbor,Croissant,14,2.80,Paid
+2026-02-21,Harbor,Baguette,7,3.20,Paid
+2026-02-21,Harbor,Baguette,15,3.20,Paid
+2026-02-21,Harbor,Cinnamon bun,15,3.75,Paid
+2026-02-21,Old Town,Baguette,12,3.20,Paid
+2026-02-21,Old Town,Cinnamon bun,11,3.75,Paid
+2026-02-21,Old Town,Rye loaf,15,5.90,Paid
+2026-02-21,Old Town,Cinnamon bun,12,3.75,Paid
+2026-02-21,Old Town,Croissant,10,2.80,Paid
+2026-02-21,Online,Cinnamon bun,16,3.75,Paid
+2026-02-21,Online,Rye loaf,8,5.90,Paid
+2026-02-21,Online,Croissant,16,2.80,Paid
+2026-02-21,Online,Rye loaf,8,5.90,Paid
+2026-02-22,Riverside,Croissant,9,2.80,Paid
+2026-02-22,Riverside,Sourdough,7,6.50,Paid
+2026-02-22,Riverside,Croissant,6,2.80,Paid
+2026-02-22,Riverside,Cinnamon bun,14,3.75,Paid
+2026-02-22,Riverside,Croissant,4,2.80,Paid
+2026-02-22,Riverside,Cinnamon bun,6,3.75,Paid
+2026-02-22,Riverside,Baguette,15,3.20,Paid
+2026-02-22,Harbor,Rye loaf,13,5.90,Paid
+2026-02-22,Harbor,Sourdough,12,6.50,Paid
+2026-02-22,Harbor,Croissant,14,2.80,Paid
+2026-02-22,Harbor,Rye loaf,11,5.90,Paid
+2026-02-22,Harbor,Cinnamon bun,17,3.75,Paid
+2026-02-22,Harbor,Baguette,4,3.20,Paid
+2026-02-22,Old Town,Sourdough,4,6.50,Paid
+2026-02-22,Old Town,Baguette,7,3.20,Paid
+2026-02-22,Old Town,Baguette,11,3.20,Paid
+2026-02-22,Old Town,Croissant,9,2.80,Paid
+2026-02-22,Old Town,Rye loaf,9,5.90,Paid
+2026-02-22,Online,Sourdough,4,6.50,Paid
+2026-02-22,Online,Cinnamon bun,5,3.75,Paid
+2026-02-22,Online,Baguette,15,3.20,Paid
+2026-02-23,Riverside,Cinnamon bun,10,3.75,Paid
+2026-02-23,Riverside,Rye loaf,9,5.90,Refunded
+2026-02-23,Riverside,Sourdough,14,6.50,Paid
+2026-02-23,Riverside,Rye loaf,18,5.90,Paid
+2026-02-23,Riverside,Baguette,14,3.20,Paid
+2026-02-23,Riverside,Croissant,15,2.80,Paid
+2026-02-23,Harbor,Croissant,8,2.80,Paid
+2026-02-23,Harbor,Rye loaf,17,5.90,Paid
+2026-02-23,Harbor,Croissant,5,2.80,Paid
+2026-02-23,Harbor,Baguette,15,3.20,Paid
+2026-02-23,Harbor,Cinnamon bun,6,3.75,Paid
+2026-02-23,Harbor,Baguette,9,3.20,Paid
+2026-02-23,Old Town,Rye loaf,18,5.90,Paid
+2026-02-23,Old Town,Baguette,7,3.20,Paid
+2026-02-23,Old Town,Sourdough,13,6.50,Paid
+2026-02-23,Old Town,Cinnamon bun,18,3.75,Paid
+2026-02-23,Online,Cinnamon bun,10,3.75,Paid
+2026-02-23,Online,Croissant,8,2.80,Paid
+2026-02-23,Online,Sourdough,6,6.50,Paid
+2026-02-24,Riverside,Croissant,11,2.80,Paid
+2026-02-24,Riverside,Cinnamon bun,5,3.75,Paid
+2026-02-24,Riverside,Cinnamon bun,11,3.75,Paid
+2026-02-24,Riverside,Baguette,4,3.20,Paid
+2026-02-24,Riverside,Rye loaf,17,5.90,Paid
+2026-02-24,Riverside,Rye loaf,10,5.90,Paid
+2026-02-24,Riverside,Sourdough,14,6.50,Paid
+2026-02-24,Harbor,Baguette,5,3.20,Paid
+2026-02-24,Harbor,Croissant,18,2.80,Paid
+2026-02-24,Harbor,Cinnamon bun,8,3.75,Refunded
+2026-02-24,Harbor,Rye loaf,14,5.90,Paid
+2026-02-24,Harbor,Croissant,11,2.80,Paid
+2026-02-24,Harbor,Baguette,12,3.20,Paid
+2026-02-24,Old Town,Cinnamon bun,13,3.75,Paid
+2026-02-24,Old Town,Sourdough,15,6.50,Paid
+2026-02-24,Old Town,Rye loaf,14,5.90,Paid
+2026-02-24,Old Town,Rye loaf,10,5.90,Paid
+2026-02-24,Online,Croissant,8,2.80,Paid
+2026-02-24,Online,Rye loaf,18,5.90,Paid
+2026-02-24,Online,Croissant,7,2.80,Paid
+2026-02-24,Online,Cinnamon bun,15,3.75,Paid
+2026-02-25,Riverside,Rye loaf,13,5.90,Paid
+2026-02-25,Riverside,Baguette,12,3.20,Paid
+2026-02-25,Riverside,Cinnamon bun,10,3.75,Paid
+2026-02-25,Riverside,Croissant,6,2.80,Paid
+2026-02-25,Riverside,Croissant,12,2.80,Paid
+2026-02-25,Riverside,Croissant,17,2.80,Paid
+2026-02-25,Riverside,Sourdough,7,6.50,Paid
+2026-02-25,Harbor,Cinnamon bun,7,3.75,Paid
+2026-02-25,Harbor,Croissant,12,2.80,Paid
+2026-02-25,Harbor,Sourdough,15,6.50,Paid
+2026-02-25,Harbor,Rye loaf,13,5.90,Paid
+2026-02-25,Harbor,Cinnamon bun,14,3.75,Paid
+2026-02-25,Old Town,Croissant,17,2.80,Paid
+2026-02-25,Old Town,Rye loaf,15,5.90,Paid
+2026-02-25,Old Town,Sourdough,14,6.50,Paid
+2026-02-25,Old Town,Rye loaf,5,5.90,Paid
+2026-02-25,Old Town,Cinnamon bun,12,3.75,Paid
+2026-02-25,Online,Rye loaf,11,5.90,Paid
+2026-02-25,Online,Croissant,9,2.80,Paid
+2026-02-25,Online,Sourdough,10,6.50,Paid
+2026-02-26,Riverside,Sourdough,4,6.50,Paid
+2026-02-26,Riverside,Croissant,11,2.80,Paid
+2026-02-26,Riverside,Croissant,10,2.80,Paid
+2026-02-26,Riverside,Sourdough,13,6.50,Paid
+2026-02-26,Riverside,Croissant,13,2.80,Paid
+2026-02-26,Riverside,Baguette,6,3.20,Paid
+2026-02-26,Riverside,Baguette,16,3.20,Paid
+2026-02-26,Harbor,Baguette,5,3.20,Paid
+2026-02-26,Harbor,Rye loaf,15,5.90,Paid
+2026-02-26,Harbor,Baguette,15,3.20,Paid
+2026-02-26,Harbor,Rye loaf,9,5.90,Paid
+2026-02-26,Old Town,Rye loaf,5,5.90,Paid
+2026-02-26,Old Town,Croissant,8,2.80,Paid
+2026-02-26,Old Town,Cinnamon bun,4,3.75,Paid
+2026-02-26,Old Town,Rye loaf,11,5.90,Paid
+2026-02-26,Online,Cinnamon bun,5,3.75,Paid
+2026-02-26,Online,Baguette,6,3.20,Paid
+2026-02-27,Riverside,Cinnamon bun,17,3.75,Paid
+2026-02-27,Riverside,Baguette,12,3.20,Paid
+2026-02-27,Riverside,Baguette,11,3.20,Paid
+2026-02-27,Riverside,Baguette,6,3.20,Paid
+2026-02-27,Riverside,Cinnamon bun,17,3.75,Paid
+2026-02-27,Riverside,Sourdough,5,6.50,Paid
+2026-02-27,Riverside,Rye loaf,10,5.90,Paid
+2026-02-27,Harbor,Cinnamon bun,10,3.75,Paid
+2026-02-27,Harbor,Rye loaf,12,5.90,Paid
+2026-02-27,Harbor,Baguette,12,3.20,Paid
+2026-02-27,Harbor,Croissant,13,2.80,Paid
+2026-02-27,Harbor,Croissant,6,2.80,Paid
+2026-02-27,Old Town,Baguette,13,3.20,Paid
+2026-02-27,Old Town,Baguette,9,3.20,Refunded
+2026-02-27,Old Town,Rye loaf,11,5.90,Paid
+2026-02-27,Old Town,Sourdough,7,6.50,Paid
+2026-02-27,Old Town,Rye loaf,4,5.90,Paid
+2026-02-27,Online,Baguette,10,3.20,Paid
+2026-02-27,Online,Rye loaf,8,5.90,Paid
+2026-02-27,Online,Rye loaf,12,5.90,Paid
+2026-02-28,Riverside,Sourdough,18,6.50,Paid
+2026-02-28,Riverside,Sourdough,17,6.50,Paid
+2026-02-28,Riverside,Cinnamon bun,14,3.75,Paid
+2026-02-28,Riverside,Sourdough,9,6.50,Paid
+2026-02-28,Riverside,Croissant,17,2.80,Paid
+2026-02-28,Riverside,Croissant,14,2.80,Paid
+2026-02-28,Riverside,Baguette,15,3.20,Paid
+2026-02-28,Riverside,Croissant,9,2.80,Paid
+2026-02-28,Harbor,Baguette,4,3.20,Paid
+2026-02-28,Harbor,Baguette,18,3.20,Paid
+2026-02-28,Harbor,Cinnamon bun,12,3.75,Paid
+2026-02-28,Harbor,Croissant,16,2.80,Paid
+2026-02-28,Harbor,Baguette,6,3.20,Paid
+2026-02-28,Harbor,Sourdough,18,6.50,Paid
+2026-02-28,Harbor,Cinnamon bun,10,3.75,Paid
+2026-02-28,Old Town,Croissant,13,2.80,Paid
+2026-02-28,Old Town,Baguette,15,3.20,Paid
+2026-02-28,Old Town,Rye loaf,12,5.90,Paid
+2026-02-28,Old Town,Baguette,5,3.20,Paid
+2026-02-28,Old Town,Rye loaf,18,5.90,Paid
+2026-02-28,Online,Baguette,13,3.20,Paid
+2026-02-28,Online,Cinnamon bun,9,3.75,Paid
+2026-02-28,Online,Cinnamon bun,15,3.75,Paid
+2026-02-28,Online,Sourdough,17,6.50,Paid
+2026-03-01,Riverside,Baguette,18,3.20,Paid
+2026-03-01,Riverside,Sourdough,16,6.50,Paid
+2026-03-01,Riverside,Baguette,7,3.20,Paid
+2026-03-01,Riverside,Croissant,4,2.80,Paid
+2026-03-01,Riverside,Croissant,18,2.80,Paid
+2026-03-01,Riverside,Rye loaf,14,5.90,Paid
+2026-03-01,Riverside,Croissant,15,2.80,Paid
+2026-03-01,Riverside,Croissant,13,2.80,Paid
+2026-03-01,Harbor,Rye loaf,9,5.90,Paid
+2026-03-01,Harbor,Sourdough,7,6.50,Paid
+2026-03-01,Harbor,Sourdough,14,6.50,Paid
+2026-03-01,Harbor,Sourdough,7,6.50,Paid
+2026-03-01,Harbor,Sourdough,14,6.50,Paid
+2026-03-01,Old Town,Croissant,4,2.80,Paid
+2026-03-01,Old Town,Sourdough,5,6.50,Paid
+2026-03-01,Old Town,Baguette,16,3.20,Paid
+2026-03-01,Old Town,Rye loaf,10,5.90,Paid
+2026-03-01,Old Town,Cinnamon bun,17,3.75,Paid
+2026-03-01,Online,Rye loaf,14,5.90,Paid
+2026-03-01,Online,Sourdough,10,6.50,Paid
+2026-03-01,Online,Baguette,6,3.20,Paid
+2026-03-01,Online,Croissant,7,2.80,Paid
+2026-03-02,Riverside,Baguette,17,3.20,Paid
+2026-03-02,Riverside,Baguette,12,3.20,Paid
+2026-03-02,Riverside,Rye loaf,6,5.90,Paid
+2026-03-02,Riverside,Rye loaf,13,5.90,Paid
+2026-03-02,Riverside,Rye loaf,8,5.90,Paid
+2026-03-02,Riverside,Cinnamon bun,16,3.75,Paid
+2026-03-02,Harbor,Rye loaf,15,5.90,Paid
+2026-03-02,Harbor,Baguette,9,3.20,Paid
+2026-03-02,Harbor,Baguette,6,3.20,Paid
+2026-03-02,Harbor,Rye loaf,11,5.90,Paid
+2026-03-02,Harbor,Baguette,6,3.20,Paid
+2026-03-02,Old Town,Cinnamon bun,16,3.75,Paid
+2026-03-02,Old Town,Sourdough,13,6.50,Paid
+2026-03-02,Old Town,Sourdough,12,6.50,Paid
+2026-03-02,Old Town,Rye loaf,16,5.90,Paid
+2026-03-02,Online,Croissant,18,2.80,Paid
+2026-03-02,Online,Croissant,12,2.80,Paid
+2026-03-02,Online,Croissant,11,2.80,Paid
+2026-03-03,Riverside,Croissant,14,2.80,Paid
+2026-03-03,Riverside,Cinnamon bun,11,3.75,Paid
+2026-03-03,Riverside,Sourdough,5,6.50,Paid
+2026-03-03,Riverside,Sourdough,5,6.50,Paid
+2026-03-03,Riverside,Cinnamon bun,14,3.75,Paid
+2026-03-03,Riverside,Sourdough,7,6.50,Paid
+2026-03-03,Riverside,Cinnamon bun,18,3.75,Paid
+2026-03-03,Riverside,Croissant,4,2.80,Paid
+2026-03-03,Harbor,Cinnamon bun,7,3.75,Paid
+2026-03-03,Harbor,Croissant,9,2.80,Paid
+2026-03-03,Harbor,Baguette,8,3.20,Paid
+2026-03-03,Harbor,Cinnamon bun,7,3.75,Paid
+2026-03-03,Harbor,Croissant,11,2.80,Paid
+2026-03-03,Old Town,Croissant,17,2.80,Paid
+2026-03-03,Old Town,Sourdough,9,6.50,Refunded
+2026-03-03,Old Town,Croissant,6,2.80,Paid
+2026-03-03,Old Town,Rye loaf,13,5.90,Paid
+2026-03-03,Online,Rye loaf,4,5.90,Paid
+2026-03-03,Online,Croissant,17,2.80,Paid
+2026-03-03,Online,Baguette,4,3.20,Paid
+2026-03-04,Riverside,Croissant,10,2.80,Paid
+2026-03-04,Riverside,Baguette,14,3.20,Paid
+2026-03-04,Riverside,Sourdough,6,6.50,Paid
+2026-03-04,Riverside,Sourdough,6,6.50,Paid
+2026-03-04,Riverside,Croissant,12,2.80,Paid
+2026-03-04,Riverside,Sourdough,16,6.50,Paid
+2026-03-04,Riverside,Cinnamon bun,5,3.75,Paid
+2026-03-04,Riverside,Cinnamon bun,18,3.75,Paid
+2026-03-04,Harbor,Rye loaf,7,5.90,Paid
+2026-03-04,Harbor,Sourdough,4,6.50,Paid
+2026-03-04,Harbor,Rye loaf,7,5.90,Paid
+2026-03-04,Harbor,Sourdough,15,6.50,Paid
+2026-03-04,Old Town,Sourdough,18,6.50,Paid
+2026-03-04,Old Town,Cinnamon bun,6,3.75,Paid
+2026-03-04,Old Town,Sourdough,6,6.50,Paid
+2026-03-04,Old Town,Rye loaf,6,5.90,Paid
+2026-03-04,Online,Rye loaf,9,5.90,Paid
+2026-03-04,Online,Sourdough,9,6.50,Paid
+2026-03-05,Riverside,Sourdough,8,6.50,Paid
+2026-03-05,Riverside,Sourdough,8,6.50,Paid
+2026-03-05,Riverside,Sourdough,7,6.50,Paid
+2026-03-05,Riverside,Cinnamon bun,16,3.75,Paid
+2026-03-05,Riverside,Baguette,8,3.20,Paid
+2026-03-05,Riverside,Sourdough,14,6.50,Paid
+2026-03-05,Riverside,Baguette,12,3.20,Paid
+2026-03-05,Harbor,Baguette,10,3.20,Paid
+2026-03-05,Harbor,Rye loaf,10,5.90,Paid
+2026-03-05,Harbor,Croissant,10,2.80,Paid
+2026-03-05,Harbor,Cinnamon bun,16,3.75,Paid
+2026-03-05,Harbor,Sourdough,7,6.50,Paid
+2026-03-05,Harbor,Baguette,15,3.20,Paid
+2026-03-05,Old Town,Croissant,17,2.80,Paid
+2026-03-05,Old Town,Sourdough,5,6.50,Paid
+2026-03-05,Old Town,Sourdough,18,6.50,Paid
+2026-03-05,Old Town,Cinnamon bun,15,3.75,Paid
+2026-03-05,Old Town,Cinnamon bun,12,3.75,Paid
+2026-03-05,Online,Rye loaf,4,5.90,Paid
+2026-03-05,Online,Cinnamon bun,12,3.75,Paid
+2026-03-05,Online,Rye loaf,10,5.90,Paid
+2026-03-05,Online,Cinnamon bun,9,3.75,Paid
+2026-03-06,Riverside,Rye loaf,8,5.90,Paid
+2026-03-06,Riverside,Baguette,5,3.20,Paid
+2026-03-06,Riverside,Rye loaf,14,5.90,Paid
+2026-03-06,Riverside,Rye loaf,16,5.90,Paid
+2026-03-06,Riverside,Cinnamon bun,17,3.75,Paid
+2026-03-06,Riverside,Rye loaf,13,5.90,Paid
+2026-03-06,Riverside,Croissant,6,2.80,Paid
+2026-03-06,Riverside,Rye loaf,9,5.90,Paid
+2026-03-06,Harbor,Baguette,7,3.20,Paid
+2026-03-06,Harbor,Croissant,17,2.80,Paid
+2026-03-06,Harbor,Croissant,14,2.80,Paid
+2026-03-06,Harbor,Sourdough,9,6.50,Paid
+2026-03-06,Harbor,Cinnamon bun,5,3.75,Paid
+2026-03-06,Old Town,Cinnamon bun,5,3.75,Paid
+2026-03-06,Old Town,Rye loaf,12,5.90,Paid
+2026-03-06,Old Town,Sourdough,8,6.50,Paid
+2026-03-06,Old Town,Cinnamon bun,15,3.75,Paid
+2026-03-06,Online,Croissant,16,2.80,Paid
+2026-03-06,Online,Sourdough,14,6.50,Paid
+2026-03-06,Online,Cinnamon bun,12,3.75,Paid
+2026-03-06,Online,Rye loaf,9,5.90,Paid
+2026-03-07,Riverside,Baguette,4,3.20,Paid
+2026-03-07,Riverside,Sourdough,13,6.50,Paid
+2026-03-07,Riverside,Rye loaf,6,5.90,Paid
+2026-03-07,Riverside,Rye loaf,8,5.90,Paid
+2026-03-07,Riverside,Baguette,7,3.20,Paid
+2026-03-07,Riverside,Cinnamon bun,5,3.75,Paid
+2026-03-07,Riverside,Cinnamon bun,17,3.75,Paid
+2026-03-07,Riverside,Croissant,10,2.80,Paid
+2026-03-07,Riverside,Baguette,13,3.20,Paid
+2026-03-07,Harbor,Cinnamon bun,10,3.75,Paid
+2026-03-07,Harbor,Baguette,10,3.20,Paid
+2026-03-07,Harbor,Rye loaf,16,5.90,Paid
+2026-03-07,Harbor,Croissant,10,2.80,Paid
+2026-03-07,Harbor,Croissant,18,2.80,Paid
+2026-03-07,Old Town,Sourdough,14,6.50,Paid
+2026-03-07,Old Town,Sourdough,5,6.50,Paid
+2026-03-07,Old Town,Cinnamon bun,10,3.75,Paid
+2026-03-07,Old Town,Cinnamon bun,18,3.75,Paid
+2026-03-07,Old Town,Sourdough,5,6.50,Paid
+2026-03-07,Online,Cinnamon bun,15,3.75,Paid
+2026-03-07,Online,Cinnamon bun,11,3.75,Paid
+2026-03-07,Online,Sourdough,11,6.50,Paid
+2026-03-07,Online,Croissant,12,2.80,Paid
+2026-03-07,Online,Sourdough,14,6.50,Paid
+2026-03-08,Riverside,Cinnamon bun,12,3.75,Paid
+2026-03-08,Riverside,Baguette,12,3.20,Paid
+2026-03-08,Riverside,Cinnamon bun,16,3.75,Paid
+2026-03-08,Riverside,Sourdough,7,6.50,Paid
+2026-03-08,Riverside,Rye loaf,17,5.90,Paid
+2026-03-08,Riverside,Cinnamon bun,5,3.75,Paid
+2026-03-08,Riverside,Croissant,13,2.80,Paid
+2026-03-08,Riverside,Croissant,15,2.80,Paid
+2026-03-08,Harbor,Rye loaf,15,5.90,Paid
+2026-03-08,Harbor,Rye loaf,6,5.90,Paid
+2026-03-08,Harbor,Sourdough,17,6.50,Paid
+2026-03-08,Harbor,Baguette,9,3.20,Paid
+2026-03-08,Harbor,Sourdough,6,6.50,Paid
+2026-03-08,Old Town,Rye loaf,8,5.90,Paid
+2026-03-08,Old Town,Cinnamon bun,8,3.75,Paid
+2026-03-08,Old Town,Baguette,12,3.20,Paid
+2026-03-08,Old Town,Cinnamon bun,14,3.75,Paid
+2026-03-08,Old Town,Baguette,7,3.20,Paid
+2026-03-08,Online,Rye loaf,8,5.90,Paid
+2026-03-08,Online,Croissant,4,2.80,Paid
+2026-03-08,Online,Baguette,18,3.20,Paid
+2026-03-08,Online,Cinnamon bun,15,3.75,Paid
+2026-03-08,Online,Baguette,18,3.20,Paid
+2026-03-09,Riverside,Cinnamon bun,18,3.75,Paid
+2026-03-09,Riverside,Sourdough,15,6.50,Paid
+2026-03-09,Riverside,Rye loaf,5,5.90,Paid
+2026-03-09,Riverside,Rye loaf,17,5.90,Paid
+2026-03-09,Riverside,Baguette,7,3.20,Paid
+2026-03-09,Riverside,Baguette,7,3.20,Paid
+2026-03-09,Riverside,Rye loaf,13,5.90,Paid
+2026-03-09,Harbor,Croissant,18,2.80,Paid
+2026-03-09,Harbor,Croissant,10,2.80,Paid
+2026-03-09,Harbor,Sourdough,4,6.50,Paid
+2026-03-09,Harbor,Sourdough,17,6.50,Paid
+2026-03-09,Harbor,Croissant,4,2.80,Paid
+2026-03-09,Harbor,Rye loaf,15,5.90,Paid
+2026-03-09,Old Town,Croissant,14,2.80,Paid
+2026-03-09,Old Town,Baguette,16,3.20,Paid
+2026-03-09,Old Town,Croissant,6,2.80,Paid
+2026-03-09,Old Town,Croissant,12,2.80,Paid
+2026-03-09,Old Town,Sourdough,7,6.50,Paid
+2026-03-09,Online,Cinnamon bun,7,3.75,Paid
+2026-03-09,Online,Baguette,15,3.20,Paid
+2026-03-10,Riverside,Croissant,17,2.80,Paid
+2026-03-10,Riverside,Croissant,4,2.80,Paid
+2026-03-10,Riverside,Cinnamon bun,8,3.75,Paid
+2026-03-10,Riverside,Rye loaf,16,5.90,Paid
+2026-03-10,Riverside,Rye loaf,15,5.90,Paid
+2026-03-10,Riverside,Baguette,9,3.20,Paid
+2026-03-10,Riverside,Croissant,6,2.80,Paid
+2026-03-10,Riverside,Croissant,10,2.80,Paid
+2026-03-10,Harbor,Cinnamon bun,6,3.75,Paid
+2026-03-10,Harbor,Croissant,14,2.80,Paid
+2026-03-10,Harbor,Sourdough,7,6.50,Paid
+2026-03-10,Harbor,Croissant,10,2.80,Paid
+2026-03-10,Harbor,Cinnamon bun,5,3.75,Paid
+2026-03-10,Old Town,Sourdough,14,6.50,Paid
+2026-03-10,Old Town,Rye loaf,12,5.90,Paid
+2026-03-10,Old Town,Cinnamon bun,9,3.75,Paid
+2026-03-10,Old Town,Cinnamon bun,18,3.75,Paid
+2026-03-10,Online,Croissant,11,2.80,Paid
+2026-03-10,Online,Baguette,13,3.20,Paid
+2026-03-11,Riverside,Croissant,6,2.80,Paid
+2026-03-11,Riverside,Croissant,13,2.80,Paid
+2026-03-11,Riverside,Sourdough,13,6.50,Paid
+2026-03-11,Riverside,Sourdough,9,6.50,Paid
+2026-03-11,Riverside,Croissant,14,2.80,Paid
+2026-03-11,Riverside,Croissant,9,2.80,Paid
+2026-03-11,Harbor,Croissant,9,2.80,Paid
+2026-03-11,Harbor,Croissant,5,2.80,Paid
+2026-03-11,Harbor,Baguette,16,3.20,Paid
+2026-03-11,Harbor,Rye loaf,11,5.90,Paid
+2026-03-11,Harbor,Rye loaf,5,5.90,Paid
+2026-03-11,Harbor,Rye loaf,10,5.90,Paid
+2026-03-11,Old Town,Sourdough,12,6.50,Paid
+2026-03-11,Old Town,Cinnamon bun,14,3.75,Paid
+2026-03-11,Old Town,Cinnamon bun,13,3.75,Paid
+2026-03-11,Online,Baguette,15,3.20,Paid
+2026-03-11,Online,Croissant,9,2.80,Paid
+2026-03-12,Riverside,Baguette,4,3.20,Paid
+2026-03-12,Riverside,Cinnamon bun,8,3.75,Paid
+2026-03-12,Riverside,Sourdough,5,6.50,Paid
+2026-03-12,Riverside,Sourdough,6,6.50,Paid
+2026-03-12,Riverside,Rye loaf,12,5.90,Paid
+2026-03-12,Riverside,Cinnamon bun,7,3.75,Paid
+2026-03-12,Harbor,Rye loaf,8,5.90,Paid
+2026-03-12,Harbor,Croissant,8,2.80,Paid
+2026-03-12,Harbor,Croissant,6,2.80,Paid
+2026-03-12,Harbor,Rye loaf,12,5.90,Paid
+2026-03-12,Old Town,Sourdough,5,6.50,Paid
+2026-03-12,Old Town,Cinnamon bun,16,3.75,Paid
+2026-03-12,Old Town,Rye loaf,7,5.90,Paid
+2026-03-12,Online,Sourdough,16,6.50,Paid
+2026-03-12,Online,Baguette,4,3.20,Paid
+2026-03-12,Online,Rye loaf,12,5.90,Paid
+2026-03-13,Riverside,Sourdough,14,6.50,Paid
+2026-03-13,Riverside,Croissant,7,2.80,Paid
+2026-03-13,Riverside,Rye loaf,15,5.90,Paid
+2026-03-13,Riverside,Croissant,5,2.80,Paid
+2026-03-13,Riverside,Sourdough,4,6.50,Paid
+2026-03-13,Riverside,Croissant,17,2.80,Paid
+2026-03-13,Harbor,Cinnamon bun,13,3.75,Paid
+2026-03-13,Harbor,Sourdough,9,6.50,Paid
+2026-03-13,Harbor,Cinnamon bun,16,3.75,Paid
+2026-03-13,Harbor,Sourdough,16,6.50,Paid
+2026-03-13,Old Town,Croissant,16,2.80,Paid
+2026-03-13,Old Town,Croissant,7,2.80,Paid
+2026-03-13,Old Town,Croissant,14,2.80,Paid
+2026-03-13,Old Town,Sourdough,4,6.50,Paid
+2026-03-13,Online,Sourdough,11,6.50,Paid
+2026-03-13,Online,Baguette,18,3.20,Paid
+2026-03-13,Online,Rye loaf,14,5.90,Paid
+2026-03-13,Online,Sourdough,17,6.50,Paid
+2026-03-14,Riverside,Sourdough,14,6.50,Paid
+2026-03-14,Riverside,Baguette,13,3.20,Paid
+2026-03-14,Riverside,Cinnamon bun,14,3.75,Paid
+2026-03-14,Riverside,Cinnamon bun,6,3.75,Paid
+2026-03-14,Riverside,Baguette,18,3.20,Paid
+2026-03-14,Riverside,Cinnamon bun,17,3.75,Paid
+2026-03-14,Riverside,Rye loaf,6,5.90,Paid
+2026-03-14,Riverside,Rye loaf,8,5.90,Paid
+2026-03-14,Riverside,Rye loaf,12,5.90,Paid
+2026-03-14,Harbor,Sourdough,16,6.50,Paid
+2026-03-14,Harbor,Baguette,16,3.20,Paid
+2026-03-14,Harbor,Croissant,7,2.80,Paid
+2026-03-14,Harbor,Cinnamon bun,12,3.75,Paid
+2026-03-14,Harbor,Cinnamon bun,13,3.75,Paid
+2026-03-14,Old Town,Cinnamon bun,14,3.75,Paid
+2026-03-14,Old Town,Baguette,17,3.20,Paid
+2026-03-14,Old Town,Sourdough,7,6.50,Paid
+2026-03-14,Old Town,Baguette,14,3.20,Paid
+2026-03-14,Online,Baguette,4,3.20,Paid
+2026-03-14,Online,Rye loaf,4,5.90,Paid
+2026-03-14,Online,Cinnamon bun,10,3.75,Paid
+2026-03-14,Online,Baguette,11,3.20,Paid
+2026-03-14,Online,Rye loaf,7,5.90,Paid
+2026-03-15,Riverside,Cinnamon bun,13,3.75,Paid
+2026-03-15,Riverside,Baguette,5,3.20,Paid
+2026-03-15,Riverside,Croissant,15,2.80,Paid
+2026-03-15,Riverside,Cinnamon bun,14,3.75,Paid
+2026-03-15,Riverside,Croissant,5,2.80,Paid
+2026-03-15,Riverside,Sourdough,10,6.50,Paid
+2026-03-15,Riverside,Croissant,10,2.80,Paid
+2026-03-15,Riverside,Croissant,9,2.80,Paid
+2026-03-15,Riverside,Baguette,18,3.20,Paid
+2026-03-15,Harbor,Baguette,11,3.20,Paid
+2026-03-15,Harbor,Rye loaf,16,5.90,Paid
+2026-03-15,Harbor,Croissant,17,2.80,Paid
+2026-03-15,Harbor,Croissant,10,2.80,Paid
+2026-03-15,Harbor,Sourdough,17,6.50,Paid
+2026-03-15,Harbor,Croissant,11,2.80,Paid
+2026-03-15,Harbor,Baguette,15,3.20,Paid
+2026-03-15,Old Town,Rye loaf,15,5.90,Paid
+2026-03-15,Old Town,Rye loaf,14,5.90,Paid
+2026-03-15,Old Town,Baguette,14,3.20,Paid
+2026-03-15,Old Town,Rye loaf,13,5.90,Paid
+2026-03-15,Online,Baguette,9,3.20,Paid
+2026-03-15,Online,Cinnamon bun,12,3.75,Paid
+2026-03-15,Online,Sourdough,18,6.50,Paid
+2026-03-15,Online,Cinnamon bun,9,3.75,Paid
+2026-03-16,Riverside,Sourdough,18,6.50,Paid
+2026-03-16,Riverside,Sourdough,12,6.50,Paid
+2026-03-16,Riverside,Baguette,16,3.20,Paid
+2026-03-16,Riverside,Croissant,15,2.80,Paid
+2026-03-16,Riverside,Cinnamon bun,4,3.75,Paid
+2026-03-16,Riverside,Cinnamon bun,6,3.75,Refunded
+2026-03-16,Harbor,Croissant,7,2.80,Paid
+2026-03-16,Harbor,Rye loaf,12,5.90,Paid
+2026-03-16,Harbor,Cinnamon bun,6,3.75,Paid
+2026-03-16,Harbor,Baguette,14,3.20,Paid
+2026-03-16,Harbor,Baguette,16,3.20,Paid
+2026-03-16,Old Town,Rye loaf,10,5.90,Paid
+2026-03-16,Old Town,Cinnamon bun,11,3.75,Paid
+2026-03-16,Old Town,Baguette,15,3.20,Paid
+2026-03-16,Old Town,Baguette,6,3.20,Paid
+2026-03-16,Old Town,Cinnamon bun,17,3.75,Paid
+2026-03-16,Online,Croissant,7,2.80,Paid
+2026-03-16,Online,Sourdough,6,6.50,Paid
+2026-03-16,Online,Rye loaf,6,5.90,Paid
+2026-03-17,Riverside,Rye loaf,8,5.90,Paid
+2026-03-17,Riverside,Baguette,15,3.20,Paid
+2026-03-17,Riverside,Baguette,18,3.20,Paid
+2026-03-17,Riverside,Croissant,13,2.80,Paid
+2026-03-17,Riverside,Cinnamon bun,10,3.75,Paid
+2026-03-17,Riverside,Baguette,9,3.20,Paid
+2026-03-17,Harbor,Cinnamon bun,8,3.75,Paid
+2026-03-17,Harbor,Rye loaf,11,5.90,Paid
+2026-03-17,Harbor,Cinnamon bun,14,3.75,Paid
+2026-03-17,Harbor,Baguette,4,3.20,Paid
+2026-03-17,Harbor,Rye loaf,11,5.90,Paid
+2026-03-17,Harbor,Cinnamon bun,16,3.75,Paid
+2026-03-17,Old Town,Baguette,15,3.20,Paid
+2026-03-17,Old Town,Rye loaf,16,5.90,Paid
+2026-03-17,Old Town,Sourdough,8,6.50,Paid
+2026-03-17,Old Town,Sourdough,4,6.50,Paid
+2026-03-17,Old Town,Rye loaf,8,5.90,Paid
+2026-03-17,Online,Baguette,7,3.20,Paid
+2026-03-17,Online,Rye loaf,5,5.90,Paid
+2026-03-17,Online,Cinnamon bun,17,3.75,Paid
+2026-03-18,Riverside,Baguette,6,3.20,Paid
+2026-03-18,Riverside,Sourdough,16,6.50,Paid
+2026-03-18,Riverside,Baguette,10,3.20,Paid
+2026-03-18,Riverside,Baguette,9,3.20,Paid
+2026-03-18,Riverside,Croissant,12,2.80,Paid
+2026-03-18,Riverside,Cinnamon bun,14,3.75,Paid
+2026-03-18,Harbor,Croissant,7,2.80,Paid
+2026-03-18,Harbor,Sourdough,18,6.50,Paid
+2026-03-18,Harbor,Rye loaf,4,5.90,Paid
+2026-03-18,Harbor,Croissant,13,2.80,Paid
+2026-03-18,Harbor,Croissant,13,2.80,Paid
+2026-03-18,Old Town,Croissant,7,2.80,Paid
+2026-03-18,Old Town,Croissant,12,2.80,Paid
+2026-03-18,Old Town,Baguette,18,3.20,Paid
+2026-03-18,Old Town,Cinnamon bun,18,3.75,Paid
+2026-03-18,Online,Rye loaf,18,5.90,Paid
+2026-03-18,Online,Sourdough,16,6.50,Paid
+2026-03-18,Online,Rye loaf,8,5.90,Paid
+2026-03-18,Online,Croissant,8,2.80,Paid
+2026-03-19,Riverside,Baguette,4,3.20,Paid
+2026-03-19,Riverside,Sourdough,5,6.50,Paid
+2026-03-19,Riverside,Baguette,7,3.20,Refunded
+2026-03-19,Riverside,Croissant,11,2.80,Paid
+2026-03-19,Riverside,Sourdough,11,6.50,Paid
+2026-03-19,Riverside,Rye loaf,16,5.90,Paid
+2026-03-19,Harbor,Sourdough,11,6.50,Paid
+2026-03-19,Harbor,Baguette,9,3.20,Paid
+2026-03-19,Harbor,Croissant,7,2.80,Paid
+2026-03-19,Harbor,Croissant,8,2.80,Paid
+2026-03-19,Harbor,Rye loaf,12,5.90,Paid
+2026-03-19,Harbor,Croissant,16,2.80,Paid
+2026-03-19,Old Town,Cinnamon bun,9,3.75,Paid
+2026-03-19,Old Town,Baguette,15,3.20,Paid
+2026-03-19,Old Town,Sourdough,10,6.50,Paid
+2026-03-19,Old Town,Rye loaf,10,5.90,Paid
+2026-03-19,Online,Baguette,12,3.20,Paid
+2026-03-19,Online,Baguette,5,3.20,Paid
+2026-03-20,Riverside,Cinnamon bun,11,3.75,Paid
+2026-03-20,Riverside,Rye loaf,11,5.90,Paid
+2026-03-20,Riverside,Rye loaf,7,5.90,Paid
+2026-03-20,Riverside,Croissant,8,2.80,Paid
+2026-03-20,Riverside,Sourdough,15,6.50,Paid
+2026-03-20,Riverside,Sourdough,11,6.50,Paid
+2026-03-20,Riverside,Croissant,16,2.80,Paid
+2026-03-20,Harbor,Sourdough,18,6.50,Paid
+2026-03-20,Harbor,Rye loaf,15,5.90,Paid
+2026-03-20,Harbor,Baguette,7,3.20,Paid
+2026-03-20,Harbor,Rye loaf,8,5.90,Paid
+2026-03-20,Harbor,Croissant,13,2.80,Paid
+2026-03-20,Old Town,Baguette,5,3.20,Paid
+2026-03-20,Old Town,Croissant,15,2.80,Paid
+2026-03-20,Old Town,Sourdough,16,6.50,Paid
+2026-03-20,Old Town,Sourdough,9,6.50,Paid
+2026-03-20,Online,Baguette,16,3.20,Paid
+2026-03-20,Online,Cinnamon bun,5,3.75,Paid
+2026-03-20,Online,Baguette,11,3.20,Paid
+2026-03-21,Riverside,Sourdough,12,6.50,Paid
+2026-03-21,Riverside,Rye loaf,10,5.90,Paid
+2026-03-21,Riverside,Baguette,14,3.20,Paid
+2026-03-21,Riverside,Croissant,15,2.80,Paid
+2026-03-21,Riverside,Rye loaf,10,5.90,Paid
+2026-03-21,Riverside,Cinnamon bun,6,3.75,Paid
+2026-03-21,Riverside,Cinnamon bun,6,3.75,Paid
+2026-03-21,Riverside,Sourdough,7,6.50,Paid
+2026-03-21,Harbor,Sourdough,4,6.50,Paid
+2026-03-21,Harbor,Sourdough,11,6.50,Paid
+2026-03-21,Harbor,Croissant,18,2.80,Paid
+2026-03-21,Harbor,Sourdough,17,6.50,Paid
+2026-03-21,Harbor,Rye loaf,12,5.90,Paid
+2026-03-21,Harbor,Cinnamon bun,16,3.75,Paid
+2026-03-21,Harbor,Croissant,4,2.80,Paid
+2026-03-21,Old Town,Cinnamon bun,18,3.75,Paid
+2026-03-21,Old Town,Rye loaf,18,5.90,Paid
+2026-03-21,Old Town,Croissant,11,2.80,Paid
+2026-03-21,Old Town,Rye loaf,18,5.90,Paid
+2026-03-21,Old Town,Cinnamon bun,16,3.75,Paid
+2026-03-21,Online,Cinnamon bun,6,3.75,Paid
+2026-03-21,Online,Croissant,15,2.80,Paid
+2026-03-21,Online,Cinnamon bun,13,3.75,Paid
+2026-03-22,Riverside,Rye loaf,10,5.90,Paid
+2026-03-22,Riverside,Croissant,16,2.80,Paid
+2026-03-22,Riverside,Croissant,4,2.80,Paid
+2026-03-22,Riverside,Croissant,14,2.80,Paid
+2026-03-22,Riverside,Sourdough,7,6.50,Paid
+2026-03-22,Riverside,Croissant,16,2.80,Refunded
+2026-03-22,Riverside,Cinnamon bun,4,3.75,Paid
+2026-03-22,Riverside,Croissant,16,2.80,Paid
+2026-03-22,Riverside,Rye loaf,14,5.90,Paid
+2026-03-22,Harbor,Baguette,4,3.20,Paid
+2026-03-22,Harbor,Sourdough,11,6.50,Paid
+2026-03-22,Harbor,Sourdough,16,6.50,Paid
+2026-03-22,Harbor,Sourdough,6,6.50,Paid
+2026-03-22,Harbor,Rye loaf,6,5.90,Paid
+2026-03-22,Harbor,Baguette,5,3.20,Paid
+2026-03-22,Harbor,Cinnamon bun,18,3.75,Paid
+2026-03-22,Old Town,Sourdough,12,6.50,Paid
+2026-03-22,Old Town,Sourdough,12,6.50,Paid
+2026-03-22,Old Town,Rye loaf,13,5.90,Paid
+2026-03-22,Old Town,Rye loaf,5,5.90,Paid
+2026-03-22,Online,Cinnamon bun,10,3.75,Paid
+2026-03-22,Online,Rye loaf,15,5.90,Paid
+2026-03-22,Online,Croissant,17,2.80,Paid
+2026-03-22,Online,Cinnamon bun,7,3.75,Paid
+2026-03-23,Riverside,Cinnamon bun,5,3.75,Paid
+2026-03-23,Riverside,Sourdough,12,6.50,Paid
+2026-03-23,Riverside,Sourdough,5,6.50,Paid
+2026-03-23,Riverside,Sourdough,5,6.50,Paid
+2026-03-23,Riverside,Baguette,8,3.20,Paid
+2026-03-23,Riverside,Croissant,11,2.80,Paid
+2026-03-23,Riverside,Baguette,16,3.20,Paid
+2026-03-23,Harbor,Sourdough,4,6.50,Paid
+2026-03-23,Harbor,Rye loaf,7,5.90,Paid
+2026-03-23,Harbor,Cinnamon bun,10,3.75,Paid
+2026-03-23,Harbor,Rye loaf,14,5.90,Paid
+2026-03-23,Old Town,Sourdough,17,6.50,Paid
+2026-03-23,Old Town,Sourdough,14,6.50,Paid
+2026-03-23,Old Town,Cinnamon bun,16,3.75,Paid
+2026-03-23,Online,Rye loaf,8,5.90,Paid
+2026-03-23,Online,Croissant,8,2.80,Paid
+2026-03-23,Online,Baguette,4,3.20,Paid
+2026-03-24,Riverside,Croissant,11,2.80,Paid
+2026-03-24,Riverside,Cinnamon bun,16,3.75,Paid
+2026-03-24,Riverside,Baguette,8,3.20,Paid
+2026-03-24,Riverside,Sourdough,10,6.50,Paid
+2026-03-24,Riverside,Baguette,7,3.20,Paid
+2026-03-24,Riverside,Baguette,18,3.20,Paid
+2026-03-24,Harbor,Croissant,18,2.80,Paid
+2026-03-24,Harbor,Sourdough,12,6.50,Paid
+2026-03-24,Harbor,Sourdough,17,6.50,Paid
+2026-03-24,Harbor,Cinnamon bun,14,3.75,Paid
+2026-03-24,Old Town,Rye loaf,5,5.90,Paid
+2026-03-24,Old Town,Croissant,7,2.80,Paid
+2026-03-24,Old Town,Rye loaf,7,5.90,Paid
+2026-03-24,Online,Rye loaf,15,5.90,Paid
+2026-03-24,Online,Sourdough,14,6.50,Paid
+2026-03-24,Online,Baguette,16,3.20,Paid
+2026-03-24,Online,Sourdough,15,6.50,Paid
+2026-03-25,Riverside,Croissant,13,2.80,Paid
+2026-03-25,Riverside,Croissant,15,2.80,Paid
+2026-03-25,Riverside,Baguette,16,3.20,Paid
+2026-03-25,Riverside,Baguette,8,3.20,Paid
+2026-03-25,Riverside,Sourdough,15,6.50,Paid
+2026-03-25,Riverside,Baguette,13,3.20,Paid
+2026-03-25,Harbor,Sourdough,13,6.50,Paid
+2026-03-25,Harbor,Cinnamon bun,8,3.75,Paid
+2026-03-25,Harbor,Sourdough,12,6.50,Paid
+2026-03-25,Harbor,Baguette,5,3.20,Paid
+2026-03-25,Harbor,Sourdough,15,6.50,Paid
+2026-03-25,Old Town,Cinnamon bun,6,3.75,Paid
+2026-03-25,Old Town,Baguette,8,3.20,Paid
+2026-03-25,Old Town,Croissant,11,2.80,Paid
+2026-03-25,Old Town,Sourdough,17,6.50,Paid
+2026-03-25,Online,Baguette,17,3.20,Paid
+2026-03-25,Online,Cinnamon bun,17,3.75,Paid
+2026-03-25,Online,Sourdough,17,6.50,Paid
+2026-03-26,Riverside,Baguette,8,3.20,Paid
+2026-03-26,Riverside,Croissant,5,2.80,Paid
+2026-03-26,Riverside,Croissant,16,2.80,Paid
+2026-03-26,Riverside,Rye loaf,8,5.90,Paid
+2026-03-26,Riverside,Croissant,4,2.80,Paid
+2026-03-26,Riverside,Sourdough,17,6.50,Paid
+2026-03-26,Riverside,Cinnamon bun,8,3.75,Paid
+2026-03-26,Harbor,Sourdough,5,6.50,Paid
+2026-03-26,Harbor,Baguette,17,3.20,Paid
+2026-03-26,Harbor,Baguette,9,3.20,Paid
+2026-03-26,Harbor,Croissant,6,2.80,Paid
+2026-03-26,Harbor,Baguette,9,3.20,Paid
+2026-03-26,Old Town,Croissant,18,2.80,Paid
+2026-03-26,Old Town,Baguette,16,3.20,Paid
+2026-03-26,Old Town,Sourdough,7,6.50,Paid
+2026-03-26,Online,Cinnamon bun,17,3.75,Paid
+2026-03-26,Online,Cinnamon bun,8,3.75,Paid
+2026-03-26,Online,Sourdough,5,6.50,Paid
+2026-03-27,Riverside,Croissant,8,2.80,Paid
+2026-03-27,Riverside,Cinnamon bun,11,3.75,Paid
+2026-03-27,Riverside,Cinnamon bun,12,3.75,Paid
+2026-03-27,Riverside,Sourdough,10,6.50,Paid
+2026-03-27,Riverside,Cinnamon bun,18,3.75,Paid
+2026-03-27,Riverside,Croissant,10,2.80,Paid
+2026-03-27,Riverside,Sourdough,7,6.50,Paid
+2026-03-27,Harbor,Cinnamon bun,11,3.75,Paid
+2026-03-27,Harbor,Baguette,12,3.20,Paid
+2026-03-27,Harbor,Rye loaf,7,5.90,Paid
+2026-03-27,Harbor,Croissant,13,2.80,Paid
+2026-03-27,Harbor,Cinnamon bun,5,3.75,Paid
+2026-03-27,Old Town,Rye loaf,4,5.90,Paid
+2026-03-27,Old Town,Croissant,12,2.80,Paid
+2026-03-27,Old Town,Croissant,5,2.80,Paid
+2026-03-27,Old Town,Baguette,11,3.20,Paid
+2026-03-27,Old Town,Cinnamon bun,16,3.75,Paid
+2026-03-27,Online,Cinnamon bun,14,3.75,Paid
+2026-03-27,Online,Croissant,8,2.80,Paid
+2026-03-28,Riverside,Sourdough,5,6.50,Paid
+2026-03-28,Riverside,Cinnamon bun,11,3.75,Paid
+2026-03-28,Riverside,Rye loaf,4,5.90,Paid
+2026-03-28,Riverside,Rye loaf,18,5.90,Paid
+2026-03-28,Riverside,Cinnamon bun,14,3.75,Paid
+2026-03-28,Riverside,Rye loaf,14,5.90,Paid
+2026-03-28,Riverside,Cinnamon bun,14,3.75,Paid
+2026-03-28,Riverside,Baguette,6,3.20,Paid
+2026-03-28,Harbor,Sourdough,17,6.50,Paid
+2026-03-28,Harbor,Croissant,15,2.80,Paid
+2026-03-28,Harbor,Rye loaf,11,5.90,Paid
+2026-03-28,Harbor,Sourdough,11,6.50,Paid
+2026-03-28,Harbor,Sourdough,8,6.50,Paid
+2026-03-28,Harbor,Croissant,17,2.80,Paid
+2026-03-28,Old Town,Rye loaf,7,5.90,Paid
+2026-03-28,Old Town,Cinnamon bun,4,3.75,Paid
+2026-03-28,Old Town,Sourdough,9,6.50,Paid
+2026-03-28,Old Town,Croissant,5,2.80,Paid
+2026-03-28,Old Town,Rye loaf,17,5.90,Paid
+2026-03-28,Online,Croissant,13,2.80,Paid
+2026-03-28,Online,Croissant,17,2.80,Paid
+2026-03-28,Online,Baguette,16,3.20,Paid
+2026-03-28,Online,Croissant,16,2.80,Paid
+2026-03-28,Online,Cinnamon bun,6,3.75,Paid
+2026-03-29,Riverside,Rye loaf,9,5.90,Paid
+2026-03-29,Riverside,Croissant,17,2.80,Paid
+2026-03-29,Riverside,Croissant,13,2.80,Paid
+2026-03-29,Riverside,Rye loaf,11,5.90,Paid
+2026-03-29,Riverside,Rye loaf,15,5.90,Paid
+2026-03-29,Riverside,Baguette,7,3.20,Paid
+2026-03-29,Riverside,Baguette,10,3.20,Paid
+2026-03-29,Harbor,Rye loaf,6,5.90,Paid
+2026-03-29,Harbor,Sourdough,6,6.50,Paid
+2026-03-29,Harbor,Croissant,5,2.80,Paid
+2026-03-29,Harbor,Cinnamon bun,16,3.75,Paid
+2026-03-29,Harbor,Rye loaf,14,5.90,Paid
+2026-03-29,Harbor,Croissant,15,2.80,Paid
+2026-03-29,Old Town,Sourdough,4,6.50,Paid
+2026-03-29,Old Town,Sourdough,4,6.50,Paid
+2026-03-29,Old Town,Sourdough,8,6.50,Paid
+2026-03-29,Old Town,Croissant,17,2.80,Paid
+2026-03-29,Old Town,Sourdough,12,6.50,Paid
+2026-03-29,Old Town,Baguette,16,3.20,Paid
+2026-03-29,Online,Cinnamon bun,7,3.75,Paid
+2026-03-29,Online,Rye loaf,13,5.90,Paid
+2026-03-29,Online,Baguette,18,3.20,Paid
+2026-03-30,Riverside,Cinnamon bun,5,3.75,Paid
+2026-03-30,Riverside,Baguette,13,3.20,Paid
+2026-03-30,Riverside,Baguette,14,3.20,Paid
+2026-03-30,Riverside,Baguette,12,3.20,Paid
+2026-03-30,Riverside,Sourdough,15,6.50,Paid
+2026-03-30,Riverside,Rye loaf,14,5.90,Paid
+2026-03-30,Riverside,Baguette,16,3.20,Paid
+2026-03-30,Harbor,Cinnamon bun,9,3.75,Paid
+2026-03-30,Harbor,Croissant,11,2.80,Paid
+2026-03-30,Harbor,Croissant,10,2.80,Paid
+2026-03-30,Harbor,Croissant,12,2.80,Paid
+2026-03-30,Harbor,Croissant,18,2.80,Paid
+2026-03-30,Harbor,Baguette,15,3.20,Paid
+2026-03-30,Old Town,Cinnamon bun,16,3.75,Paid
+2026-03-30,Old Town,Croissant,14,2.80,Paid
+2026-03-30,Old Town,Baguette,5,3.20,Paid
+2026-03-30,Old Town,Croissant,18,2.80,Paid
+2026-03-30,Old Town,Cinnamon bun,14,3.75,Paid
+2026-03-30,Online,Baguette,13,3.20,Paid
+2026-03-30,Online,Baguette,15,3.20,Paid
+2026-03-30,Online,Baguette,6,3.20,Paid
+2026-03-30,Online,Sourdough,14,6.50,Paid
+2026-03-31,Riverside,Cinnamon bun,9,3.75,Paid
+2026-03-31,Riverside,Baguette,17,3.20,Paid
+2026-03-31,Riverside,Croissant,14,2.80,Paid
+2026-03-31,Riverside,Rye loaf,16,5.90,Paid
+2026-03-31,Riverside,Baguette,14,3.20,Paid
+2026-03-31,Riverside,Sourdough,13,6.50,Paid
+2026-03-31,Riverside,Rye loaf,4,5.90,Paid
+2026-03-31,Harbor,Rye loaf,12,5.90,Paid
+2026-03-31,Harbor,Rye loaf,8,5.90,Paid
+2026-03-31,Harbor,Sourdough,17,6.50,Paid
+2026-03-31,Harbor,Croissant,4,2.80,Paid
+2026-03-31,Old Town,Baguette,18,3.20,Paid
+2026-03-31,Old Town,Croissant,4,2.80,Paid
+2026-03-31,Old Town,Sourdough,18,6.50,Paid
+2026-03-31,Old Town,Croissant,6,2.80,Paid
+2026-03-31,Online,Rye loaf,9,5.90,Paid
+2026-03-31,Online,Cinnamon bun,15,3.75,Paid
+2026-04-01,Riverside,Baguette,4,3.20,Paid
+2026-04-01,Riverside,Baguette,6,3.20,Paid
+2026-04-01,Riverside,Sourdough,13,6.50,Paid
+2026-04-01,Riverside,Baguette,6,3.20,Paid
+2026-04-01,Riverside,Baguette,9,3.20,Paid
+2026-04-01,Riverside,Croissant,7,2.80,Paid
+2026-04-01,Riverside,Rye loaf,16,5.90,Paid
+2026-04-01,Harbor,Cinnamon bun,10,3.75,Paid
+2026-04-01,Harbor,Sourdough,7,6.50,Paid
+2026-04-01,Harbor,Sourdough,16,6.50,Paid
+2026-04-01,Harbor,Sourdough,13,6.50,Paid
+2026-04-01,Harbor,Cinnamon bun,16,3.75,Paid
+2026-04-01,Old Town,Rye loaf,5,5.90,Paid
+2026-04-01,Old Town,Cinnamon bun,13,3.75,Paid
+2026-04-01,Old Town,Sourdough,7,6.50,Paid
+2026-04-01,Old Town,Croissant,5,2.80,Paid
+2026-04-01,Online,Croissant,16,2.80,Paid
+2026-04-01,Online,Cinnamon bun,12,3.75,Paid
+2026-04-01,Online,Sourdough,4,6.50,Paid
+2026-04-01,Online,Sourdough,7,6.50,Paid
+2026-04-02,Riverside,Cinnamon bun,13,3.75,Paid
+2026-04-02,Riverside,Croissant,7,2.80,Paid
+2026-04-02,Riverside,Baguette,6,3.20,Paid
+2026-04-02,Riverside,Croissant,11,2.80,Paid
+2026-04-02,Riverside,Baguette,10,3.20,Paid
+2026-04-02,Riverside,Baguette,4,3.20,Paid
+2026-04-02,Riverside,Baguette,5,3.20,Paid
+2026-04-02,Harbor,Rye loaf,7,5.90,Paid
+2026-04-02,Harbor,Croissant,11,2.80,Paid
+2026-04-02,Harbor,Baguette,5,3.20,Paid
+2026-04-02,Harbor,Rye loaf,17,5.90,Paid
+2026-04-02,Harbor,Cinnamon bun,12,3.75,Paid
+2026-04-02,Old Town,Sourdough,14,6.50,Paid
+2026-04-02,Old Town,Cinnamon bun,10,3.75,Paid
+2026-04-02,Old Town,Baguette,16,3.20,Paid
+2026-04-02,Online,Cinnamon bun,9,3.75,Paid
+2026-04-02,Online,Cinnamon bun,16,3.75,Paid
+2026-04-02,Online,Rye loaf,11,5.90,Paid
+2026-04-03,Riverside,Rye loaf,4,5.90,Paid
+2026-04-03,Riverside,Cinnamon bun,5,3.75,Paid
+2026-04-03,Riverside,Baguette,6,3.20,Paid
+2026-04-03,Riverside,Rye loaf,6,5.90,Paid
+2026-04-03,Riverside,Rye loaf,4,5.90,Paid
+2026-04-03,Riverside,Sourdough,17,6.50,Paid
+2026-04-03,Riverside,Baguette,10,3.20,Paid
+2026-04-03,Harbor,Cinnamon bun,15,3.75,Paid
+2026-04-03,Harbor,Sourdough,4,6.50,Paid
+2026-04-03,Harbor,Croissant,12,2.80,Paid
+2026-04-03,Harbor,Sourdough,9,6.50,Paid
+2026-04-03,Harbor,Rye loaf,13,5.90,Paid
+2026-04-03,Old Town,Croissant,6,2.80,Paid
+2026-04-03,Old Town,Cinnamon bun,15,3.75,Paid
+2026-04-03,Old Town,Sourdough,18,6.50,Paid
+2026-04-03,Old Town,Rye loaf,5,5.90,Paid
+2026-04-03,Online,Cinnamon bun,7,3.75,Paid
+2026-04-03,Online,Rye loaf,16,5.90,Paid
+2026-04-03,Online,Cinnamon bun,10,3.75,Paid
+2026-04-03,Online,Croissant,15,2.80,Paid
+2026-04-04,Riverside,Sourdough,17,6.50,Paid
+2026-04-04,Riverside,Baguette,16,3.20,Paid
+2026-04-04,Riverside,Baguette,12,3.20,Paid
+2026-04-04,Riverside,Croissant,17,2.80,Paid
+2026-04-04,Riverside,Baguette,6,3.20,Paid
+2026-04-04,Riverside,Baguette,14,3.20,Paid
+2026-04-04,Riverside,Cinnamon bun,4,3.75,Paid
+2026-04-04,Riverside,Croissant,13,2.80,Paid
+2026-04-04,Riverside,Baguette,13,3.20,Paid
+2026-04-04,Harbor,Baguette,7,3.20,Paid
+2026-04-04,Harbor,Baguette,9,3.20,Paid
+2026-04-04,Harbor,Rye loaf,9,5.90,Paid
+2026-04-04,Harbor,Baguette,5,3.20,Paid
+2026-04-04,Harbor,Sourdough,18,6.50,Paid
+2026-04-04,Old Town,Sourdough,18,6.50,Paid
+2026-04-04,Old Town,Croissant,17,2.80,Paid
+2026-04-04,Old Town,Rye loaf,14,5.90,Paid
+2026-04-04,Old Town,Cinnamon bun,17,3.75,Paid
+2026-04-04,Old Town,Croissant,12,2.80,Paid
+2026-04-04,Online,Baguette,18,3.20,Paid
+2026-04-04,Online,Baguette,18,3.20,Paid
+2026-04-04,Online,Rye loaf,14,5.90,Paid
+2026-04-05,Riverside,Baguette,11,3.20,Paid
+2026-04-05,Riverside,Croissant,15,2.80,Paid
+2026-04-05,Riverside,Croissant,5,2.80,Paid
+2026-04-05,Riverside,Baguette,18,3.20,Paid
+2026-04-05,Riverside,Sourdough,7,6.50,Paid
+2026-04-05,Riverside,Rye loaf,5,5.90,Paid
+2026-04-05,Riverside,Sourdough,7,6.50,Paid
+2026-04-05,Riverside,Cinnamon bun,8,3.75,Paid
+2026-04-05,Riverside,Cinnamon bun,8,3.75,Paid
+2026-04-05,Harbor,Baguette,18,3.20,Paid
+2026-04-05,Harbor,Baguette,15,3.20,Paid
+2026-04-05,Harbor,Rye loaf,18,5.90,Paid
+2026-04-05,Harbor,Rye loaf,17,5.90,Paid
+2026-04-05,Harbor,Sourdough,11,6.50,Paid
+2026-04-05,Harbor,Sourdough,18,6.50,Paid
+2026-04-05,Harbor,Croissant,7,2.80,Paid
+2026-04-05,Old Town,Sourdough,14,6.50,Paid
+2026-04-05,Old Town,Sourdough,11,6.50,Paid
+2026-04-05,Old Town,Cinnamon bun,4,3.75,Paid
+2026-04-05,Old Town,Cinnamon bun,5,3.75,Paid
+2026-04-05,Old Town,Baguette,17,3.20,Paid
+2026-04-05,Online,Sourdough,7,6.50,Paid
+2026-04-05,Online,Rye loaf,16,5.90,Paid
+2026-04-05,Online,Baguette,18,3.20,Paid
+2026-04-05,Online,Cinnamon bun,6,3.75,Paid
+2026-04-06,Riverside,Cinnamon bun,7,3.75,Paid
+2026-04-06,Riverside,Baguette,12,3.20,Paid
+2026-04-06,Riverside,Croissant,11,2.80,Paid
+2026-04-06,Riverside,Rye loaf,4,5.90,Paid
+2026-04-06,Riverside,Croissant,13,2.80,Paid
+2026-04-06,Riverside,Rye loaf,18,5.90,Paid
+2026-04-06,Harbor,Sourdough,18,6.50,Paid
+2026-04-06,Harbor,Sourdough,17,6.50,Paid
+2026-04-06,Harbor,Sourdough,18,6.50,Paid
+2026-04-06,Harbor,Rye loaf,4,5.90,Paid
+2026-04-06,Harbor,Croissant,12,2.80,Paid
+2026-04-06,Old Town,Rye loaf,7,5.90,Paid
+2026-04-06,Old Town,Cinnamon bun,16,3.75,Paid
+2026-04-06,Old Town,Croissant,13,2.80,Paid
+2026-04-06,Old Town,Rye loaf,8,5.90,Paid
+2026-04-06,Online,Rye loaf,14,5.90,Paid
+2026-04-06,Online,Sourdough,16,6.50,Refunded
+2026-04-06,Online,Baguette,18,3.20,Paid
+2026-04-07,Riverside,Rye loaf,8,5.90,Paid
+2026-04-07,Riverside,Croissant,7,2.80,Paid
+2026-04-07,Riverside,Croissant,13,2.80,Paid
+2026-04-07,Riverside,Sourdough,15,6.50,Paid
+2026-04-07,Riverside,Rye loaf,15,5.90,Paid
+2026-04-07,Riverside,Cinnamon bun,18,3.75,Paid
+2026-04-07,Riverside,Cinnamon bun,4,3.75,Paid
+2026-04-07,Harbor,Sourdough,18,6.50,Paid
+2026-04-07,Harbor,Cinnamon bun,6,3.75,Paid
+2026-04-07,Harbor,Croissant,14,2.80,Paid
+2026-04-07,Harbor,Rye loaf,9,5.90,Paid
+2026-04-07,Old Town,Croissant,7,2.80,Paid
+2026-04-07,Old Town,Cinnamon bun,9,3.75,Paid
+2026-04-07,Old Town,Baguette,8,3.20,Paid
+2026-04-07,Old Town,Croissant,11,2.80,Paid
+2026-04-07,Online,Rye loaf,9,5.90,Paid
+2026-04-07,Online,Baguette,6,3.20,Paid
+2026-04-07,Online,Cinnamon bun,16,3.75,Paid
+2026-04-08,Riverside,Cinnamon bun,8,3.75,Paid
+2026-04-08,Riverside,Croissant,11,2.80,Paid
+2026-04-08,Riverside,Croissant,12,2.80,Paid
+2026-04-08,Riverside,Sourdough,9,6.50,Paid
+2026-04-08,Riverside,Sourdough,10,6.50,Paid
+2026-04-08,Riverside,Cinnamon bun,9,3.75,Paid
+2026-04-08,Riverside,Cinnamon bun,14,3.75,Paid
+2026-04-08,Riverside,Rye loaf,12,5.90,Refunded
+2026-04-08,Harbor,Baguette,12,3.20,Paid
+2026-04-08,Harbor,Cinnamon bun,10,3.75,Paid
+2026-04-08,Harbor,Croissant,12,2.80,Paid
+2026-04-08,Harbor,Sourdough,14,6.50,Paid
+2026-04-08,Harbor,Baguette,14,3.20,Paid
+2026-04-08,Harbor,Baguette,13,3.20,Paid
+2026-04-08,Old Town,Baguette,16,3.20,Paid
+2026-04-08,Old Town,Rye loaf,12,5.90,Paid
+2026-04-08,Old Town,Croissant,8,2.80,Paid
+2026-04-08,Old Town,Sourdough,13,6.50,Paid
+2026-04-08,Online,Cinnamon bun,11,3.75,Paid
+2026-04-08,Online,Rye loaf,18,5.90,Paid
+2026-04-08,Online,Rye loaf,12,5.90,Paid
+2026-04-08,Online,Baguette,14,3.20,Paid
+2026-04-09,Riverside,Baguette,8,3.20,Paid
+2026-04-09,Riverside,Rye loaf,13,5.90,Paid
+2026-04-09,Riverside,Baguette,4,3.20,Paid
+2026-04-09,Riverside,Cinnamon bun,5,3.75,Paid
+2026-04-09,Riverside,Rye loaf,4,5.90,Paid
+2026-04-09,Riverside,Baguette,8,3.20,Paid
+2026-04-09,Harbor,Cinnamon bun,4,3.75,Paid
+2026-04-09,Harbor,Croissant,4,2.80,Paid
+2026-04-09,Harbor,Croissant,6,2.80,Paid
+2026-04-09,Harbor,Croissant,4,2.80,Paid
+2026-04-09,Harbor,Sourdough,15,6.50,Paid
+2026-04-09,Old Town,Croissant,12,2.80,Paid
+2026-04-09,Old Town,Sourdough,16,6.50,Paid
+2026-04-09,Old Town,Cinnamon bun,17,3.75,Paid
+2026-04-09,Online,Cinnamon bun,10,3.75,Paid
+2026-04-09,Online,Croissant,13,2.80,Paid
+2026-04-09,Online,Baguette,4,3.20,Paid
+2026-04-09,Online,Croissant,5,2.80,Paid
+2026-04-10,Riverside,Croissant,5,2.80,Paid
+2026-04-10,Riverside,Sourdough,6,6.50,Paid
+2026-04-10,Riverside,Baguette,14,3.20,Paid
+2026-04-10,Riverside,Croissant,9,2.80,Paid
+2026-04-10,Riverside,Cinnamon bun,9,3.75,Paid
+2026-04-10,Riverside,Baguette,11,3.20,Paid
+2026-04-10,Riverside,Sourdough,14,6.50,Paid
+2026-04-10,Harbor,Croissant,6,2.80,Paid
+2026-04-10,Harbor,Baguette,14,3.20,Paid
+2026-04-10,Harbor,Sourdough,11,6.50,Paid
+2026-04-10,Harbor,Sourdough,16,6.50,Paid
+2026-04-10,Harbor,Rye loaf,4,5.90,Paid
+2026-04-10,Old Town,Rye loaf,14,5.90,Paid
+2026-04-10,Old Town,Cinnamon bun,12,3.75,Paid
+2026-04-10,Old Town,Sourdough,18,6.50,Paid
+2026-04-10,Online,Cinnamon bun,6,3.75,Paid
+2026-04-10,Online,Croissant,15,2.80,Paid
+2026-04-10,Online,Rye loaf,16,5.90,Paid
+2026-04-11,Riverside,Baguette,10,3.20,Paid
+2026-04-11,Riverside,Croissant,13,2.80,Paid
+2026-04-11,Riverside,Cinnamon bun,9,3.75,Paid
+2026-04-11,Riverside,Rye loaf,18,5.90,Paid
+2026-04-11,Riverside,Croissant,9,2.80,Paid
+2026-04-11,Riverside,Croissant,8,2.80,Paid
+2026-04-11,Riverside,Croissant,16,2.80,Paid
+2026-04-11,Harbor,Rye loaf,15,5.90,Paid
+2026-04-11,Harbor,Rye loaf,8,5.90,Paid
+2026-04-11,Harbor,Baguette,6,3.20,Paid
+2026-04-11,Harbor,Rye loaf,11,5.90,Paid
+2026-04-11,Harbor,Sourdough,11,6.50,Paid
+2026-04-11,Old Town,Croissant,10,2.80,Paid
+2026-04-11,Old Town,Rye loaf,10,5.90,Paid
+2026-04-11,Old Town,Rye loaf,12,5.90,Paid
+2026-04-11,Old Town,Sourdough,5,6.50,Paid
+2026-04-11,Online,Sourdough,10,6.50,Paid
+2026-04-11,Online,Sourdough,13,6.50,Paid
+2026-04-11,Online,Cinnamon bun,18,3.75,Paid
+2026-04-11,Online,Baguette,5,3.20,Paid
+2026-04-12,Riverside,Sourdough,4,6.50,Paid
+2026-04-12,Riverside,Baguette,7,3.20,Paid
+2026-04-12,Riverside,Baguette,8,3.20,Paid
+2026-04-12,Riverside,Croissant,18,2.80,Paid
+2026-04-12,Riverside,Rye loaf,12,5.90,Paid
+2026-04-12,Riverside,Rye loaf,15,5.90,Paid
+2026-04-12,Riverside,Baguette,11,3.20,Paid
+2026-04-12,Riverside,Baguette,10,3.20,Paid
+2026-04-12,Harbor,Sourdough,4,6.50,Paid
+2026-04-12,Harbor,Croissant,16,2.80,Paid
+2026-04-12,Harbor,Sourdough,13,6.50,Paid
+2026-04-12,Harbor,Rye loaf,15,5.90,Paid
+2026-04-12,Harbor,Croissant,9,2.80,Paid
+2026-04-12,Harbor,Cinnamon bun,17,3.75,Paid
+2026-04-12,Harbor,Rye loaf,4,5.90,Paid
+2026-04-12,Old Town,Sourdough,5,6.50,Paid
+2026-04-12,Old Town,Sourdough,7,6.50,Paid
+2026-04-12,Old Town,Cinnamon bun,18,3.75,Paid
+2026-04-12,Old Town,Baguette,9,3.20,Paid
+2026-04-12,Online,Croissant,14,2.80,Paid
+2026-04-12,Online,Sourdough,14,6.50,Paid
+2026-04-12,Online,Rye loaf,8,5.90,Paid
+2026-04-12,Online,Croissant,18,2.80,Paid
+2026-04-13,Riverside,Croissant,8,2.80,Paid
+2026-04-13,Riverside,Sourdough,7,6.50,Paid
+2026-04-13,Riverside,Rye loaf,8,5.90,Paid
+2026-04-13,Riverside,Sourdough,14,6.50,Paid
+2026-04-13,Riverside,Rye loaf,17,5.90,Paid
+2026-04-13,Riverside,Croissant,5,2.80,Paid
+2026-04-13,Riverside,Cinnamon bun,16,3.75,Paid
+2026-04-13,Riverside,Sourdough,15,6.50,Paid
+2026-04-13,Harbor,Cinnamon bun,17,3.75,Paid
+2026-04-13,Harbor,Croissant,18,2.80,Paid
+2026-04-13,Harbor,Rye loaf,14,5.90,Paid
+2026-04-13,Harbor,Baguette,10,3.20,Paid
+2026-04-13,Harbor,Croissant,18,2.80,Paid
+2026-04-13,Harbor,Cinnamon bun,18,3.75,Paid
+2026-04-13,Old Town,Sourdough,12,6.50,Paid
+2026-04-13,Old Town,Rye loaf,9,5.90,Paid
+2026-04-13,Old Town,Sourdough,9,6.50,Paid
+2026-04-13,Old Town,Sourdough,6,6.50,Paid
+2026-04-13,Online,Baguette,10,3.20,Paid
+2026-04-13,Online,Croissant,9,2.80,Paid
+2026-04-13,Online,Baguette,7,3.20,Paid
+2026-04-14,Riverside,Cinnamon bun,14,3.75,Paid
+2026-04-14,Riverside,Baguette,11,3.20,Paid
+2026-04-14,Riverside,Croissant,12,2.80,Paid
+2026-04-14,Riverside,Croissant,9,2.80,Paid
+2026-04-14,Riverside,Croissant,8,2.80,Paid
+2026-04-14,Riverside,Croissant,15,2.80,Paid
+2026-04-14,Riverside,Sourdough,10,6.50,Refunded
+2026-04-14,Harbor,Croissant,12,2.80,Paid
+2026-04-14,Harbor,Sourdough,16,6.50,Paid
+2026-04-14,Harbor,Sourdough,14,6.50,Paid
+2026-04-14,Harbor,Sourdough,7,6.50,Paid
+2026-04-14,Old Town,Baguette,4,3.20,Paid
+2026-04-14,Old Town,Sourdough,8,6.50,Paid
+2026-04-14,Old Town,Rye loaf,15,5.90,Refunded
+2026-04-14,Online,Baguette,18,3.20,Paid
+2026-04-14,Online,Rye loaf,17,5.90,Paid
+2026-04-14,Online,Rye loaf,7,5.90,Paid
+2026-04-14,Online,Croissant,5,2.80,Paid
+2026-04-15,Riverside,Baguette,13,3.20,Paid
+2026-04-15,Riverside,Rye loaf,9,5.90,Paid
+2026-04-15,Riverside,Cinnamon bun,10,3.75,Paid
+2026-04-15,Riverside,Sourdough,5,6.50,Paid
+2026-04-15,Riverside,Cinnamon bun,5,3.75,Paid
+2026-04-15,Riverside,Baguette,12,3.20,Paid
+2026-04-15,Harbor,Sourdough,4,6.50,Paid
+2026-04-15,Harbor,Cinnamon bun,13,3.75,Paid
+2026-04-15,Harbor,Cinnamon bun,6,3.75,Paid
+2026-04-15,Harbor,Baguette,12,3.20,Paid
+2026-04-15,Harbor,Baguette,8,3.20,Paid
+2026-04-15,Old Town,Croissant,6,2.80,Paid
+2026-04-15,Old Town,Rye loaf,16,5.90,Paid
+2026-04-15,Old Town,Croissant,8,2.80,Paid
+2026-04-15,Old Town,Rye loaf,5,5.90,Paid
+2026-04-15,Online,Cinnamon bun,12,3.75,Paid
+2026-04-15,Online,Sourdough,7,6.50,Paid
+2026-04-15,Online,Croissant,18,2.80,Paid
+2026-04-15,Online,Croissant,18,2.80,Paid
+2026-04-16,Riverside,Sourdough,17,6.50,Paid
+2026-04-16,Riverside,Cinnamon bun,10,3.75,Paid
+2026-04-16,Riverside,Sourdough,7,6.50,Paid
+2026-04-16,Riverside,Sourdough,11,6.50,Paid
+2026-04-16,Riverside,Croissant,18,2.80,Paid
+2026-04-16,Riverside,Croissant,7,2.80,Paid
+2026-04-16,Riverside,Sourdough,16,6.50,Paid
+2026-04-16,Harbor,Baguette,14,3.20,Paid
+2026-04-16,Harbor,Baguette,5,3.20,Paid
+2026-04-16,Harbor,Cinnamon bun,7,3.75,Paid
+2026-04-16,Harbor,Croissant,8,2.80,Paid
+2026-04-16,Old Town,Rye loaf,10,5.90,Paid
+2026-04-16,Old Town,Rye loaf,4,5.90,Paid
+2026-04-16,Old Town,Croissant,17,2.80,Paid
+2026-04-16,Online,Baguette,12,3.20,Paid
+2026-04-16,Online,Sourdough,5,6.50,Paid
+2026-04-17,Riverside,Rye loaf,10,5.90,Paid
+2026-04-17,Riverside,Croissant,10,2.80,Paid
+2026-04-17,Riverside,Cinnamon bun,5,3.75,Paid
+2026-04-17,Riverside,Cinnamon bun,4,3.75,Paid
+2026-04-17,Riverside,Cinnamon bun,5,3.75,Paid
+2026-04-17,Riverside,Sourdough,12,6.50,Paid
+2026-04-17,Riverside,Baguette,9,3.20,Paid
+2026-04-17,Harbor,Croissant,4,2.80,Paid
+2026-04-17,Harbor,Cinnamon bun,5,3.75,Paid
+2026-04-17,Harbor,Sourdough,4,6.50,Paid
+2026-04-17,Harbor,Baguette,18,3.20,Paid
+2026-04-17,Harbor,Cinnamon bun,12,3.75,Paid
+2026-04-17,Old Town,Croissant,5,2.80,Paid
+2026-04-17,Old Town,Cinnamon bun,13,3.75,Paid
+2026-04-17,Old Town,Baguette,5,3.20,Paid
+2026-04-17,Old Town,Cinnamon bun,6,3.75,Paid
+2026-04-17,Online,Cinnamon bun,6,3.75,Paid
+2026-04-17,Online,Sourdough,15,6.50,Paid
+2026-04-17,Online,Sourdough,16,6.50,Paid
+2026-04-17,Online,Sourdough,5,6.50,Paid
+2026-04-18,Riverside,Sourdough,7,6.50,Paid
+2026-04-18,Riverside,Baguette,9,3.20,Paid
+2026-04-18,Riverside,Baguette,10,3.20,Paid
+2026-04-18,Riverside,Baguette,6,3.20,Paid
+2026-04-18,Riverside,Cinnamon bun,6,3.75,Refunded
+2026-04-18,Riverside,Sourdough,12,6.50,Paid
+2026-04-18,Riverside,Croissant,14,2.80,Paid
+2026-04-18,Riverside,Baguette,15,3.20,Paid
+2026-04-18,Harbor,Sourdough,14,6.50,Paid
+2026-04-18,Harbor,Croissant,4,2.80,Paid
+2026-04-18,Harbor,Sourdough,17,6.50,Paid
+2026-04-18,Harbor,Rye loaf,9,5.90,Paid
+2026-04-18,Harbor,Rye loaf,17,5.90,Paid
+2026-04-18,Harbor,Cinnamon bun,14,3.75,Paid
+2026-04-18,Harbor,Rye loaf,12,5.90,Paid
+2026-04-18,Old Town,Cinnamon bun,15,3.75,Paid
+2026-04-18,Old Town,Baguette,9,3.20,Paid
+2026-04-18,Old Town,Rye loaf,7,5.90,Paid
+2026-04-18,Old Town,Rye loaf,6,5.90,Paid
+2026-04-18,Old Town,Cinnamon bun,10,3.75,Paid
+2026-04-18,Online,Sourdough,12,6.50,Paid
+2026-04-18,Online,Sourdough,16,6.50,Paid
+2026-04-18,Online,Cinnamon bun,16,3.75,Paid
+2026-04-18,Online,Cinnamon bun,7,3.75,Paid
+2026-04-19,Riverside,Rye loaf,8,5.90,Paid
+2026-04-19,Riverside,Sourdough,17,6.50,Paid
+2026-04-19,Riverside,Baguette,15,3.20,Paid
+2026-04-19,Riverside,Cinnamon bun,17,3.75,Paid
+2026-04-19,Riverside,Baguette,11,3.20,Paid
+2026-04-19,Riverside,Baguette,15,3.20,Paid
+2026-04-19,Riverside,Croissant,16,2.80,Paid
+2026-04-19,Riverside,Baguette,14,3.20,Paid
+2026-04-19,Riverside,Sourdough,8,6.50,Paid
+2026-04-19,Harbor,Baguette,10,3.20,Paid
+2026-04-19,Harbor,Rye loaf,12,5.90,Paid
+2026-04-19,Harbor,Baguette,16,3.20,Paid
+2026-04-19,Harbor,Baguette,9,3.20,Paid
+2026-04-19,Harbor,Croissant,11,2.80,Paid
+2026-04-19,Harbor,Croissant,8,2.80,Paid
+2026-04-19,Old Town,Croissant,18,2.80,Paid
+2026-04-19,Old Town,Cinnamon bun,17,3.75,Paid
+2026-04-19,Old Town,Baguette,10,3.20,Paid
+2026-04-19,Old Town,Croissant,14,2.80,Paid
+2026-04-19,Online,Baguette,8,3.20,Paid
+2026-04-19,Online,Croissant,9,2.80,Paid
+2026-04-19,Online,Croissant,18,2.80,Paid
+2026-04-19,Online,Cinnamon bun,7,3.75,Paid
+2026-04-20,Riverside,Rye loaf,5,5.90,Paid
+2026-04-20,Riverside,Baguette,11,3.20,Paid
+2026-04-20,Riverside,Rye loaf,8,5.90,Paid
+2026-04-20,Riverside,Cinnamon bun,10,3.75,Paid
+2026-04-20,Riverside,Sourdough,15,6.50,Paid
+2026-04-20,Riverside,Baguette,9,3.20,Paid
+2026-04-20,Riverside,Sourdough,13,6.50,Paid
+2026-04-20,Harbor,Sourdough,13,6.50,Paid
+2026-04-20,Harbor,Rye loaf,7,5.90,Paid
+2026-04-20,Harbor,Croissant,15,2.80,Paid
+2026-04-20,Harbor,Croissant,7,2.80,Paid
+2026-04-20,Harbor,Rye loaf,18,5.90,Paid
+2026-04-20,Old Town,Rye loaf,9,5.90,Paid
+2026-04-20,Old Town,Rye loaf,5,5.90,Paid
+2026-04-20,Old Town,Sourdough,7,6.50,Paid
+2026-04-20,Online,Cinnamon bun,18,3.75,Paid
+2026-04-20,Online,Croissant,5,2.80,Paid
+2026-04-20,Online,Cinnamon bun,7,3.75,Paid
+2026-04-21,Riverside,Croissant,9,2.80,Paid
+2026-04-21,Riverside,Cinnamon bun,14,3.75,Paid
+2026-04-21,Riverside,Rye loaf,16,5.90,Paid
+2026-04-21,Riverside,Cinnamon bun,16,3.75,Paid
+2026-04-21,Riverside,Cinnamon bun,4,3.75,Paid
+2026-04-21,Riverside,Cinnamon bun,11,3.75,Paid
+2026-04-21,Riverside,Rye loaf,6,5.90,Paid
+2026-04-21,Riverside,Cinnamon bun,12,3.75,Paid
+2026-04-21,Harbor,Sourdough,8,6.50,Paid
+2026-04-21,Harbor,Cinnamon bun,18,3.75,Paid
+2026-04-21,Harbor,Cinnamon bun,17,3.75,Paid
+2026-04-21,Harbor,Sourdough,5,6.50,Paid
+2026-04-21,Harbor,Sourdough,6,6.50,Paid
+2026-04-21,Old Town,Cinnamon bun,12,3.75,Paid
+2026-04-21,Old Town,Baguette,12,3.20,Paid
+2026-04-21,Old Town,Croissant,5,2.80,Paid
+2026-04-21,Old Town,Cinnamon bun,5,3.75,Paid
+2026-04-21,Old Town,Rye loaf,7,5.90,Paid
+2026-04-21,Online,Baguette,17,3.20,Paid
+2026-04-21,Online,Rye loaf,12,5.90,Paid
+2026-04-21,Online,Baguette,16,3.20,Paid
+2026-04-21,Online,Baguette,17,3.20,Paid
+2026-04-22,Riverside,Croissant,9,2.80,Paid
+2026-04-22,Riverside,Sourdough,9,6.50,Paid
+2026-04-22,Riverside,Sourdough,18,6.50,Paid
+2026-04-22,Riverside,Cinnamon bun,4,3.75,Paid
+2026-04-22,Riverside,Croissant,14,2.80,Paid
+2026-04-22,Riverside,Baguette,10,3.20,Paid
+2026-04-22,Riverside,Croissant,16,2.80,Paid
+2026-04-22,Harbor,Baguette,17,3.20,Paid
+2026-04-22,Harbor,Sourdough,10,6.50,Paid
+2026-04-22,Harbor,Baguette,14,3.20,Paid
+2026-04-22,Harbor,Sourdough,11,6.50,Paid
+2026-04-22,Harbor,Croissant,12,2.80,Paid
+2026-04-22,Old Town,Croissant,8,2.80,Paid
+2026-04-22,Old Town,Rye loaf,6,5.90,Paid
+2026-04-22,Old Town,Croissant,14,2.80,Paid
+2026-04-22,Old Town,Baguette,8,3.20,Paid
+2026-04-22,Online,Cinnamon bun,15,3.75,Paid
+2026-04-22,Online,Croissant,8,2.80,Paid
+2026-04-22,Online,Croissant,12,2.80,Paid
+2026-04-23,Riverside,Cinnamon bun,15,3.75,Paid
+2026-04-23,Riverside,Rye loaf,6,5.90,Paid
+2026-04-23,Riverside,Baguette,11,3.20,Paid
+2026-04-23,Riverside,Croissant,17,2.80,Paid
+2026-04-23,Riverside,Sourdough,5,6.50,Paid
+2026-04-23,Riverside,Sourdough,13,6.50,Paid
+2026-04-23,Riverside,Rye loaf,15,5.90,Paid
+2026-04-23,Harbor,Croissant,18,2.80,Paid
+2026-04-23,Harbor,Rye loaf,4,5.90,Paid
+2026-04-23,Harbor,Croissant,11,2.80,Paid
+2026-04-23,Harbor,Cinnamon bun,12,3.75,Paid
+2026-04-23,Old Town,Croissant,9,2.80,Paid
+2026-04-23,Old Town,Baguette,13,3.20,Paid
+2026-04-23,Old Town,Baguette,9,3.20,Paid
+2026-04-23,Old Town,Sourdough,4,6.50,Paid
+2026-04-23,Online,Sourdough,6,6.50,Paid
+2026-04-23,Online,Baguette,8,3.20,Paid
+2026-04-24,Riverside,Croissant,11,2.80,Paid
+2026-04-24,Riverside,Baguette,12,3.20,Paid
+2026-04-24,Riverside,Sourdough,15,6.50,Paid
+2026-04-24,Riverside,Baguette,5,3.20,Paid
+2026-04-24,Riverside,Rye loaf,11,5.90,Paid
+2026-04-24,Riverside,Croissant,10,2.80,Paid
+2026-04-24,Harbor,Cinnamon bun,16,3.75,Paid
+2026-04-24,Harbor,Croissant,7,2.80,Paid
+2026-04-24,Harbor,Rye loaf,7,5.90,Paid
+2026-04-24,Harbor,Baguette,10,3.20,Paid
+2026-04-24,Harbor,Sourdough,7,6.50,Paid
+2026-04-24,Harbor,Baguette,11,3.20,Paid
+2026-04-24,Old Town,Sourdough,13,6.50,Paid
+2026-04-24,Old Town,Baguette,10,3.20,Paid
+2026-04-24,Old Town,Baguette,11,3.20,Paid
+2026-04-24,Old Town,Cinnamon bun,6,3.75,Paid
+2026-04-24,Old Town,Croissant,10,2.80,Paid
+2026-04-24,Online,Rye loaf,7,5.90,Paid
+2026-04-24,Online,Croissant,14,2.80,Paid
+2026-04-24,Online,Baguette,13,3.20,Paid
+2026-04-24,Online,Sourdough,8,6.50,Paid
+2026-04-25,Riverside,Cinnamon bun,8,3.75,Paid
+2026-04-25,Riverside,Rye loaf,17,5.90,Paid
+2026-04-25,Riverside,Cinnamon bun,16,3.75,Refunded
+2026-04-25,Riverside,Baguette,8,3.20,Paid
+2026-04-25,Riverside,Croissant,12,2.80,Paid
+2026-04-25,Riverside,Rye loaf,14,5.90,Paid
+2026-04-25,Riverside,Croissant,8,2.80,Paid
+2026-04-25,Harbor,Cinnamon bun,17,3.75,Paid
+2026-04-25,Harbor,Cinnamon bun,7,3.75,Paid
+2026-04-25,Harbor,Croissant,10,2.80,Paid
+2026-04-25,Harbor,Croissant,9,2.80,Paid
+2026-04-25,Harbor,Cinnamon bun,10,3.75,Paid
+2026-04-25,Old Town,Croissant,15,2.80,Paid
+2026-04-25,Old Town,Croissant,6,2.80,Paid
+2026-04-25,Old Town,Rye loaf,7,5.90,Paid
+2026-04-25,Old Town,Rye loaf,11,5.90,Paid
+2026-04-25,Online,Croissant,11,2.80,Paid
+2026-04-25,Online,Rye loaf,5,5.90,Paid
+2026-04-25,Online,Croissant,17,2.80,Paid
+2026-04-26,Riverside,Rye loaf,7,5.90,Paid
+2026-04-26,Riverside,Croissant,14,2.80,Paid
+2026-04-26,Riverside,Sourdough,11,6.50,Paid
+2026-04-26,Riverside,Croissant,15,2.80,Paid
+2026-04-26,Riverside,Baguette,12,3.20,Paid
+2026-04-26,Riverside,Sourdough,4,6.50,Paid
+2026-04-26,Riverside,Sourdough,7,6.50,Paid
+2026-04-26,Riverside,Sourdough,8,6.50,Paid
+2026-04-26,Harbor,Baguette,11,3.20,Paid
+2026-04-26,Harbor,Sourdough,8,6.50,Paid
+2026-04-26,Harbor,Croissant,9,2.80,Paid
+2026-04-26,Harbor,Cinnamon bun,5,3.75,Paid
+2026-04-26,Harbor,Sourdough,5,6.50,Paid
+2026-04-26,Old Town,Cinnamon bun,15,3.75,Paid
+2026-04-26,Old Town,Sourdough,7,6.50,Paid
+2026-04-26,Old Town,Sourdough,9,6.50,Paid
+2026-04-26,Old Town,Cinnamon bun,14,3.75,Paid
+2026-04-26,Online,Croissant,8,2.80,Paid
+2026-04-26,Online,Rye loaf,16,5.90,Paid
+2026-04-26,Online,Cinnamon bun,14,3.75,Paid
+2026-04-26,Online,Rye loaf,17,5.90,Paid
+2026-04-26,Online,Baguette,6,3.20,Paid
+2026-04-27,Riverside,Croissant,14,2.80,Paid
+2026-04-27,Riverside,Croissant,11,2.80,Paid
+2026-04-27,Riverside,Croissant,12,2.80,Paid
+2026-04-27,Riverside,Sourdough,5,6.50,Paid
+2026-04-27,Riverside,Cinnamon bun,4,3.75,Paid
+2026-04-27,Riverside,Cinnamon bun,14,3.75,Paid
+2026-04-27,Riverside,Croissant,11,2.80,Paid
+2026-04-27,Riverside,Baguette,10,3.20,Paid
+2026-04-27,Harbor,Croissant,14,2.80,Paid
+2026-04-27,Harbor,Sourdough,14,6.50,Paid
+2026-04-27,Harbor,Cinnamon bun,11,3.75,Paid
+2026-04-27,Harbor,Rye loaf,13,5.90,Paid
+2026-04-27,Harbor,Sourdough,6,6.50,Paid
+2026-04-27,Old Town,Baguette,4,3.20,Paid
+2026-04-27,Old Town,Baguette,16,3.20,Paid
+2026-04-27,Old Town,Croissant,5,2.80,Paid
+2026-04-27,Online,Baguette,4,3.20,Paid
+2026-04-27,Online,Baguette,15,3.20,Paid
+2026-04-28,Riverside,Rye loaf,15,5.90,Paid
+2026-04-28,Riverside,Sourdough,5,6.50,Paid
+2026-04-28,Riverside,Baguette,11,3.20,Paid
+2026-04-28,Riverside,Cinnamon bun,5,3.75,Paid
+2026-04-28,Riverside,Croissant,10,2.80,Paid
+2026-04-28,Riverside,Baguette,11,3.20,Paid
+2026-04-28,Riverside,Cinnamon bun,10,3.75,Paid
+2026-04-28,Riverside,Rye loaf,8,5.90,Paid
+2026-04-28,Harbor,Cinnamon bun,8,3.75,Paid
+2026-04-28,Harbor,Croissant,6,2.80,Paid
+2026-04-28,Harbor,Rye loaf,8,5.90,Paid
+2026-04-28,Harbor,Rye loaf,12,5.90,Paid
+2026-04-28,Old Town,Baguette,18,3.20,Paid
+2026-04-28,Old Town,Sourdough,12,6.50,Paid
+2026-04-28,Old Town,Sourdough,4,6.50,Paid
+2026-04-28,Old Town,Baguette,18,3.20,Paid
+2026-04-28,Online,Sourdough,18,6.50,Paid
+2026-04-28,Online,Cinnamon bun,8,3.75,Paid
+2026-04-29,Riverside,Cinnamon bun,9,3.75,Paid
+2026-04-29,Riverside,Cinnamon bun,5,3.75,Paid
+2026-04-29,Riverside,Croissant,12,2.80,Paid
+2026-04-29,Riverside,Sourdough,17,6.50,Paid
+2026-04-29,Riverside,Croissant,13,2.80,Paid
+2026-04-29,Riverside,Croissant,8,2.80,Paid
+2026-04-29,Harbor,Cinnamon bun,8,3.75,Paid
+2026-04-29,Harbor,Baguette,17,3.20,Paid
+2026-04-29,Harbor,Rye loaf,15,5.90,Paid
+2026-04-29,Harbor,Rye loaf,14,5.90,Paid
+2026-04-29,Harbor,Rye loaf,4,5.90,Paid
+2026-04-29,Harbor,Sourdough,10,6.50,Paid
+2026-04-29,Old Town,Rye loaf,17,5.90,Paid
+2026-04-29,Old Town,Baguette,14,3.20,Paid
+2026-04-29,Old Town,Croissant,13,2.80,Paid
+2026-04-29,Old Town,Baguette,11,3.20,Paid
+2026-04-29,Online,Rye loaf,8,5.90,Paid
+2026-04-29,Online,Rye loaf,5,5.90,Paid
+2026-04-29,Online,Rye loaf,11,5.90,Paid
+2026-04-30,Riverside,Sourdough,9,6.50,Paid
+2026-04-30,Riverside,Rye loaf,8,5.90,Paid
+2026-04-30,Riverside,Baguette,7,3.20,Paid
+2026-04-30,Riverside,Rye loaf,8,5.90,Paid
+2026-04-30,Riverside,Rye loaf,18,5.90,Paid
+2026-04-30,Riverside,Cinnamon bun,11,3.75,Paid
+2026-04-30,Riverside,Rye loaf,16,5.90,Paid
+2026-04-30,Harbor,Rye loaf,4,5.90,Paid
+2026-04-30,Harbor,Croissant,9,2.80,Paid
+2026-04-30,Harbor,Rye loaf,18,5.90,Paid
+2026-04-30,Harbor,Cinnamon bun,6,3.75,Paid
+2026-04-30,Harbor,Sourdough,8,6.50,Paid
+2026-04-30,Old Town,Croissant,11,2.80,Paid
+2026-04-30,Old Town,Rye loaf,14,5.90,Paid
+2026-04-30,Old Town,Croissant,10,2.80,Paid
+2026-04-30,Online,Croissant,9,2.80,Paid
+2026-04-30,Online,Rye loaf,15,5.90,Paid
+2026-04-30,Online,Baguette,10,3.20,Paid
+2026-04-30,Online,Cinnamon bun,12,3.75,Paid
+2026-05-01,Riverside,Croissant,12,2.80,Paid
+2026-05-01,Riverside,Rye loaf,11,5.90,Paid
+2026-05-01,Riverside,Sourdough,7,6.50,Paid
+2026-05-01,Riverside,Sourdough,15,6.50,Paid
+2026-05-01,Riverside,Croissant,17,2.80,Paid
+2026-05-01,Riverside,Baguette,18,3.20,Paid
+2026-05-01,Riverside,Cinnamon bun,9,3.75,Paid
+2026-05-01,Riverside,Baguette,16,3.20,Paid
+2026-05-01,Harbor,Rye loaf,14,5.90,Paid
+2026-05-01,Harbor,Sourdough,6,6.50,Paid
+2026-05-01,Harbor,Rye loaf,7,5.90,Paid
+2026-05-01,Harbor,Sourdough,12,6.50,Paid
+2026-05-01,Harbor,Rye loaf,7,5.90,Paid
+2026-05-01,Old Town,Baguette,8,3.20,Paid
+2026-05-01,Old Town,Croissant,10,2.80,Paid
+2026-05-01,Old Town,Cinnamon bun,7,3.75,Paid
+2026-05-01,Old Town,Sourdough,11,6.50,Paid
+2026-05-01,Online,Sourdough,5,6.50,Paid
+2026-05-01,Online,Croissant,10,2.80,Paid
+2026-05-01,Online,Sourdough,13,6.50,Paid
+2026-05-01,Online,Cinnamon bun,13,3.75,Paid
+2026-05-02,Riverside,Croissant,11,2.80,Paid
+2026-05-02,Riverside,Sourdough,9,6.50,Paid
+2026-05-02,Riverside,Sourdough,18,6.50,Paid
+2026-05-02,Riverside,Rye loaf,4,5.90,Paid
+2026-05-02,Riverside,Rye loaf,16,5.90,Paid
+2026-05-02,Riverside,Cinnamon bun,12,3.75,Paid
+2026-05-02,Riverside,Cinnamon bun,6,3.75,Paid
+2026-05-02,Harbor,Baguette,9,3.20,Paid
+2026-05-02,Harbor,Croissant,5,2.80,Paid
+2026-05-02,Harbor,Rye loaf,16,5.90,Paid
+2026-05-02,Harbor,Baguette,13,3.20,Paid
+2026-05-02,Harbor,Croissant,16,2.80,Paid
+2026-05-02,Harbor,Baguette,4,3.20,Paid
+2026-05-02,Harbor,Baguette,12,3.20,Paid
+2026-05-02,Old Town,Baguette,15,3.20,Paid
+2026-05-02,Old Town,Baguette,14,3.20,Paid
+2026-05-02,Old Town,Cinnamon bun,16,3.75,Paid
+2026-05-02,Old Town,Cinnamon bun,11,3.75,Paid
+2026-05-02,Old Town,Rye loaf,9,5.90,Paid
+2026-05-02,Online,Sourdough,7,6.50,Paid
+2026-05-02,Online,Croissant,7,2.80,Paid
+2026-05-02,Online,Cinnamon bun,14,3.75,Paid
+2026-05-02,Online,Baguette,15,3.20,Paid
+2026-05-03,Riverside,Croissant,17,2.80,Paid
+2026-05-03,Riverside,Croissant,11,2.80,Paid
+2026-05-03,Riverside,Cinnamon bun,4,3.75,Paid
+2026-05-03,Riverside,Cinnamon bun,15,3.75,Paid
+2026-05-03,Riverside,Sourdough,10,6.50,Paid
+2026-05-03,Riverside,Croissant,16,2.80,Paid
+2026-05-03,Riverside,Cinnamon bun,7,3.75,Paid
+2026-05-03,Harbor,Cinnamon bun,10,3.75,Paid
+2026-05-03,Harbor,Rye loaf,4,5.90,Paid
+2026-05-03,Harbor,Rye loaf,16,5.90,Paid
+2026-05-03,Harbor,Croissant,7,2.80,Paid
+2026-05-03,Harbor,Sourdough,4,6.50,Paid
+2026-05-03,Harbor,Sourdough,17,6.50,Paid
+2026-05-03,Harbor,Cinnamon bun,15,3.75,Paid
+2026-05-03,Old Town,Sourdough,13,6.50,Paid
+2026-05-03,Old Town,Baguette,4,3.20,Paid
+2026-05-03,Old Town,Baguette,10,3.20,Paid
+2026-05-03,Old Town,Sourdough,11,6.50,Paid
+2026-05-03,Old Town,Cinnamon bun,5,3.75,Paid
+2026-05-03,Online,Sourdough,11,6.50,Paid
+2026-05-03,Online,Rye loaf,13,5.90,Paid
+2026-05-03,Online,Rye loaf,11,5.90,Paid
+2026-05-03,Online,Baguette,4,3.20,Paid
+2026-05-03,Online,Cinnamon bun,14,3.75,Paid
+2026-05-04,Riverside,Cinnamon bun,18,3.75,Paid
+2026-05-04,Riverside,Baguette,13,3.20,Paid
+2026-05-04,Riverside,Sourdough,8,6.50,Paid
+2026-05-04,Riverside,Rye loaf,13,5.90,Paid
+2026-05-04,Riverside,Baguette,12,3.20,Paid
+2026-05-04,Riverside,Rye loaf,10,5.90,Paid
+2026-05-04,Harbor,Cinnamon bun,11,3.75,Paid
+2026-05-04,Harbor,Rye loaf,6,5.90,Paid
+2026-05-04,Harbor,Cinnamon bun,8,3.75,Paid
+2026-05-04,Harbor,Rye loaf,4,5.90,Paid
+2026-05-04,Old Town,Croissant,9,2.80,Paid
+2026-05-04,Old Town,Sourdough,16,6.50,Paid
+2026-05-04,Old Town,Sourdough,18,6.50,Paid
+2026-05-04,Online,Croissant,15,2.80,Paid
+2026-05-04,Online,Croissant,15,2.80,Paid
+2026-05-04,Online,Rye loaf,13,5.90,Paid
+2026-05-05,Riverside,Sourdough,7,6.50,Paid
+2026-05-05,Riverside,Cinnamon bun,9,3.75,Paid
+2026-05-05,Riverside,Cinnamon bun,6,3.75,Paid
+2026-05-05,Riverside,Baguette,18,3.20,Paid
+2026-05-05,Riverside,Rye loaf,8,5.90,Paid
+2026-05-05,Riverside,Sourdough,18,6.50,Paid
+2026-05-05,Riverside,Sourdough,10,6.50,Paid
+2026-05-05,Harbor,Baguette,9,3.20,Paid
+2026-05-05,Harbor,Cinnamon bun,6,3.75,Paid
+2026-05-05,Harbor,Rye loaf,15,5.90,Paid
+2026-05-05,Harbor,Sourdough,17,6.50,Paid
+2026-05-05,Old Town,Cinnamon bun,17,3.75,Paid
+2026-05-05,Old Town,Sourdough,7,6.50,Paid
+2026-05-05,Old Town,Croissant,16,2.80,Paid
+2026-05-05,Old Town,Sourdough,4,6.50,Paid
+2026-05-05,Online,Sourdough,18,6.50,Paid
+2026-05-05,Online,Cinnamon bun,14,3.75,Paid
+2026-05-05,Online,Baguette,17,3.20,Paid
+2026-05-06,Riverside,Baguette,15,3.20,Paid
+2026-05-06,Riverside,Croissant,17,2.80,Paid
+2026-05-06,Riverside,Cinnamon bun,8,3.75,Paid
+2026-05-06,Riverside,Rye loaf,12,5.90,Paid
+2026-05-06,Riverside,Rye loaf,17,5.90,Paid
+2026-05-06,Riverside,Croissant,7,2.80,Paid
+2026-05-06,Riverside,Sourdough,14,6.50,Paid
+2026-05-06,Harbor,Baguette,16,3.20,Refunded
+2026-05-06,Harbor,Baguette,5,3.20,Paid
+2026-05-06,Harbor,Cinnamon bun,16,3.75,Paid
+2026-05-06,Harbor,Croissant,11,2.80,Paid
+2026-05-06,Harbor,Baguette,10,3.20,Paid
+2026-05-06,Old Town,Croissant,5,2.80,Paid
+2026-05-06,Old Town,Sourdough,5,6.50,Paid
+2026-05-06,Old Town,Cinnamon bun,5,3.75,Paid
+2026-05-06,Old Town,Cinnamon bun,14,3.75,Paid
+2026-05-06,Online,Cinnamon bun,5,3.75,Paid
+2026-05-06,Online,Baguette,7,3.20,Paid
+2026-05-06,Online,Cinnamon bun,15,3.75,Paid
+2026-05-06,Online,Cinnamon bun,12,3.75,Paid
+2026-05-07,Riverside,Cinnamon bun,5,3.75,Paid
+2026-05-07,Riverside,Baguette,8,3.20,Paid
+2026-05-07,Riverside,Croissant,10,2.80,Paid
+2026-05-07,Riverside,Baguette,7,3.20,Paid
+2026-05-07,Riverside,Cinnamon bun,8,3.75,Paid
+2026-05-07,Riverside,Sourdough,5,6.50,Paid
+2026-05-07,Riverside,Rye loaf,11,5.90,Paid
+2026-05-07,Harbor,Cinnamon bun,8,3.75,Paid
+2026-05-07,Harbor,Croissant,12,2.80,Paid
+2026-05-07,Harbor,Croissant,12,2.80,Paid
+2026-05-07,Harbor,Sourdough,11,6.50,Paid
+2026-05-07,Harbor,Baguette,10,3.20,Paid
+2026-05-07,Old Town,Cinnamon bun,14,3.75,Paid
+2026-05-07,Old Town,Cinnamon bun,12,3.75,Paid
+2026-05-07,Old Town,Baguette,11,3.20,Paid
+2026-05-07,Online,Rye loaf,11,5.90,Paid
+2026-05-07,Online,Rye loaf,6,5.90,Paid
+2026-05-07,Online,Baguette,14,3.20,Paid
+2026-05-08,Riverside,Cinnamon bun,15,3.75,Paid
+2026-05-08,Riverside,Sourdough,8,6.50,Paid
+2026-05-08,Riverside,Cinnamon bun,9,3.75,Paid
+2026-05-08,Riverside,Croissant,10,2.80,Paid
+2026-05-08,Riverside,Cinnamon bun,10,3.75,Paid
+2026-05-08,Riverside,Sourdough,5,6.50,Paid
+2026-05-08,Harbor,Baguette,10,3.20,Paid
+2026-05-08,Harbor,Baguette,13,3.20,Paid
+2026-05-08,Harbor,Cinnamon bun,14,3.75,Paid
+2026-05-08,Harbor,Cinnamon bun,5,3.75,Paid
+2026-05-08,Harbor,Baguette,12,3.20,Paid
+2026-05-08,Old Town,Cinnamon bun,14,3.75,Paid
+2026-05-08,Old Town,Cinnamon bun,14,3.75,Paid
+2026-05-08,Old Town,Rye loaf,12,5.90,Paid
+2026-05-08,Old Town,Cinnamon bun,9,3.75,Paid
+2026-05-08,Old Town,Baguette,11,3.20,Paid
+2026-05-08,Online,Cinnamon bun,13,3.75,Paid
+2026-05-08,Online,Sourdough,17,6.50,Paid
+2026-05-09,Riverside,Baguette,16,3.20,Paid
+2026-05-09,Riverside,Croissant,7,2.80,Paid
+2026-05-09,Riverside,Baguette,11,3.20,Paid
+2026-05-09,Riverside,Cinnamon bun,12,3.75,Paid
+2026-05-09,Riverside,Sourdough,6,6.50,Paid
+2026-05-09,Riverside,Sourdough,10,6.50,Paid
+2026-05-09,Riverside,Rye loaf,17,5.90,Paid
+2026-05-09,Riverside,Baguette,5,3.20,Paid
+2026-05-09,Harbor,Cinnamon bun,7,3.75,Paid
+2026-05-09,Harbor,Sourdough,11,6.50,Paid
+2026-05-09,Harbor,Cinnamon bun,14,3.75,Paid
+2026-05-09,Harbor,Baguette,11,3.20,Paid
+2026-05-09,Harbor,Baguette,6,3.20,Paid
+2026-05-09,Harbor,Croissant,17,2.80,Paid
+2026-05-09,Old Town,Croissant,13,2.80,Paid
+2026-05-09,Old Town,Cinnamon bun,16,3.75,Paid
+2026-05-09,Old Town,Croissant,8,2.80,Paid
+2026-05-09,Old Town,Baguette,12,3.20,Paid
+2026-05-09,Old Town,Sourdough,12,6.50,Paid
+2026-05-09,Online,Rye loaf,17,5.90,Paid
+2026-05-09,Online,Sourdough,11,6.50,Paid
+2026-05-09,Online,Cinnamon bun,16,3.75,Paid
+2026-05-09,Online,Baguette,8,3.20,Paid
+2026-05-10,Riverside,Baguette,7,3.20,Paid
+2026-05-10,Riverside,Baguette,12,3.20,Paid
+2026-05-10,Riverside,Rye loaf,9,5.90,Paid
+2026-05-10,Riverside,Cinnamon bun,5,3.75,Paid
+2026-05-10,Riverside,Sourdough,13,6.50,Paid
+2026-05-10,Riverside,Sourdough,13,6.50,Paid
+2026-05-10,Riverside,Cinnamon bun,14,3.75,Paid
+2026-05-10,Riverside,Baguette,11,3.20,Paid
+2026-05-10,Harbor,Cinnamon bun,4,3.75,Paid
+2026-05-10,Harbor,Croissant,9,2.80,Paid
+2026-05-10,Harbor,Sourdough,15,6.50,Paid
+2026-05-10,Harbor,Croissant,14,2.80,Paid
+2026-05-10,Harbor,Rye loaf,14,5.90,Paid
+2026-05-10,Harbor,Baguette,12,3.20,Paid
+2026-05-10,Old Town,Croissant,8,2.80,Paid
+2026-05-10,Old Town,Sourdough,5,6.50,Paid
+2026-05-10,Old Town,Croissant,13,2.80,Paid
+2026-05-10,Old Town,Cinnamon bun,15,3.75,Paid
+2026-05-10,Old Town,Baguette,16,3.20,Paid
+2026-05-10,Online,Baguette,8,3.20,Paid
+2026-05-10,Online,Cinnamon bun,8,3.75,Paid
+2026-05-10,Online,Cinnamon bun,18,3.75,Paid
+2026-05-11,Riverside,Baguette,14,3.20,Paid
+2026-05-11,Riverside,Sourdough,7,6.50,Paid
+2026-05-11,Riverside,Baguette,16,3.20,Paid
+2026-05-11,Riverside,Cinnamon bun,8,3.75,Paid
+2026-05-11,Riverside,Sourdough,15,6.50,Paid
+2026-05-11,Riverside,Baguette,8,3.20,Paid
+2026-05-11,Riverside,Baguette,6,3.20,Paid
+2026-05-11,Harbor,Baguette,9,3.20,Paid
+2026-05-11,Harbor,Croissant,10,2.80,Paid
+2026-05-11,Harbor,Rye loaf,18,5.90,Paid
+2026-05-11,Harbor,Baguette,9,3.20,Paid
+2026-05-11,Old Town,Baguette,10,3.20,Paid
+2026-05-11,Old Town,Baguette,12,3.20,Paid
+2026-05-11,Old Town,Cinnamon bun,9,3.75,Paid
+2026-05-11,Online,Baguette,13,3.20,Paid
+2026-05-11,Online,Croissant,18,2.80,Paid
+2026-05-11,Online,Croissant,4,2.80,Paid
+2026-05-12,Riverside,Croissant,12,2.80,Paid
+2026-05-12,Riverside,Cinnamon bun,9,3.75,Paid
+2026-05-12,Riverside,Baguette,14,3.20,Paid
+2026-05-12,Riverside,Croissant,10,2.80,Paid
+2026-05-12,Riverside,Cinnamon bun,7,3.75,Paid
+2026-05-12,Riverside,Baguette,4,3.20,Paid
+2026-05-12,Riverside,Baguette,5,3.20,Paid
+2026-05-12,Harbor,Sourdough,12,6.50,Paid
+2026-05-12,Harbor,Cinnamon bun,6,3.75,Paid
+2026-05-12,Harbor,Rye loaf,16,5.90,Paid
+2026-05-12,Harbor,Sourdough,18,6.50,Paid
+2026-05-12,Harbor,Cinnamon bun,7,3.75,Paid
+2026-05-12,Old Town,Sourdough,11,6.50,Paid
+2026-05-12,Old Town,Croissant,7,2.80,Paid
+2026-05-12,Old Town,Sourdough,15,6.50,Paid
+2026-05-12,Old Town,Croissant,13,2.80,Paid
+2026-05-12,Online,Croissant,5,2.80,Paid
+2026-05-12,Online,Rye loaf,15,5.90,Paid
+2026-05-12,Online,Baguette,14,3.20,Paid
+2026-05-13,Riverside,Rye loaf,4,5.90,Paid
+2026-05-13,Riverside,Cinnamon bun,16,3.75,Paid
+2026-05-13,Riverside,Cinnamon bun,8,3.75,Paid
+2026-05-13,Riverside,Baguette,17,3.20,Paid
+2026-05-13,Riverside,Sourdough,7,6.50,Paid
+2026-05-13,Riverside,Sourdough,7,6.50,Paid
+2026-05-13,Harbor,Croissant,15,2.80,Paid
+2026-05-13,Harbor,Sourdough,12,6.50,Paid
+2026-05-13,Harbor,Sourdough,13,6.50,Paid
+2026-05-13,Harbor,Rye loaf,18,5.90,Paid
+2026-05-13,Harbor,Rye loaf,14,5.90,Paid
+2026-05-13,Harbor,Baguette,18,3.20,Paid
+2026-05-13,Old Town,Rye loaf,4,5.90,Paid
+2026-05-13,Old Town,Cinnamon bun,7,3.75,Paid
+2026-05-13,Old Town,Croissant,7,2.80,Paid
+2026-05-13,Old Town,Rye loaf,8,5.90,Paid
+2026-05-13,Online,Baguette,18,3.20,Refunded
+2026-05-13,Online,Cinnamon bun,15,3.75,Paid
+2026-05-13,Online,Sourdough,11,6.50,Paid
+2026-05-13,Online,Sourdough,10,6.50,Paid
+2026-05-14,Riverside,Cinnamon bun,6,3.75,Paid
+2026-05-14,Riverside,Rye loaf,10,5.90,Paid
+2026-05-14,Riverside,Croissant,12,2.80,Paid
+2026-05-14,Riverside,Cinnamon bun,8,3.75,Paid
+2026-05-14,Riverside,Croissant,5,2.80,Paid
+2026-05-14,Riverside,Baguette,13,3.20,Paid
+2026-05-14,Riverside,Rye loaf,12,5.90,Paid
+2026-05-14,Riverside,Rye loaf,7,5.90,Paid
+2026-05-14,Harbor,Baguette,7,3.20,Paid
+2026-05-14,Harbor,Sourdough,4,6.50,Paid
+2026-05-14,Harbor,Sourdough,5,6.50,Paid
+2026-05-14,Harbor,Cinnamon bun,17,3.75,Paid
+2026-05-14,Old Town,Cinnamon bun,8,3.75,Paid
+2026-05-14,Old Town,Croissant,6,2.80,Paid
+2026-05-14,Old Town,Rye loaf,11,5.90,Paid
+2026-05-14,Old Town,Croissant,4,2.80,Paid
+2026-05-14,Online,Baguette,18,3.20,Paid
+2026-05-14,Online,Croissant,11,2.80,Paid
+2026-05-14,Online,Baguette,14,3.20,Paid
+2026-05-15,Riverside,Sourdough,14,6.50,Paid
+2026-05-15,Riverside,Sourdough,11,6.50,Paid
+2026-05-15,Riverside,Cinnamon bun,13,3.75,Paid
+2026-05-15,Riverside,Baguette,10,3.20,Paid
+2026-05-15,Riverside,Sourdough,10,6.50,Paid
+2026-05-15,Riverside,Rye loaf,9,5.90,Paid
+2026-05-15,Riverside,Croissant,10,2.80,Paid
+2026-05-15,Harbor,Rye loaf,5,5.90,Paid
+2026-05-15,Harbor,Baguette,15,3.20,Paid
+2026-05-15,Harbor,Cinnamon bun,11,3.75,Paid
+2026-05-15,Harbor,Sourdough,9,6.50,Paid
+2026-05-15,Harbor,Rye loaf,4,5.90,Paid
+2026-05-15,Old Town,Baguette,17,3.20,Paid
+2026-05-15,Old Town,Baguette,18,3.20,Paid
+2026-05-15,Old Town,Croissant,17,2.80,Paid
+2026-05-15,Online,Baguette,17,3.20,Paid
+2026-05-15,Online,Cinnamon bun,11,3.75,Paid
+2026-05-15,Online,Croissant,6,2.80,Paid
+2026-05-15,Online,Baguette,5,3.20,Paid
+2026-05-16,Riverside,Croissant,4,2.80,Paid
+2026-05-16,Riverside,Croissant,5,2.80,Paid
+2026-05-16,Riverside,Cinnamon bun,14,3.75,Paid
+2026-05-16,Riverside,Rye loaf,6,5.90,Paid
+2026-05-16,Riverside,Rye loaf,4,5.90,Paid
+2026-05-16,Riverside,Croissant,12,2.80,Paid
+2026-05-16,Riverside,Sourdough,13,6.50,Paid
+2026-05-16,Riverside,Baguette,7,3.20,Paid
+2026-05-16,Riverside,Baguette,5,3.20,Paid
+2026-05-16,Harbor,Rye loaf,9,5.90,Paid
+2026-05-16,Harbor,Sourdough,9,6.50,Paid
+2026-05-16,Harbor,Sourdough,5,6.50,Paid
+2026-05-16,Harbor,Rye loaf,6,5.90,Paid
+2026-05-16,Harbor,Baguette,17,3.20,Paid
+2026-05-16,Harbor,Sourdough,9,6.50,Paid
+2026-05-16,Old Town,Baguette,12,3.20,Paid
+2026-05-16,Old Town,Rye loaf,8,5.90,Paid
+2026-05-16,Old Town,Rye loaf,14,5.90,Paid
+2026-05-16,Old Town,Croissant,8,2.80,Paid
+2026-05-16,Old Town,Cinnamon bun,7,3.75,Paid
+2026-05-16,Online,Rye loaf,7,5.90,Paid
+2026-05-16,Online,Croissant,15,2.80,Paid
+2026-05-16,Online,Cinnamon bun,17,3.75,Paid
+2026-05-16,Online,Cinnamon bun,17,3.75,Paid
+2026-05-17,Riverside,Croissant,16,2.80,Paid
+2026-05-17,Riverside,Sourdough,10,6.50,Paid
+2026-05-17,Riverside,Baguette,6,3.20,Paid
+2026-05-17,Riverside,Rye loaf,9,5.90,Paid
+2026-05-17,Riverside,Cinnamon bun,8,3.75,Paid
+2026-05-17,Riverside,Croissant,18,2.80,Paid
+2026-05-17,Riverside,Cinnamon bun,12,3.75,Paid
+2026-05-17,Riverside,Croissant,6,2.80,Paid
+2026-05-17,Riverside,Baguette,14,3.20,Paid
+2026-05-17,Harbor,Sourdough,14,6.50,Paid
+2026-05-17,Harbor,Cinnamon bun,6,3.75,Paid
+2026-05-17,Harbor,Baguette,5,3.20,Paid
+2026-05-17,Harbor,Baguette,12,3.20,Paid
+2026-05-17,Harbor,Rye loaf,7,5.90,Paid
+2026-05-17,Harbor,Baguette,16,3.20,Paid
+2026-05-17,Old Town,Rye loaf,14,5.90,Paid
+2026-05-17,Old Town,Rye loaf,4,5.90,Paid
+2026-05-17,Old Town,Rye loaf,8,5.90,Paid
+2026-05-17,Old Town,Sourdough,17,6.50,Paid
+2026-05-17,Online,Croissant,7,2.80,Paid
+2026-05-17,Online,Rye loaf,16,5.90,Paid
+2026-05-17,Online,Cinnamon bun,4,3.75,Paid
+2026-05-17,Online,Baguette,8,3.20,Paid
+2026-05-17,Online,Sourdough,10,6.50,Paid
+2026-05-18,Riverside,Rye loaf,8,5.90,Paid
+2026-05-18,Riverside,Croissant,16,2.80,Paid
+2026-05-18,Riverside,Rye loaf,14,5.90,Paid
+2026-05-18,Riverside,Baguette,8,3.20,Paid
+2026-05-18,Riverside,Rye loaf,5,5.90,Paid
+2026-05-18,Riverside,Sourdough,5,6.50,Paid
+2026-05-18,Riverside,Baguette,13,3.20,Paid
+2026-05-18,Harbor,Baguette,18,3.20,Paid
+2026-05-18,Harbor,Croissant,17,2.80,Paid
+2026-05-18,Harbor,Rye loaf,12,5.90,Paid
+2026-05-18,Harbor,Rye loaf,17,5.90,Paid
+2026-05-18,Harbor,Rye loaf,6,5.90,Paid
+2026-05-18,Harbor,Baguette,12,3.20,Paid
+2026-05-18,Old Town,Rye loaf,15,5.90,Paid
+2026-05-18,Old Town,Rye loaf,11,5.90,Paid
+2026-05-18,Old Town,Baguette,17,3.20,Paid
+2026-05-18,Old Town,Baguette,17,3.20,Paid
+2026-05-18,Online,Croissant,6,2.80,Paid
+2026-05-18,Online,Sourdough,12,6.50,Paid
+2026-05-19,Riverside,Croissant,12,2.80,Paid
+2026-05-19,Riverside,Baguette,6,3.20,Paid
+2026-05-19,Riverside,Croissant,11,2.80,Paid
+2026-05-19,Riverside,Croissant,8,2.80,Paid
+2026-05-19,Riverside,Rye loaf,9,5.90,Paid
+2026-05-19,Riverside,Cinnamon bun,9,3.75,Paid
+2026-05-19,Riverside,Sourdough,12,6.50,Paid
+2026-05-19,Riverside,Cinnamon bun,17,3.75,Paid
+2026-05-19,Harbor,Rye loaf,12,5.90,Paid
+2026-05-19,Harbor,Rye loaf,17,5.90,Paid
+2026-05-19,Harbor,Baguette,13,3.20,Paid
+2026-05-19,Harbor,Baguette,9,3.20,Paid
+2026-05-19,Old Town,Rye loaf,5,5.90,Paid
+2026-05-19,Old Town,Cinnamon bun,16,3.75,Paid
+2026-05-19,Old Town,Baguette,9,3.20,Paid
+2026-05-19,Online,Sourdough,9,6.50,Paid
+2026-05-19,Online,Croissant,18,2.80,Paid
+2026-05-19,Online,Cinnamon bun,14,3.75,Paid
+2026-05-20,Riverside,Baguette,9,3.20,Paid
+2026-05-20,Riverside,Sourdough,15,6.50,Paid
+2026-05-20,Riverside,Sourdough,9,6.50,Paid
+2026-05-20,Riverside,Rye loaf,10,5.90,Paid
+2026-05-20,Riverside,Baguette,16,3.20,Paid
+2026-05-20,Riverside,Rye loaf,9,5.90,Paid
+2026-05-20,Riverside,Croissant,18,2.80,Paid
+2026-05-20,Harbor,Sourdough,15,6.50,Paid
+2026-05-20,Harbor,Cinnamon bun,4,3.75,Paid
+2026-05-20,Harbor,Rye loaf,8,5.90,Paid
+2026-05-20,Harbor,Rye loaf,6,5.90,Paid
+2026-05-20,Harbor,Rye loaf,12,5.90,Paid
+2026-05-20,Old Town,Sourdough,14,6.50,Paid
+2026-05-20,Old Town,Cinnamon bun,14,3.75,Paid
+2026-05-20,Old Town,Sourdough,18,6.50,Paid
+2026-05-20,Old Town,Croissant,4,2.80,Paid
+2026-05-20,Online,Cinnamon bun,12,3.75,Paid
+2026-05-20,Online,Croissant,6,2.80,Paid
+2026-05-20,Online,Rye loaf,10,5.90,Paid
+2026-05-21,Riverside,Sourdough,17,6.50,Paid
+2026-05-21,Riverside,Baguette,8,3.20,Paid
+2026-05-21,Riverside,Cinnamon bun,18,3.75,Paid
+2026-05-21,Riverside,Baguette,10,3.20,Paid
+2026-05-21,Riverside,Rye loaf,11,5.90,Paid
+2026-05-21,Riverside,Rye loaf,16,5.90,Paid
+2026-05-21,Riverside,Baguette,14,3.20,Refunded
+2026-05-21,Harbor,Rye loaf,17,5.90,Paid
+2026-05-21,Harbor,Sourdough,9,6.50,Paid
+2026-05-21,Harbor,Cinnamon bun,9,3.75,Paid
+2026-05-21,Harbor,Sourdough,14,6.50,Paid
+2026-05-21,Harbor,Sourdough,11,6.50,Paid
+2026-05-21,Harbor,Rye loaf,10,5.90,Paid
+2026-05-21,Old Town,Cinnamon bun,14,3.75,Paid
+2026-05-21,Old Town,Rye loaf,17,5.90,Paid
+2026-05-21,Old Town,Cinnamon bun,13,3.75,Paid
+2026-05-21,Old Town,Rye loaf,12,5.90,Paid
+2026-05-21,Online,Cinnamon bun,5,3.75,Paid
+2026-05-21,Online,Rye loaf,9,5.90,Paid
+2026-05-21,Online,Rye loaf,10,5.90,Paid
+2026-05-22,Riverside,Croissant,7,2.80,Paid
+2026-05-22,Riverside,Baguette,4,3.20,Paid
+2026-05-22,Riverside,Baguette,4,3.20,Paid
+2026-05-22,Riverside,Cinnamon bun,8,3.75,Paid
+2026-05-22,Riverside,Rye loaf,10,5.90,Paid
+2026-05-22,Riverside,Baguette,16,3.20,Paid
+2026-05-22,Riverside,Croissant,11,2.80,Paid
+2026-05-22,Harbor,Cinnamon bun,4,3.75,Paid
+2026-05-22,Harbor,Rye loaf,9,5.90,Paid
+2026-05-22,Harbor,Rye loaf,18,5.90,Paid
+2026-05-22,Harbor,Cinnamon bun,17,3.75,Paid
+2026-05-22,Harbor,Baguette,9,3.20,Paid
+2026-05-22,Old Town,Baguette,4,3.20,Paid
+2026-05-22,Old Town,Baguette,10,3.20,Paid
+2026-05-22,Old Town,Sourdough,17,6.50,Paid
+2026-05-22,Online,Baguette,17,3.20,Paid
+2026-05-22,Online,Croissant,16,2.80,Paid
+2026-05-22,Online,Rye loaf,17,5.90,Paid
+2026-05-23,Riverside,Cinnamon bun,12,3.75,Paid
+2026-05-23,Riverside,Baguette,7,3.20,Paid
+2026-05-23,Riverside,Sourdough,4,6.50,Paid
+2026-05-23,Riverside,Cinnamon bun,12,3.75,Paid
+2026-05-23,Riverside,Baguette,8,3.20,Paid
+2026-05-23,Riverside,Sourdough,12,6.50,Paid
+2026-05-23,Riverside,Rye loaf,14,5.90,Paid
+2026-05-23,Harbor,Rye loaf,8,5.90,Paid
+2026-05-23,Harbor,Sourdough,9,6.50,Paid
+2026-05-23,Harbor,Baguette,8,3.20,Paid
+2026-05-23,Harbor,Sourdough,13,6.50,Paid
+2026-05-23,Harbor,Rye loaf,15,5.90,Paid
+2026-05-23,Harbor,Cinnamon bun,5,3.75,Paid
+2026-05-23,Harbor,Baguette,5,3.20,Paid
+2026-05-23,Old Town,Baguette,5,3.20,Paid
+2026-05-23,Old Town,Sourdough,15,6.50,Paid
+2026-05-23,Old Town,Cinnamon bun,11,3.75,Paid
+2026-05-23,Old Town,Croissant,18,2.80,Paid
+2026-05-23,Old Town,Baguette,18,3.20,Paid
+2026-05-23,Online,Baguette,10,3.20,Paid
+2026-05-23,Online,Rye loaf,17,5.90,Paid
+2026-05-23,Online,Sourdough,17,6.50,Paid
+2026-05-23,Online,Rye loaf,12,5.90,Paid
+2026-05-23,Online,Sourdough,6,6.50,Paid
+2026-05-24,Riverside,Baguette,6,3.20,Paid
+2026-05-24,Riverside,Rye loaf,8,5.90,Paid
+2026-05-24,Riverside,Sourdough,14,6.50,Paid
+2026-05-24,Riverside,Rye loaf,6,5.90,Paid
+2026-05-24,Riverside,Cinnamon bun,16,3.75,Paid
+2026-05-24,Riverside,Croissant,15,2.80,Refunded
+2026-05-24,Riverside,Sourdough,13,6.50,Paid
+2026-05-24,Riverside,Baguette,4,3.20,Paid
+2026-05-24,Riverside,Baguette,7,3.20,Paid
+2026-05-24,Harbor,Cinnamon bun,7,3.75,Paid
+2026-05-24,Harbor,Croissant,5,2.80,Paid
+2026-05-24,Harbor,Sourdough,11,6.50,Paid
+2026-05-24,Harbor,Sourdough,9,6.50,Paid
+2026-05-24,Harbor,Cinnamon bun,18,3.75,Paid
+2026-05-24,Old Town,Cinnamon bun,15,3.75,Paid
+2026-05-24,Old Town,Cinnamon bun,16,3.75,Paid
+2026-05-24,Old Town,Rye loaf,5,5.90,Paid
+2026-05-24,Old Town,Sourdough,11,6.50,Paid
+2026-05-24,Old Town,Cinnamon bun,5,3.75,Paid
+2026-05-24,Old Town,Croissant,14,2.80,Paid
+2026-05-24,Online,Sourdough,13,6.50,Paid
+2026-05-24,Online,Cinnamon bun,11,3.75,Paid
+2026-05-24,Online,Cinnamon bun,14,3.75,Paid
+2026-05-24,Online,Cinnamon bun,11,3.75,Paid
+2026-05-25,Riverside,Baguette,12,3.20,Paid
+2026-05-25,Riverside,Rye loaf,18,5.90,Paid
+2026-05-25,Riverside,Baguette,9,3.20,Paid
+2026-05-25,Riverside,Croissant,7,2.80,Paid
+2026-05-25,Riverside,Cinnamon bun,12,3.75,Paid
+2026-05-25,Riverside,Cinnamon bun,12,3.75,Paid
+2026-05-25,Riverside,Croissant,7,2.80,Paid
+2026-05-25,Riverside,Baguette,5,3.20,Paid
+2026-05-25,Harbor,Cinnamon bun,6,3.75,Paid
+2026-05-25,Harbor,Cinnamon bun,4,3.75,Paid
+2026-05-25,Harbor,Rye loaf,4,5.90,Paid
+2026-05-25,Harbor,Croissant,4,2.80,Paid
+2026-05-25,Old Town,Croissant,16,2.80,Paid
+2026-05-25,Old Town,Cinnamon bun,9,3.75,Paid
+2026-05-25,Old Town,Baguette,14,3.20,Paid
+2026-05-25,Old Town,Rye loaf,18,5.90,Paid
+2026-05-25,Online,Croissant,9,2.80,Paid
+2026-05-25,Online,Rye loaf,4,5.90,Paid
+2026-05-26,Riverside,Sourdough,13,6.50,Paid
+2026-05-26,Riverside,Sourdough,4,6.50,Paid
+2026-05-26,Riverside,Cinnamon bun,12,3.75,Paid
+2026-05-26,Riverside,Cinnamon bun,9,3.75,Paid
+2026-05-26,Riverside,Sourdough,18,6.50,Paid
+2026-05-26,Riverside,Rye loaf,15,5.90,Paid
+2026-05-26,Riverside,Rye loaf,4,5.90,Paid
+2026-05-26,Harbor,Baguette,13,3.20,Paid
+2026-05-26,Harbor,Rye loaf,11,5.90,Paid
+2026-05-26,Harbor,Baguette,18,3.20,Paid
+2026-05-26,Harbor,Sourdough,16,6.50,Paid
+2026-05-26,Harbor,Cinnamon bun,17,3.75,Paid
+2026-05-26,Harbor,Rye loaf,10,5.90,Paid
+2026-05-26,Old Town,Sourdough,16,6.50,Paid
+2026-05-26,Old Town,Baguette,4,3.20,Paid
+2026-05-26,Old Town,Rye loaf,17,5.90,Paid
+2026-05-26,Old Town,Croissant,10,2.80,Paid
+2026-05-26,Old Town,Sourdough,14,6.50,Paid
+2026-05-26,Online,Rye loaf,10,5.90,Paid
+2026-05-26,Online,Rye loaf,13,5.90,Paid
+2026-05-27,Riverside,Sourdough,6,6.50,Paid
+2026-05-27,Riverside,Croissant,6,2.80,Paid
+2026-05-27,Riverside,Baguette,10,3.20,Paid
+2026-05-27,Riverside,Sourdough,9,6.50,Paid
+2026-05-27,Riverside,Croissant,12,2.80,Paid
+2026-05-27,Riverside,Cinnamon bun,7,3.75,Paid
+2026-05-27,Harbor,Croissant,9,2.80,Paid
+2026-05-27,Harbor,Croissant,15,2.80,Paid
+2026-05-27,Harbor,Croissant,8,2.80,Paid
+2026-05-27,Harbor,Baguette,15,3.20,Paid
+2026-05-27,Old Town,Cinnamon bun,18,3.75,Paid
+2026-05-27,Old Town,Sourdough,5,6.50,Paid
+2026-05-27,Old Town,Baguette,12,3.20,Paid
+2026-05-27,Old Town,Sourdough,17,6.50,Paid
+2026-05-27,Online,Croissant,4,2.80,Paid
+2026-05-27,Online,Rye loaf,12,5.90,Paid
+2026-05-28,Riverside,Cinnamon bun,7,3.75,Paid
+2026-05-28,Riverside,Croissant,14,2.80,Paid
+2026-05-28,Riverside,Cinnamon bun,18,3.75,Paid
+2026-05-28,Riverside,Cinnamon bun,8,3.75,Paid
+2026-05-28,Riverside,Cinnamon bun,4,3.75,Paid
+2026-05-28,Riverside,Croissant,12,2.80,Paid
+2026-05-28,Riverside,Baguette,18,3.20,Paid
+2026-05-28,Riverside,Rye loaf,13,5.90,Paid
+2026-05-28,Harbor,Sourdough,15,6.50,Paid
+2026-05-28,Harbor,Croissant,5,2.80,Paid
+2026-05-28,Harbor,Croissant,15,2.80,Paid
+2026-05-28,Harbor,Croissant,17,2.80,Paid
+2026-05-28,Harbor,Cinnamon bun,6,3.75,Refunded
+2026-05-28,Old Town,Baguette,10,3.20,Paid
+2026-05-28,Old Town,Cinnamon bun,4,3.75,Paid
+2026-05-28,Old Town,Croissant,17,2.80,Paid
+2026-05-28,Old Town,Cinnamon bun,8,3.75,Paid
+2026-05-28,Online,Croissant,4,2.80,Paid
+2026-05-28,Online,Baguette,15,3.20,Paid
+2026-05-28,Online,Sourdough,14,6.50,Paid
+2026-05-29,Riverside,Cinnamon bun,14,3.75,Paid
+2026-05-29,Riverside,Cinnamon bun,18,3.75,Paid
+2026-05-29,Riverside,Rye loaf,11,5.90,Paid
+2026-05-29,Riverside,Sourdough,4,6.50,Paid
+2026-05-29,Riverside,Rye loaf,12,5.90,Paid
+2026-05-29,Riverside,Rye loaf,13,5.90,Paid
+2026-05-29,Riverside,Rye loaf,5,5.90,Paid
+2026-05-29,Riverside,Croissant,17,2.80,Paid
+2026-05-29,Harbor,Sourdough,18,6.50,Paid
+2026-05-29,Harbor,Croissant,11,2.80,Paid
+2026-05-29,Harbor,Croissant,13,2.80,Paid
+2026-05-29,Harbor,Cinnamon bun,8,3.75,Paid
+2026-05-29,Harbor,Baguette,10,3.20,Paid
+2026-05-29,Old Town,Croissant,8,2.80,Paid
+2026-05-29,Old Town,Sourdough,10,6.50,Paid
+2026-05-29,Old Town,Croissant,6,2.80,Paid
+2026-05-29,Old Town,Baguette,6,3.20,Paid
+2026-05-29,Old Town,Croissant,12,2.80,Paid
+2026-05-29,Online,Cinnamon bun,12,3.75,Paid
+2026-05-29,Online,Croissant,7,2.80,Paid
+2026-05-29,Online,Cinnamon bun,5,3.75,Paid
+2026-05-30,Riverside,Sourdough,7,6.50,Paid
+2026-05-30,Riverside,Rye loaf,4,5.90,Paid
+2026-05-30,Riverside,Sourdough,13,6.50,Paid
+2026-05-30,Riverside,Rye loaf,16,5.90,Paid
+2026-05-30,Riverside,Baguette,7,3.20,Paid
+2026-05-30,Riverside,Cinnamon bun,12,3.75,Paid
+2026-05-30,Riverside,Baguette,15,3.20,Paid
+2026-05-30,Riverside,Cinnamon bun,12,3.75,Paid
+2026-05-30,Harbor,Rye loaf,18,5.90,Paid
+2026-05-30,Harbor,Sourdough,8,6.50,Paid
+2026-05-30,Harbor,Croissant,6,2.80,Paid
+2026-05-30,Harbor,Cinnamon bun,18,3.75,Paid
+2026-05-30,Harbor,Cinnamon bun,7,3.75,Paid
+2026-05-30,Harbor,Sourdough,11,6.50,Paid
+2026-05-30,Old Town,Baguette,15,3.20,Paid
+2026-05-30,Old Town,Cinnamon bun,16,3.75,Paid
+2026-05-30,Old Town,Cinnamon bun,15,3.75,Paid
+2026-05-30,Old Town,Cinnamon bun,11,3.75,Paid
+2026-05-30,Old Town,Sourdough,14,6.50,Paid
+2026-05-30,Old Town,Rye loaf,17,5.90,Paid
+2026-05-30,Online,Cinnamon bun,11,3.75,Paid
+2026-05-30,Online,Croissant,11,2.80,Paid
+2026-05-30,Online,Baguette,11,3.20,Paid
+2026-05-31,Riverside,Cinnamon bun,13,3.75,Paid
+2026-05-31,Riverside,Sourdough,14,6.50,Paid
+2026-05-31,Riverside,Baguette,8,3.20,Paid
+2026-05-31,Riverside,Baguette,9,3.20,Paid
+2026-05-31,Riverside,Cinnamon bun,13,3.75,Paid
+2026-05-31,Riverside,Sourdough,6,6.50,Paid
+2026-05-31,Riverside,Croissant,18,2.80,Paid
+2026-05-31,Riverside,Cinnamon bun,9,3.75,Paid
+2026-05-31,Harbor,Rye loaf,13,5.90,Paid
+2026-05-31,Harbor,Sourdough,14,6.50,Paid
+2026-05-31,Harbor,Croissant,9,2.80,Paid
+2026-05-31,Harbor,Croissant,12,2.80,Paid
+2026-05-31,Harbor,Rye loaf,5,5.90,Paid
+2026-05-31,Harbor,Baguette,9,3.20,Paid
+2026-05-31,Harbor,Cinnamon bun,8,3.75,Paid
+2026-05-31,Old Town,Croissant,8,2.80,Paid
+2026-05-31,Old Town,Croissant,7,2.80,Paid
+2026-05-31,Old Town,Croissant,11,2.80,Paid
+2026-05-31,Old Town,Rye loaf,5,5.90,Paid
+2026-05-31,Old Town,Cinnamon bun,16,3.75,Paid
+2026-05-31,Online,Rye loaf,16,5.90,Paid
+2026-05-31,Online,Baguette,16,3.20,Paid
+2026-05-31,Online,Sourdough,9,6.50,Paid
+2026-05-31,Online,Croissant,11,2.80,Paid
+2026-05-31,Online,Cinnamon bun,9,3.75,Paid
+2026-06-01,Riverside,Cinnamon bun,6,3.75,Paid
+2026-06-01,Riverside,Croissant,15,2.80,Paid
+2026-06-01,Riverside,Rye loaf,11,5.90,Paid
+2026-06-01,Riverside,Croissant,7,2.80,Paid
+2026-06-01,Riverside,Cinnamon bun,4,3.75,Paid
+2026-06-01,Riverside,Baguette,15,3.20,Paid
+2026-06-01,Riverside,Croissant,12,2.80,Paid
+2026-06-01,Harbor,Sourdough,8,6.50,Paid
+2026-06-01,Harbor,Sourdough,8,6.50,Paid
+2026-06-01,Harbor,Croissant,18,2.80,Paid
+2026-06-01,Harbor,Croissant,13,2.80,Paid
+2026-06-01,Harbor,Rye loaf,11,5.90,Paid
+2026-06-01,Old Town,Croissant,7,2.80,Paid
+2026-06-01,Old Town,Rye loaf,9,5.90,Paid
+2026-06-01,Old Town,Sourdough,18,6.50,Paid
+2026-06-01,Online,Sourdough,7,6.50,Paid
+2026-06-01,Online,Cinnamon bun,6,3.75,Paid
+2026-06-01,Online,Sourdough,6,6.50,Paid
+2026-06-01,Online,Croissant,18,2.80,Paid
+2026-06-02,Riverside,Sourdough,9,6.50,Paid
+2026-06-02,Riverside,Rye loaf,10,5.90,Paid
+2026-06-02,Riverside,Croissant,6,2.80,Paid
+2026-06-02,Riverside,Cinnamon bun,4,3.75,Paid
+2026-06-02,Riverside,Cinnamon bun,5,3.75,Paid
+2026-06-02,Riverside,Sourdough,10,6.50,Paid
+2026-06-02,Riverside,Croissant,7,2.80,Paid
+2026-06-02,Harbor,Croissant,7,2.80,Paid
+2026-06-02,Harbor,Sourdough,14,6.50,Paid
+2026-06-02,Harbor,Cinnamon bun,12,3.75,Paid
+2026-06-02,Harbor,Sourdough,17,6.50,Paid
+2026-06-02,Old Town,Cinnamon bun,13,3.75,Paid
+2026-06-02,Old Town,Baguette,5,3.20,Paid
+2026-06-02,Old Town,Sourdough,5,6.50,Paid
+2026-06-02,Online,Sourdough,7,6.50,Paid
+2026-06-02,Online,Rye loaf,4,5.90,Paid
+2026-06-02,Online,Baguette,5,3.20,Paid
+2026-06-03,Riverside,Croissant,13,2.80,Paid
+2026-06-03,Riverside,Croissant,7,2.80,Paid
+2026-06-03,Riverside,Sourdough,13,6.50,Paid
+2026-06-03,Riverside,Sourdough,4,6.50,Paid
+2026-06-03,Riverside,Croissant,8,2.80,Paid
+2026-06-03,Riverside,Croissant,17,2.80,Paid
+2026-06-03,Riverside,Sourdough,16,6.50,Paid
+2026-06-03,Riverside,Croissant,12,2.80,Paid
+2026-06-03,Harbor,Croissant,13,2.80,Paid
+2026-06-03,Harbor,Cinnamon bun,16,3.75,Paid
+2026-06-03,Harbor,Sourdough,5,6.50,Paid
+2026-06-03,Harbor,Croissant,14,2.80,Paid
+2026-06-03,Old Town,Baguette,8,3.20,Paid
+2026-06-03,Old Town,Cinnamon bun,12,3.75,Paid
+2026-06-03,Old Town,Cinnamon bun,4,3.75,Paid
+2026-06-03,Online,Sourdough,13,6.50,Paid
+2026-06-03,Online,Sourdough,9,6.50,Paid
+2026-06-03,Online,Cinnamon bun,13,3.75,Paid
+2026-06-04,Riverside,Croissant,4,2.80,Paid
+2026-06-04,Riverside,Baguette,13,3.20,Paid
+2026-06-04,Riverside,Croissant,4,2.80,Paid
+2026-06-04,Riverside,Baguette,9,3.20,Paid
+2026-06-04,Riverside,Cinnamon bun,17,3.75,Paid
+2026-06-04,Riverside,Sourdough,8,6.50,Paid
+2026-06-04,Riverside,Croissant,12,2.80,Paid
+2026-06-04,Riverside,Croissant,10,2.80,Paid
+2026-06-04,Harbor,Croissant,9,2.80,Paid
+2026-06-04,Harbor,Croissant,17,2.80,Paid
+2026-06-04,Harbor,Baguette,7,3.20,Paid
+2026-06-04,Harbor,Rye loaf,14,5.90,Paid
+2026-06-04,Harbor,Sourdough,17,6.50,Paid
+2026-06-04,Harbor,Baguette,9,3.20,Paid
+2026-06-04,Old Town,Baguette,6,3.20,Paid
+2026-06-04,Old Town,Croissant,16,2.80,Paid
+2026-06-04,Old Town,Cinnamon bun,13,3.75,Paid
+2026-06-04,Old Town,Sourdough,7,6.50,Paid
+2026-06-04,Online,Baguette,14,3.20,Paid
+2026-06-04,Online,Cinnamon bun,18,3.75,Paid
+2026-06-05,Riverside,Cinnamon bun,4,3.75,Paid
+2026-06-05,Riverside,Baguette,4,3.20,Paid
+2026-06-05,Riverside,Cinnamon bun,10,3.75,Refunded
+2026-06-05,Riverside,Baguette,7,3.20,Paid
+2026-06-05,Riverside,Sourdough,12,6.50,Paid
+2026-06-05,Riverside,Baguette,18,3.20,Paid
+2026-06-05,Riverside,Croissant,5,2.80,Paid
+2026-06-05,Riverside,Baguette,15,3.20,Paid
+2026-06-05,Harbor,Rye loaf,12,5.90,Paid
+2026-06-05,Harbor,Cinnamon bun,11,3.75,Paid
+2026-06-05,Harbor,Sourdough,13,6.50,Paid
+2026-06-05,Harbor,Baguette,5,3.20,Paid
+2026-06-05,Old Town,Rye loaf,16,5.90,Paid
+2026-06-05,Old Town,Sourdough,8,6.50,Paid
+2026-06-05,Old Town,Cinnamon bun,9,3.75,Paid
+2026-06-05,Online,Rye loaf,15,5.90,Paid
+2026-06-05,Online,Sourdough,5,6.50,Paid
+2026-06-05,Online,Rye loaf,11,5.90,Paid
+2026-06-06,Riverside,Rye loaf,13,5.90,Paid
+2026-06-06,Riverside,Baguette,18,3.20,Paid
+2026-06-06,Riverside,Cinnamon bun,15,3.75,Paid
+2026-06-06,Riverside,Croissant,18,2.80,Paid
+2026-06-06,Riverside,Sourdough,5,6.50,Paid
+2026-06-06,Riverside,Rye loaf,12,5.90,Paid
+2026-06-06,Riverside,Baguette,11,3.20,Paid
+2026-06-06,Harbor,Croissant,16,2.80,Paid
+2026-06-06,Harbor,Rye loaf,15,5.90,Paid
+2026-06-06,Harbor,Cinnamon bun,12,3.75,Paid
+2026-06-06,Harbor,Baguette,15,3.20,Paid
+2026-06-06,Harbor,Rye loaf,8,5.90,Paid
+2026-06-06,Harbor,Baguette,15,3.20,Paid
+2026-06-06,Old Town,Croissant,8,2.80,Paid
+2026-06-06,Old Town,Cinnamon bun,5,3.75,Paid
+2026-06-06,Old Town,Cinnamon bun,4,3.75,Paid
+2026-06-06,Old Town,Baguette,5,3.20,Paid
+2026-06-06,Old Town,Cinnamon bun,6,3.75,Paid
+2026-06-06,Online,Sourdough,15,6.50,Paid
+2026-06-06,Online,Cinnamon bun,11,3.75,Paid
+2026-06-06,Online,Croissant,12,2.80,Paid
+2026-06-06,Online,Sourdough,15,6.50,Paid
+2026-06-07,Riverside,Baguette,17,3.20,Paid
+2026-06-07,Riverside,Rye loaf,17,5.90,Paid
+2026-06-07,Riverside,Cinnamon bun,6,3.75,Paid
+2026-06-07,Riverside,Rye loaf,14,5.90,Paid
+2026-06-07,Riverside,Baguette,10,3.20,Paid
+2026-06-07,Riverside,Rye loaf,18,5.90,Paid
+2026-06-07,Riverside,Baguette,6,3.20,Paid
+2026-06-07,Riverside,Croissant,8,2.80,Paid
+2026-06-07,Harbor,Croissant,13,2.80,Paid
+2026-06-07,Harbor,Baguette,8,3.20,Paid
+2026-06-07,Harbor,Rye loaf,17,5.90,Paid
+2026-06-07,Harbor,Croissant,8,2.80,Paid
+2026-06-07,Harbor,Baguette,9,3.20,Paid
+2026-06-07,Old Town,Cinnamon bun,10,3.75,Paid
+2026-06-07,Old Town,Cinnamon bun,5,3.75,Paid
+2026-06-07,Old Town,Sourdough,14,6.50,Paid
+2026-06-07,Old Town,Sourdough,11,6.50,Paid
+2026-06-07,Old Town,Croissant,16,2.80,Paid
+2026-06-07,Online,Sourdough,18,6.50,Paid
+2026-06-07,Online,Baguette,8,3.20,Paid
+2026-06-07,Online,Croissant,5,2.80,Paid
+2026-06-07,Online,Baguette,5,3.20,Paid
+2026-06-08,Riverside,Cinnamon bun,16,3.75,Paid
+2026-06-08,Riverside,Baguette,17,3.20,Paid
+2026-06-08,Riverside,Sourdough,15,6.50,Paid
+2026-06-08,Riverside,Croissant,5,2.80,Paid
+2026-06-08,Riverside,Croissant,10,2.80,Paid
+2026-06-08,Riverside,Baguette,13,3.20,Paid
+2026-06-08,Harbor,Rye loaf,9,5.90,Paid
+2026-06-08,Harbor,Rye loaf,14,5.90,Paid
+2026-06-08,Harbor,Rye loaf,5,5.90,Paid
+2026-06-08,Harbor,Croissant,18,2.80,Paid
+2026-06-08,Harbor,Rye loaf,11,5.90,Paid
+2026-06-08,Old Town,Croissant,13,2.80,Paid
+2026-06-08,Old Town,Sourdough,9,6.50,Paid
+2026-06-08,Old Town,Rye loaf,6,5.90,Paid
+2026-06-08,Online,Croissant,9,2.80,Paid
+2026-06-08,Online,Rye loaf,11,5.90,Paid
+2026-06-08,Online,Rye loaf,6,5.90,Paid
+2026-06-09,Riverside,Baguette,11,3.20,Paid
+2026-06-09,Riverside,Croissant,8,2.80,Paid
+2026-06-09,Riverside,Rye loaf,4,5.90,Paid
+2026-06-09,Riverside,Cinnamon bun,9,3.75,Paid
+2026-06-09,Riverside,Rye loaf,6,5.90,Paid
+2026-06-09,Riverside,Cinnamon bun,9,3.75,Paid
+2026-06-09,Harbor,Cinnamon bun,12,3.75,Paid
+2026-06-09,Harbor,Rye loaf,8,5.90,Paid
+2026-06-09,Harbor,Cinnamon bun,6,3.75,Paid
+2026-06-09,Harbor,Rye loaf,12,5.90,Paid
+2026-06-09,Harbor,Cinnamon bun,10,3.75,Paid
+2026-06-09,Old Town,Croissant,17,2.80,Paid
+2026-06-09,Old Town,Sourdough,14,6.50,Paid
+2026-06-09,Old Town,Baguette,12,3.20,Paid
+2026-06-09,Old Town,Cinnamon bun,10,3.75,Paid
+2026-06-09,Old Town,Baguette,10,3.20,Paid
+2026-06-09,Online,Sourdough,12,6.50,Paid
+2026-06-09,Online,Croissant,16,2.80,Paid
+2026-06-09,Online,Baguette,7,3.20,Paid
+2026-06-10,Riverside,Baguette,14,3.20,Paid
+2026-06-10,Riverside,Croissant,18,2.80,Paid
+2026-06-10,Riverside,Cinnamon bun,7,3.75,Paid
+2026-06-10,Riverside,Rye loaf,5,5.90,Paid
+2026-06-10,Riverside,Cinnamon bun,10,3.75,Paid
+2026-06-10,Riverside,Baguette,8,3.20,Paid
+2026-06-10,Harbor,Rye loaf,14,5.90,Paid
+2026-06-10,Harbor,Cinnamon bun,5,3.75,Paid
+2026-06-10,Harbor,Cinnamon bun,6,3.75,Paid
+2026-06-10,Harbor,Rye loaf,6,5.90,Paid
+2026-06-10,Harbor,Baguette,7,3.20,Paid
+2026-06-10,Old Town,Croissant,17,2.80,Paid
+2026-06-10,Old Town,Croissant,15,2.80,Paid
+2026-06-10,Old Town,Rye loaf,16,5.90,Paid
+2026-06-10,Old Town,Sourdough,14,6.50,Paid
+2026-06-10,Online,Sourdough,17,6.50,Paid
+2026-06-10,Online,Baguette,5,3.20,Paid
+2026-06-10,Online,Sourdough,10,6.50,Paid
+2026-06-10,Online,Baguette,8,3.20,Paid
+2026-06-11,Riverside,Sourdough,7,6.50,Paid
+2026-06-11,Riverside,Sourdough,14,6.50,Paid
+2026-06-11,Riverside,Croissant,9,2.80,Paid
+2026-06-11,Riverside,Cinnamon bun,6,3.75,Paid
+2026-06-11,Riverside,Sourdough,17,6.50,Paid
+2026-06-11,Riverside,Baguette,17,3.20,Paid
+2026-06-11,Riverside,Baguette,13,3.20,Paid
+2026-06-11,Harbor,Cinnamon bun,13,3.75,Paid
+2026-06-11,Harbor,Rye loaf,11,5.90,Paid
+2026-06-11,Harbor,Sourdough,8,6.50,Paid
+2026-06-11,Harbor,Rye loaf,13,5.90,Paid
+2026-06-11,Harbor,Baguette,17,3.20,Paid
+2026-06-11,Old Town,Sourdough,17,6.50,Paid
+2026-06-11,Old Town,Croissant,12,2.80,Paid
+2026-06-11,Old Town,Sourdough,5,6.50,Paid
+2026-06-11,Old Town,Rye loaf,16,5.90,Paid
+2026-06-11,Online,Cinnamon bun,6,3.75,Paid
+2026-06-11,Online,Croissant,16,2.80,Paid
+2026-06-11,Online,Croissant,14,2.80,Paid
+2026-06-12,Riverside,Rye loaf,11,5.90,Paid
+2026-06-12,Riverside,Rye loaf,11,5.90,Paid
+2026-06-12,Riverside,Cinnamon bun,15,3.75,Paid
+2026-06-12,Riverside,Cinnamon bun,15,3.75,Paid
+2026-06-12,Riverside,Sourdough,10,6.50,Paid
+2026-06-12,Riverside,Rye loaf,18,5.90,Paid
+2026-06-12,Harbor,Croissant,16,2.80,Paid
+2026-06-12,Harbor,Cinnamon bun,18,3.75,Paid
+2026-06-12,Harbor,Rye loaf,14,5.90,Paid
+2026-06-12,Harbor,Sourdough,6,6.50,Paid
+2026-06-12,Harbor,Croissant,13,2.80,Paid
+2026-06-12,Old Town,Sourdough,17,6.50,Paid
+2026-06-12,Old Town,Rye loaf,5,5.90,Paid
+2026-06-12,Old Town,Cinnamon bun,12,3.75,Paid
+2026-06-12,Old Town,Cinnamon bun,16,3.75,Paid
+2026-06-12,Old Town,Sourdough,7,6.50,Paid
+2026-06-12,Online,Sourdough,7,6.50,Paid
+2026-06-12,Online,Sourdough,13,6.50,Paid
+2026-06-12,Online,Croissant,4,2.80,Paid
+2026-06-12,Online,Croissant,10,2.80,Paid
+2026-06-13,Riverside,Cinnamon bun,13,3.75,Paid
+2026-06-13,Riverside,Sourdough,10,6.50,Paid
+2026-06-13,Riverside,Rye loaf,17,5.90,Paid
+2026-06-13,Riverside,Rye loaf,13,5.90,Paid
+2026-06-13,Riverside,Cinnamon bun,18,3.75,Paid
+2026-06-13,Riverside,Sourdough,6,6.50,Paid
+2026-06-13,Riverside,Sourdough,14,6.50,Paid
+2026-06-13,Harbor,Cinnamon bun,8,3.75,Paid
+2026-06-13,Harbor,Rye loaf,13,5.90,Paid
+2026-06-13,Harbor,Sourdough,4,6.50,Paid
+2026-06-13,Harbor,Rye loaf,5,5.90,Paid
+2026-06-13,Harbor,Croissant,5,2.80,Paid
+2026-06-13,Harbor,Rye loaf,7,5.90,Paid
+2026-06-13,Harbor,Baguette,16,3.20,Paid
+2026-06-13,Old Town,Rye loaf,4,5.90,Paid
+2026-06-13,Old Town,Rye loaf,5,5.90,Paid
+2026-06-13,Old Town,Cinnamon bun,6,3.75,Paid
+2026-06-13,Old Town,Sourdough,16,6.50,Paid
+2026-06-13,Old Town,Sourdough,12,6.50,Paid
+2026-06-13,Old Town,Baguette,5,3.20,Paid
+2026-06-13,Online,Baguette,15,3.20,Paid
+2026-06-13,Online,Croissant,11,2.80,Paid
+2026-06-13,Online,Cinnamon bun,6,3.75,Paid
+2026-06-13,Online,Rye loaf,12,5.90,Paid
+2026-06-14,Riverside,Cinnamon bun,10,3.75,Paid
+2026-06-14,Riverside,Cinnamon bun,10,3.75,Paid
+2026-06-14,Riverside,Cinnamon bun,7,3.75,Paid
+2026-06-14,Riverside,Cinnamon bun,15,3.75,Paid
+2026-06-14,Riverside,Cinnamon bun,16,3.75,Paid
+2026-06-14,Riverside,Baguette,8,3.20,Paid
+2026-06-14,Riverside,Baguette,6,3.20,Paid
+2026-06-14,Riverside,Sourdough,5,6.50,Paid
+2026-06-14,Harbor,Sourdough,12,6.50,Paid
+2026-06-14,Harbor,Baguette,18,3.20,Paid
+2026-06-14,Harbor,Croissant,14,2.80,Paid
+2026-06-14,Harbor,Cinnamon bun,12,3.75,Paid
+2026-06-14,Harbor,Rye loaf,5,5.90,Paid
+2026-06-14,Harbor,Rye loaf,4,5.90,Paid
+2026-06-14,Old Town,Rye loaf,11,5.90,Paid
+2026-06-14,Old Town,Rye loaf,6,5.90,Paid
+2026-06-14,Old Town,Rye loaf,12,5.90,Paid
+2026-06-14,Old Town,Croissant,5,2.80,Paid
+2026-06-14,Online,Sourdough,12,6.50,Paid
+2026-06-14,Online,Baguette,11,3.20,Paid
+2026-06-14,Online,Rye loaf,12,5.90,Paid
+2026-06-14,Online,Sourdough,16,6.50,Paid
+2026-06-15,Riverside,Rye loaf,16,5.90,Paid
+2026-06-15,Riverside,Cinnamon bun,5,3.75,Paid
+2026-06-15,Riverside,Croissant,6,2.80,Paid
+2026-06-15,Riverside,Croissant,4,2.80,Paid
+2026-06-15,Riverside,Baguette,18,3.20,Paid
+2026-06-15,Riverside,Sourdough,16,6.50,Paid
+2026-06-15,Harbor,Sourdough,4,6.50,Paid
+2026-06-15,Harbor,Sourdough,6,6.50,Paid
+2026-06-15,Harbor,Baguette,4,3.20,Paid
+2026-06-15,Harbor,Croissant,9,2.80,Paid
+2026-06-15,Harbor,Rye loaf,11,5.90,Paid
+2026-06-15,Old Town,Sourdough,11,6.50,Paid
+2026-06-15,Old Town,Rye loaf,17,5.90,Paid
+2026-06-15,Old Town,Cinnamon bun,18,3.75,Paid
+2026-06-15,Old Town,Croissant,13,2.80,Paid
+2026-06-15,Old Town,Croissant,6,2.80,Paid
+2026-06-15,Online,Croissant,15,2.80,Paid
+2026-06-15,Online,Rye loaf,4,5.90,Paid
+2026-06-16,Riverside,Rye loaf,18,5.90,Paid
+2026-06-16,Riverside,Sourdough,9,6.50,Paid
+2026-06-16,Riverside,Rye loaf,9,5.90,Paid
+2026-06-16,Riverside,Croissant,18,2.80,Paid
+2026-06-16,Riverside,Cinnamon bun,13,3.75,Paid
+2026-06-16,Riverside,Rye loaf,8,5.90,Paid
+2026-06-16,Riverside,Baguette,17,3.20,Paid
+2026-06-16,Harbor,Croissant,14,2.80,Paid
+2026-06-16,Harbor,Baguette,15,3.20,Paid
+2026-06-16,Harbor,Sourdough,11,6.50,Paid
+2026-06-16,Harbor,Rye loaf,15,5.90,Paid
+2026-06-16,Old Town,Baguette,18,3.20,Paid
+2026-06-16,Old Town,Baguette,11,3.20,Paid
+2026-06-16,Old Town,Croissant,11,2.80,Paid
+2026-06-16,Old Town,Baguette,15,3.20,Paid
+2026-06-16,Online,Baguette,12,3.20,Paid
+2026-06-16,Online,Sourdough,15,6.50,Paid
+2026-06-16,Online,Cinnamon bun,11,3.75,Paid
+2026-06-17,Riverside,Rye loaf,18,5.90,Paid
+2026-06-17,Riverside,Cinnamon bun,5,3.75,Paid
+2026-06-17,Riverside,Cinnamon bun,18,3.75,Paid
+2026-06-17,Riverside,Baguette,15,3.20,Paid
+2026-06-17,Riverside,Cinnamon bun,18,3.75,Paid
+2026-06-17,Riverside,Baguette,7,3.20,Paid
+2026-06-17,Riverside,Rye loaf,14,5.90,Paid
+2026-06-17,Harbor,Baguette,13,3.20,Paid
+2026-06-17,Harbor,Rye loaf,14,5.90,Paid
+2026-06-17,Harbor,Rye loaf,11,5.90,Paid
+2026-06-17,Harbor,Rye loaf,7,5.90,Paid
+2026-06-17,Harbor,Cinnamon bun,17,3.75,Paid
+2026-06-17,Harbor,Baguette,15,3.20,Paid
+2026-06-17,Old Town,Rye loaf,14,5.90,Paid
+2026-06-17,Old Town,Rye loaf,4,5.90,Paid
+2026-06-17,Old Town,Baguette,10,3.20,Paid
+2026-06-17,Online,Sourdough,5,6.50,Paid
+2026-06-17,Online,Cinnamon bun,17,3.75,Paid
+2026-06-17,Online,Baguette,16,3.20,Paid
+2026-06-17,Online,Cinnamon bun,17,3.75,Paid
+2026-06-18,Riverside,Baguette,12,3.20,Paid
+2026-06-18,Riverside,Rye loaf,9,5.90,Paid
+2026-06-18,Riverside,Sourdough,5,6.50,Refunded
+2026-06-18,Riverside,Baguette,10,3.20,Paid
+2026-06-18,Riverside,Croissant,12,2.80,Paid
+2026-06-18,Riverside,Croissant,16,2.80,Paid
+2026-06-18,Riverside,Baguette,17,3.20,Paid
+2026-06-18,Riverside,Sourdough,15,6.50,Paid
+2026-06-18,Harbor,Rye loaf,7,5.90,Paid
+2026-06-18,Harbor,Baguette,7,3.20,Paid
+2026-06-18,Harbor,Baguette,16,3.20,Paid
+2026-06-18,Harbor,Rye loaf,6,5.90,Paid
+2026-06-18,Old Town,Cinnamon bun,5,3.75,Paid
+2026-06-18,Old Town,Sourdough,5,6.50,Paid
+2026-06-18,Old Town,Croissant,8,2.80,Paid
+2026-06-18,Old Town,Croissant,9,2.80,Paid
+2026-06-18,Online,Rye loaf,13,5.90,Paid
+2026-06-18,Online,Rye loaf,12,5.90,Paid
+2026-06-18,Online,Rye loaf,8,5.90,Paid
+2026-06-19,Riverside,Cinnamon bun,17,3.75,Paid
+2026-06-19,Riverside,Sourdough,6,6.50,Paid
+2026-06-19,Riverside,Rye loaf,12,5.90,Paid
+2026-06-19,Riverside,Sourdough,8,6.50,Paid
+2026-06-19,Riverside,Baguette,14,3.20,Paid
+2026-06-19,Riverside,Sourdough,11,6.50,Paid
+2026-06-19,Riverside,Rye loaf,13,5.90,Paid
+2026-06-19,Harbor,Cinnamon bun,6,3.75,Paid
+2026-06-19,Harbor,Rye loaf,14,5.90,Paid
+2026-06-19,Harbor,Baguette,8,3.20,Paid
+2026-06-19,Harbor,Croissant,14,2.80,Paid
+2026-06-19,Harbor,Sourdough,18,6.50,Paid
+2026-06-19,Old Town,Sourdough,18,6.50,Paid
+2026-06-19,Old Town,Rye loaf,9,5.90,Paid
+2026-06-19,Old Town,Baguette,11,3.20,Paid
+2026-06-19,Old Town,Croissant,7,2.80,Paid
+2026-06-19,Online,Rye loaf,8,5.90,Paid
+2026-06-19,Online,Rye loaf,14,5.90,Paid
+2026-06-20,Riverside,Rye loaf,9,5.90,Paid
+2026-06-20,Riverside,Croissant,5,2.80,Paid
+2026-06-20,Riverside,Rye loaf,4,5.90,Paid
+2026-06-20,Riverside,Cinnamon bun,17,3.75,Paid
+2026-06-20,Riverside,Rye loaf,8,5.90,Paid
+2026-06-20,Riverside,Cinnamon bun,5,3.75,Paid
+2026-06-20,Riverside,Sourdough,9,6.50,Paid
+2026-06-20,Harbor,Rye loaf,5,5.90,Paid
+2026-06-20,Harbor,Croissant,16,2.80,Paid
+2026-06-20,Harbor,Cinnamon bun,7,3.75,Paid
+2026-06-20,Harbor,Croissant,10,2.80,Paid
+2026-06-20,Harbor,Rye loaf,6,5.90,Paid
+2026-06-20,Old Town,Rye loaf,13,5.90,Paid
+2026-06-20,Old Town,Rye loaf,12,5.90,Paid
+2026-06-20,Old Town,Croissant,12,2.80,Paid
+2026-06-20,Old Town,Cinnamon bun,4,3.75,Paid
+2026-06-20,Old Town,Croissant,7,2.80,Paid
+2026-06-20,Online,Cinnamon bun,18,3.75,Paid
+2026-06-20,Online,Cinnamon bun,18,3.75,Refunded
+2026-06-20,Online,Sourdough,16,6.50,Paid
+2026-06-21,Riverside,Sourdough,15,6.50,Paid
+2026-06-21,Riverside,Baguette,8,3.20,Paid
+2026-06-21,Riverside,Cinnamon bun,8,3.75,Paid
+2026-06-21,Riverside,Croissant,15,2.80,Paid
+2026-06-21,Riverside,Rye loaf,15,5.90,Paid
+2026-06-21,Riverside,Baguette,6,3.20,Paid
+2026-06-21,Riverside,Baguette,17,3.20,Paid
+2026-06-21,Riverside,Sourdough,16,6.50,Paid
+2026-06-21,Riverside,Croissant,11,2.80,Paid
+2026-06-21,Harbor,Cinnamon bun,9,3.75,Paid
+2026-06-21,Harbor,Cinnamon bun,18,3.75,Paid
+2026-06-21,Harbor,Rye loaf,16,5.90,Paid
+2026-06-21,Harbor,Baguette,6,3.20,Refunded
+2026-06-21,Harbor,Croissant,9,2.80,Paid
+2026-06-21,Harbor,Croissant,14,2.80,Paid
+2026-06-21,Harbor,Croissant,15,2.80,Paid
+2026-06-21,Old Town,Croissant,7,2.80,Paid
+2026-06-21,Old Town,Sourdough,9,6.50,Paid
+2026-06-21,Old Town,Croissant,16,2.80,Paid
+2026-06-21,Old Town,Baguette,18,3.20,Paid
+2026-06-21,Old Town,Cinnamon bun,6,3.75,Refunded
+2026-06-21,Old Town,Sourdough,12,6.50,Paid
+2026-06-21,Online,Baguette,17,3.20,Paid
+2026-06-21,Online,Croissant,13,2.80,Paid
+2026-06-21,Online,Sourdough,16,6.50,Paid
+2026-06-22,Riverside,Croissant,7,2.80,Paid
+2026-06-22,Riverside,Sourdough,17,6.50,Paid
+2026-06-22,Riverside,Sourdough,7,6.50,Paid
+2026-06-22,Riverside,Croissant,4,2.80,Paid
+2026-06-22,Riverside,Sourdough,8,6.50,Paid
+2026-06-22,Riverside,Sourdough,6,6.50,Paid
+2026-06-22,Riverside,Sourdough,10,6.50,Paid
+2026-06-22,Harbor,Sourdough,17,6.50,Paid
+2026-06-22,Harbor,Rye loaf,8,5.90,Paid
+2026-06-22,Harbor,Baguette,15,3.20,Paid
+2026-06-22,Harbor,Sourdough,12,6.50,Paid
+2026-06-22,Harbor,Rye loaf,15,5.90,Paid
+2026-06-22,Old Town,Cinnamon bun,8,3.75,Paid
+2026-06-22,Old Town,Sourdough,6,6.50,Paid
+2026-06-22,Old Town,Sourdough,13,6.50,Paid
+2026-06-22,Old Town,Baguette,6,3.20,Paid
+2026-06-22,Online,Croissant,8,2.80,Paid
+2026-06-22,Online,Baguette,15,3.20,Paid
+2026-06-23,Riverside,Rye loaf,9,5.90,Paid
+2026-06-23,Riverside,Croissant,14,2.80,Paid
+2026-06-23,Riverside,Rye loaf,11,5.90,Paid
+2026-06-23,Riverside,Cinnamon bun,4,3.75,Paid
+2026-06-23,Riverside,Cinnamon bun,10,3.75,Paid
+2026-06-23,Riverside,Cinnamon bun,4,3.75,Paid
+2026-06-23,Riverside,Baguette,16,3.20,Paid
+2026-06-23,Harbor,Croissant,17,2.80,Paid
+2026-06-23,Harbor,Sourdough,12,6.50,Paid
+2026-06-23,Harbor,Sourdough,16,6.50,Paid
+2026-06-23,Harbor,Cinnamon bun,6,3.75,Paid
+2026-06-23,Harbor,Rye loaf,11,5.90,Paid
+2026-06-23,Harbor,Baguette,17,3.20,Paid
+2026-06-23,Old Town,Cinnamon bun,17,3.75,Paid
+2026-06-23,Old Town,Croissant,16,2.80,Paid
+2026-06-23,Old Town,Rye loaf,16,5.90,Paid
+2026-06-23,Old Town,Croissant,13,2.80,Paid
+2026-06-23,Online,Croissant,18,2.80,Paid
+2026-06-23,Online,Rye loaf,8,5.90,Paid
+2026-06-23,Online,Baguette,14,3.20,Paid
+2026-06-24,Riverside,Baguette,16,3.20,Paid
+2026-06-24,Riverside,Baguette,12,3.20,Paid
+2026-06-24,Riverside,Baguette,10,3.20,Paid
+2026-06-24,Riverside,Sourdough,17,6.50,Paid
+2026-06-24,Riverside,Rye loaf,13,5.90,Paid
+2026-06-24,Riverside,Sourdough,14,6.50,Paid
+2026-06-24,Harbor,Rye loaf,7,5.90,Paid
+2026-06-24,Harbor,Croissant,7,2.80,Paid
+2026-06-24,Harbor,Croissant,15,2.80,Paid
+2026-06-24,Harbor,Rye loaf,6,5.90,Paid
+2026-06-24,Harbor,Cinnamon bun,15,3.75,Paid
+2026-06-24,Old Town,Sourdough,10,6.50,Paid
+2026-06-24,Old Town,Sourdough,6,6.50,Paid
+2026-06-24,Old Town,Croissant,5,2.80,Paid
+2026-06-24,Online,Rye loaf,7,5.90,Paid
+2026-06-24,Online,Sourdough,7,6.50,Paid
+2026-06-24,Online,Cinnamon bun,4,3.75,Paid
+2026-06-25,Riverside,Baguette,16,3.20,Paid
+2026-06-25,Riverside,Sourdough,13,6.50,Paid
+2026-06-25,Riverside,Sourdough,13,6.50,Paid
+2026-06-25,Riverside,Sourdough,16,6.50,Paid
+2026-06-25,Riverside,Croissant,12,2.80,Paid
+2026-06-25,Riverside,Baguette,15,3.20,Paid
+2026-06-25,Riverside,Cinnamon bun,8,3.75,Paid
+2026-06-25,Riverside,Baguette,12,3.20,Paid
+2026-06-25,Harbor,Rye loaf,10,5.90,Paid
+2026-06-25,Harbor,Cinnamon bun,6,3.75,Paid
+2026-06-25,Harbor,Cinnamon bun,17,3.75,Paid
+2026-06-25,Harbor,Baguette,16,3.20,Paid
+2026-06-25,Old Town,Cinnamon bun,4,3.75,Paid
+2026-06-25,Old Town,Croissant,7,2.80,Paid
+2026-06-25,Old Town,Sourdough,13,6.50,Paid
+2026-06-25,Online,Baguette,9,3.20,Paid
+2026-06-25,Online,Sourdough,4,6.50,Paid
+2026-06-25,Online,Sourdough,5,6.50,Paid
+2026-06-26,Riverside,Rye loaf,11,5.90,Paid
+2026-06-26,Riverside,Sourdough,4,6.50,Paid
+2026-06-26,Riverside,Baguette,16,3.20,Paid
+2026-06-26,Riverside,Sourdough,5,6.50,Paid
+2026-06-26,Riverside,Cinnamon bun,13,3.75,Paid
+2026-06-26,Riverside,Cinnamon bun,6,3.75,Paid
+2026-06-26,Harbor,Croissant,8,2.80,Paid
+2026-06-26,Harbor,Baguette,16,3.20,Paid
+2026-06-26,Harbor,Cinnamon bun,10,3.75,Paid
+2026-06-26,Harbor,Rye loaf,5,5.90,Paid
+2026-06-26,Harbor,Rye loaf,8,5.90,Paid
+2026-06-26,Old Town,Baguette,12,3.20,Paid
+2026-06-26,Old Town,Rye loaf,15,5.90,Paid
+2026-06-26,Old Town,Cinnamon bun,11,3.75,Paid
+2026-06-26,Old Town,Rye loaf,18,5.90,Paid
+2026-06-26,Old Town,Sourdough,10,6.50,Paid
+2026-06-26,Online,Baguette,10,3.20,Paid
+2026-06-26,Online,Croissant,17,2.80,Paid
+2026-06-26,Online,Baguette,10,3.20,Paid
+2026-06-27,Riverside,Rye loaf,17,5.90,Paid
+2026-06-27,Riverside,Croissant,16,2.80,Paid
+2026-06-27,Riverside,Baguette,16,3.20,Paid
+2026-06-27,Riverside,Cinnamon bun,13,3.75,Paid
+2026-06-27,Riverside,Sourdough,12,6.50,Paid
+2026-06-27,Riverside,Rye loaf,11,5.90,Paid
+2026-06-27,Riverside,Sourdough,6,6.50,Paid
+2026-06-27,Riverside,Cinnamon bun,15,3.75,Paid
+2026-06-27,Harbor,Baguette,4,3.20,Paid
+2026-06-27,Harbor,Baguette,7,3.20,Paid
+2026-06-27,Harbor,Croissant,14,2.80,Paid
+2026-06-27,Harbor,Sourdough,12,6.50,Paid
+2026-06-27,Harbor,Rye loaf,5,5.90,Paid
+2026-06-27,Harbor,Cinnamon bun,9,3.75,Paid
+2026-06-27,Harbor,Baguette,10,3.20,Paid
+2026-06-27,Old Town,Croissant,18,2.80,Paid
+2026-06-27,Old Town,Croissant,16,2.80,Paid
+2026-06-27,Old Town,Baguette,11,3.20,Paid
+2026-06-27,Old Town,Sourdough,10,6.50,Paid
+2026-06-27,Old Town,Sourdough,14,6.50,Paid
+2026-06-27,Online,Rye loaf,18,5.90,Paid
+2026-06-27,Online,Rye loaf,11,5.90,Paid
+2026-06-27,Online,Baguette,12,3.20,Paid
+2026-06-27,Online,Rye loaf,18,5.90,Paid
+2026-06-27,Online,Cinnamon bun,7,3.75,Paid
+2026-06-28,Riverside,Croissant,6,2.80,Paid
+2026-06-28,Riverside,Baguette,9,3.20,Paid
+2026-06-28,Riverside,Baguette,4,3.20,Paid
+2026-06-28,Riverside,Sourdough,8,6.50,Paid
+2026-06-28,Riverside,Baguette,5,3.20,Paid
+2026-06-28,Riverside,Rye loaf,18,5.90,Paid
+2026-06-28,Riverside,Croissant,16,2.80,Paid
+2026-06-28,Riverside,Cinnamon bun,10,3.75,Paid
+2026-06-28,Harbor,Cinnamon bun,7,3.75,Paid
+2026-06-28,Harbor,Rye loaf,13,5.90,Paid
+2026-06-28,Harbor,Baguette,6,3.20,Paid
+2026-06-28,Harbor,Cinnamon bun,4,3.75,Paid
+2026-06-28,Harbor,Cinnamon bun,7,3.75,Paid
+2026-06-28,Old Town,Baguette,14,3.20,Paid
+2026-06-28,Old Town,Rye loaf,17,5.90,Paid
+2026-06-28,Old Town,Rye loaf,4,5.90,Paid
+2026-06-28,Old Town,Sourdough,4,6.50,Paid
+2026-06-28,Old Town,Sourdough,6,6.50,Paid
+2026-06-28,Online,Cinnamon bun,4,3.75,Paid
+2026-06-28,Online,Baguette,7,3.20,Paid
+2026-06-28,Online,Rye loaf,11,5.90,Paid
+2026-06-28,Online,Baguette,9,3.20,Paid
+2026-06-29,Riverside,Sourdough,12,6.50,Paid
+2026-06-29,Riverside,Sourdough,14,6.50,Paid
+2026-06-29,Riverside,Rye loaf,13,5.90,Paid
+2026-06-29,Harbor,Rye loaf,9,5.90,Paid
+2026-06-29,Harbor,Sourdough,13,6.50,Paid
+2026-06-29,Harbor,Cinnamon bun,11,3.75,Paid
+2026-06-29,Harbor,Rye loaf,5,5.90,Paid
+2026-06-29,Old Town,Baguette,18,3.20,Paid
+2026-06-29,Old Town,Rye loaf,10,5.90,Paid
+2026-06-29,Old Town,Cinnamon bun,7,3.75,Paid
+2026-06-29,Old Town,Sourdough,18,6.50,Paid
+2026-06-29,Online,Croissant,4,2.80,Paid
+2026-06-29,Online,Baguette,16,3.20,Paid
+2026-06-29,Online,Cinnamon bun,5,3.75,Paid
+2026-06-30,Riverside,Croissant,11,2.80,Paid
+2026-06-30,Riverside,Cinnamon bun,8,3.75,Paid
+2026-06-30,Riverside,Rye loaf,6,5.90,Paid
+2026-06-30,Harbor,Sourdough,4,6.50,Paid
+2026-06-30,Harbor,Rye loaf,15,5.90,Paid
+2026-06-30,Harbor,Sourdough,10,6.50,Paid
+2026-06-30,Harbor,Cinnamon bun,4,3.75,Paid
+2026-06-30,Harbor,Sourdough,7,6.50,Paid
+2026-06-30,Old Town,Croissant,12,2.80,Paid
+2026-06-30,Old Town,Cinnamon bun,4,3.75,Paid
+2026-06-30,Old Town,Rye loaf,18,5.90,Paid
+2026-06-30,Old Town,Cinnamon bun,14,3.75,Paid
+2026-06-30,Online,Rye loaf,7,5.90,Paid
+2026-06-30,Online,Croissant,14,2.80,Paid
+2026-06-30,Online,Cinnamon bun,5,3.75,Paid
+2026-07-01,Riverside,Baguette,8,3.20,Paid
+2026-07-01,Riverside,Cinnamon bun,4,3.75,Paid
+2026-07-01,Harbor,Baguette,12,3.20,Paid
+2026-07-01,Harbor,Sourdough,15,6.50,Paid
+2026-07-01,Harbor,Rye loaf,13,5.90,Paid
+2026-07-01,Harbor,Baguette,10,3.20,Paid
+2026-07-01,Old Town,Baguette,6,3.20,Paid
+2026-07-01,Old Town,Cinnamon bun,10,3.75,Paid
+2026-07-01,Old Town,Baguette,16,3.20,Paid
+2026-07-01,Online,Rye loaf,14,5.90,Paid
+2026-07-01,Online,Baguette,7,3.20,Paid
+2026-07-01,Online,Croissant,10,2.80,Paid
+2026-07-01,Online,Baguette,10,3.20,Paid
+2026-07-02,Riverside,Baguette,7,3.20,Paid
+2026-07-02,Riverside,Cinnamon bun,9,3.75,Paid
+2026-07-02,Harbor,Baguette,14,3.20,Paid
+2026-07-02,Harbor,Croissant,11,2.80,Paid
+2026-07-02,Harbor,Rye loaf,9,5.90,Paid
+2026-07-02,Harbor,Rye loaf,6,5.90,Paid
+2026-07-02,Harbor,Rye loaf,14,5.90,Paid
+2026-07-02,Old Town,Rye loaf,16,5.90,Paid
+2026-07-02,Old Town,Cinnamon bun,9,3.75,Paid
+2026-07-02,Old Town,Sourdough,7,6.50,Paid
+2026-07-02,Old Town,Rye loaf,4,5.90,Paid
+2026-07-02,Old Town,Croissant,11,2.80,Paid
+2026-07-02,Online,Baguette,5,3.20,Paid
+2026-07-02,Online,Croissant,14,2.80,Paid
+2026-07-02,Online,Baguette,8,3.20,Paid
+2026-07-02,Online,Rye loaf,8,5.90,Paid
+2026-07-03,Riverside,Rye loaf,4,5.90,Paid
+2026-07-03,Riverside,Croissant,10,2.80,Paid
+2026-07-03,Harbor,Cinnamon bun,6,3.75,Paid
+2026-07-03,Harbor,Baguette,13,3.20,Paid
+2026-07-03,Harbor,Sourdough,14,6.50,Paid
+2026-07-03,Harbor,Sourdough,10,6.50,Paid
+2026-07-03,Harbor,Croissant,6,2.80,Paid
+2026-07-03,Old Town,Cinnamon bun,15,3.75,Paid
+2026-07-03,Old Town,Sourdough,10,6.50,Paid
+2026-07-03,Old Town,Croissant,11,2.80,Paid
+2026-07-03,Old Town,Sourdough,18,6.50,Paid
+2026-07-03,Online,Croissant,18,2.80,Paid
+2026-07-03,Online,Sourdough,16,6.50,Paid
+2026-07-03,Online,Rye loaf,8,5.90,Paid
+2026-07-04,Riverside,Baguette,9,3.20,Refunded
+2026-07-04,Riverside,Sourdough,15,6.50,Paid
+2026-07-04,Riverside,Baguette,13,3.20,Paid
+2026-07-04,Riverside,Cinnamon bun,9,3.75,Paid
+2026-07-04,Harbor,Cinnamon bun,13,3.75,Paid
+2026-07-04,Harbor,Baguette,16,3.20,Paid
+2026-07-04,Harbor,Cinnamon bun,7,3.75,Paid
+2026-07-04,Harbor,Cinnamon bun,8,3.75,Paid
+2026-07-04,Harbor,Baguette,16,3.20,Paid
+2026-07-04,Harbor,Croissant,18,2.80,Paid
+2026-07-04,Old Town,Croissant,4,2.80,Paid
+2026-07-04,Old Town,Baguette,9,3.20,Paid
+2026-07-04,Old Town,Croissant,4,2.80,Paid
+2026-07-04,Old Town,Baguette,4,3.20,Paid
+2026-07-04,Old Town,Sourdough,14,6.50,Paid
+2026-07-04,Old Town,Baguette,11,3.20,Paid
+2026-07-04,Online,Rye loaf,16,5.90,Paid
+2026-07-04,Online,Rye loaf,6,5.90,Paid
+2026-07-04,Online,Cinnamon bun,9,3.75,Paid
+2026-07-04,Online,Cinnamon bun,14,3.75,Paid
+2026-07-05,Riverside,Baguette,13,3.20,Paid
+2026-07-05,Riverside,Cinnamon bun,14,3.75,Paid
+2026-07-05,Riverside,Cinnamon bun,4,3.75,Paid
+2026-07-05,Riverside,Sourdough,10,6.50,Paid
+2026-07-05,Riverside,Cinnamon bun,18,3.75,Paid
+2026-07-05,Harbor,Rye loaf,8,5.90,Paid
+2026-07-05,Harbor,Sourdough,18,6.50,Paid
+2026-07-05,Harbor,Rye loaf,7,5.90,Paid
+2026-07-05,Harbor,Cinnamon bun,15,3.75,Paid
+2026-07-05,Harbor,Cinnamon bun,10,3.75,Paid
+2026-07-05,Old Town,Rye loaf,18,5.90,Paid
+2026-07-05,Old Town,Croissant,13,2.80,Paid
+2026-07-05,Old Town,Rye loaf,9,5.90,Paid
+2026-07-05,Old Town,Cinnamon bun,10,3.75,Paid
+2026-07-05,Old Town,Croissant,15,2.80,Paid
+2026-07-05,Online,Croissant,16,2.80,Paid
+2026-07-05,Online,Rye loaf,13,5.90,Paid
+2026-07-05,Online,Baguette,8,3.20,Paid
+2026-07-05,Online,Croissant,9,2.80,Paid
+2026-07-06,Riverside,Rye loaf,14,5.90,Paid
+2026-07-06,Riverside,Sourdough,8,6.50,Paid
+2026-07-06,Riverside,Baguette,18,3.20,Paid
+2026-07-06,Riverside,Sourdough,14,6.50,Paid
+2026-07-06,Riverside,Cinnamon bun,11,3.75,Paid
+2026-07-06,Riverside,Cinnamon bun,11,3.75,Paid
+2026-07-06,Riverside,Croissant,9,2.80,Paid
+2026-07-06,Riverside,Baguette,9,3.20,Paid
+2026-07-06,Harbor,Cinnamon bun,7,3.75,Paid
+2026-07-06,Harbor,Sourdough,6,6.50,Paid
+2026-07-06,Harbor,Rye loaf,12,5.90,Paid
+2026-07-06,Harbor,Baguette,16,3.20,Paid
+2026-07-06,Harbor,Cinnamon bun,18,3.75,Paid
+2026-07-06,Old Town,Baguette,5,3.20,Paid
+2026-07-06,Old Town,Rye loaf,11,5.90,Paid
+2026-07-06,Old Town,Croissant,4,2.80,Paid
+2026-07-06,Old Town,Rye loaf,8,5.90,Paid
+2026-07-06,Online,Baguette,15,3.20,Paid
+2026-07-06,Online,Baguette,15,3.20,Paid
+2026-07-07,Riverside,Croissant,4,2.80,Paid
+2026-07-07,Riverside,Sourdough,12,6.50,Paid
+2026-07-07,Riverside,Cinnamon bun,14,3.75,Paid
+2026-07-07,Riverside,Cinnamon bun,4,3.75,Paid
+2026-07-07,Riverside,Cinnamon bun,13,3.75,Paid
+2026-07-07,Riverside,Baguette,18,3.20,Paid
+2026-07-07,Riverside,Cinnamon bun,13,3.75,Paid
+2026-07-07,Riverside,Rye loaf,6,5.90,Paid
+2026-07-07,Harbor,Cinnamon bun,17,3.75,Paid
+2026-07-07,Harbor,Croissant,8,2.80,Paid
+2026-07-07,Harbor,Sourdough,8,6.50,Paid
+2026-07-07,Harbor,Rye loaf,17,5.90,Paid
+2026-07-07,Harbor,Croissant,11,2.80,Paid
+2026-07-07,Old Town,Sourdough,14,6.50,Paid
+2026-07-07,Old Town,Rye loaf,6,5.90,Paid
+2026-07-07,Old Town,Cinnamon bun,13,3.75,Paid
+2026-07-07,Old Town,Sourdough,6,6.50,Paid
+2026-07-07,Online,Baguette,5,3.20,Paid
+2026-07-07,Online,Croissant,15,2.80,Paid
+2026-07-07,Online,Cinnamon bun,10,3.75,Paid
+2026-07-08,Riverside,Baguette,18,3.20,Paid
+2026-07-08,Riverside,Cinnamon bun,13,3.75,Paid
+2026-07-08,Riverside,Rye loaf,14,5.90,Paid
+2026-07-08,Riverside,Cinnamon bun,18,3.75,Paid
+2026-07-08,Riverside,Baguette,18,3.20,Paid
+2026-07-08,Riverside,Rye loaf,9,5.90,Paid
+2026-07-08,Harbor,Cinnamon bun,18,3.75,Paid
+2026-07-08,Harbor,Baguette,18,3.20,Paid
+2026-07-08,Harbor,Croissant,14,2.80,Paid
+2026-07-08,Harbor,Baguette,5,3.20,Paid
+2026-07-08,Harbor,Croissant,5,2.80,Paid
+2026-07-08,Harbor,Croissant,7,2.80,Paid
+2026-07-08,Old Town,Cinnamon bun,7,3.75,Paid
+2026-07-08,Old Town,Baguette,18,3.20,Paid
+2026-07-08,Old Town,Baguette,10,3.20,Paid
+2026-07-08,Old Town,Croissant,15,2.80,Paid
+2026-07-08,Online,Sourdough,16,6.50,Paid
+2026-07-08,Online,Croissant,16,2.80,Paid
+2026-07-08,Online,Baguette,12,3.20,Paid
+2026-07-08,Online,Sourdough,7,6.50,Paid
