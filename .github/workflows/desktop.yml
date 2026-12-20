@@ -33,6 +33,7 @@ jobs:
           cache-dependency-path: app/package-lock.json
       - run: cargo test -p ledger-core
       - run: npm ci
+      - run: npm test
       - run: npm run build
 
   windows:

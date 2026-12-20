@@ -6,20 +6,19 @@
 
 ---
 
-> **Status: early development (milestone M0).** Today the app imports CSV files, profiles them and shows a
-> plain-language data health check. Asking questions, cleaning fixes, boards and comments are next.
-> See [docs/PLAN.md](docs/PLAN.md) for the roadmap.
+> **Status: in development, no release yet.** Ledgerlight reads Excel and CSV exports, asks you to confirm what the
+> columns mean, and writes a plain-English note about your latest week. Asking questions is next.
+> See [docs/PRODUCT_PLAN.md](docs/PRODUCT_PLAN.md) for the roadmap.
 
 ## Why
 
-Most people with business data have a spreadsheet, not a data team. BI tools assume a warehouse and an analyst;
-spreadsheets break past a few hundred thousand rows and make you read walls of numbers. Ledgerlight aims to:
+Most small businesses have a spreadsheet, not an analyst. Ledgerlight aims to:
 
-- **answer in words first**, with the right chart second, and show how it got the answer;
-- **check every number** in an answer against the data before showing it;
-- **keep data on your computer**, with a local model or your own API key (any provider);
-- **fix messy data** with one-click, undoable fixes that replay on next month's file;
-- **let people leave notes** on a board, an answer or a single data point.
+- **answer in words first**, with the chart second, and show how it got the answer;
+- **ask instead of guessing** what your columns mean, and remember it for next time;
+- **say when nothing unusual happened**, and never claim to know a cause the data cannot show;
+- **keep your files on your computer**, with no account and no tracking;
+- **make AI optional**: your own key, credits with a limit you set, or a free local model. Code does all the maths.
 
 ## Stack
 
@@ -28,9 +27,9 @@ spreadsheets break past a few hundred thousand rows and make you read walls of n
 | Desktop shell | [Tauri 2](https://tauri.app) (Rust), small native installer, system WebView |
 | Data engine | [DuckDB](https://duckdb.org) embedded in `crates/ledger-core` |
 | UI | React 19, TypeScript, Vite, [Motion](https://motion.dev), custom SVG charts |
-| AI (coming) | Model-agnostic: Ollama locally, or OpenAI-compatible / Anthropic APIs with your key |
+| AI (coming, optional) | Your own key, OpenRouter credits with a limit, or Ollama on your computer |
 
-Research and decisions: [docs/RESEARCH.md](docs/RESEARCH.md), [docs/PLAN.md](docs/PLAN.md).
+Plan and decisions: [docs/PRODUCT_PLAN.md](docs/PRODUCT_PLAN.md). Earlier research: [docs/RESEARCH.md](docs/RESEARCH.md).
 Design mockups: [docs/design/](docs/design/).
 
 ## Repository layout
@@ -57,6 +56,7 @@ npm run tauri dev      # desktop app with hot reload
 npm run tauri build    # installer in app/target/release/bundle/
 npm run dev            # UI only, in a browser, with sample data
 cargo test -p ledger-core
+npm test               # wording of the note
 # import files into a workspace without the UI (e.g. for a demo)
 cargo run -p ledger-core --example seed -- <workspace.duckdb> <file.csv>
 ```
