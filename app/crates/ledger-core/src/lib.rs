@@ -7,8 +7,15 @@
 mod error;
 mod ident;
 mod insights;
+pub mod import;
+pub mod meaning;
+pub mod note;
 mod workspace;
 
 pub use error::{Error, Result};
 pub use insights::{CategoryChange, CategoryShare, Driver, Insights, Measure, Move, Point};
 pub use workspace::{ColumnInfo, ColumnProfile, DatasetInfo, Preview, Profile, Workspace};
+
+pub use import::{ImportReport, Unreadable};
+pub use meaning::{Check, Meaning, MeasureChoice, ValueCount};
+pub use note::{Effect, Note};

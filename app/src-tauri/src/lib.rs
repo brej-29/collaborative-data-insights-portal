@@ -4,7 +4,7 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
-use ledger_core::{DatasetInfo, Insights, Preview, Profile, Workspace};
+use ledger_core::{Check, DatasetInfo, Insights, Meaning, Note, Preview, Profile, Workspace};
 use tauri::Manager;
 
 struct AppState {
@@ -70,6 +70,35 @@ async fn dataset_insights(
     with_workspace(state, move |ws| ws.insights(&name)).await
 }
 
+/// What the columns seem to mean, or what the owner said they mean.
+#[tauri::command]
+async fn check_dataset(state: tauri::State<'_, AppState>, name: String) -> Result<Check, String> {
+    with_workspace(state, move |ws| ws.check(&name)).await
+}
+
+/// The effect of a choice, without saving it.
+#[tauri::command]
+async fn try_meaning(state: tauri::State<'_, AppState>, name: String, meaning: Meaning) -> Result<Check, String> {
+    with_workspace(state, move |ws| ws.check_with(&name, &meaning)).await
+}
+
+#[tauri::command]
+async fn confirm_meaning(state: tauri::State<'_, AppState>, name: String, meaning: Meaning) -> Result<Check, String> {
+    with_workspace(state, move |ws| ws.confirm(&name, &meaning)).await
+}
+
+/// The latest full week or month compared with a normal one.
+#[tauri::command]
+async fn dataset_note(state: tauri::State<'_, AppState>, name: String) -> Result<Option<Note>, String> {
+    with_workspace(state, move |ws| ws.note(&name)).await
+}
+
+/// Delete the app's copy of a dataset. The original file is not touched.
+#[tauri::command]
+async fn remove_dataset(state: tauri::State<'_, AppState>, name: String) -> Result<(), String> {
+    with_workspace(state, move |ws| ws.remove_dataset(&name)).await
+}
+
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
@@ -85,7 +114,12 @@ pub fn run() {
             import_files,
             preview_dataset,
             profile_dataset,
-            dataset_insights
+            dataset_insights,
+            check_dataset,
+            try_meaning,
+            confirm_meaning,
+            dataset_note,
+            remove_dataset
         ])
         .run(tauri::generate_context!())
         .expect("error while running Ledgerlight");
