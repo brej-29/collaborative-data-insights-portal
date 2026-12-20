@@ -2,7 +2,7 @@ name: Desktop app
 
 on:
   push:
-    branches: [main, "claude/**"]
+    branches: [main]
     paths: ["app/**", ".github/workflows/desktop.yml"]
   pull_request:
     paths: ["app/**", ".github/workflows/desktop.yml"]
