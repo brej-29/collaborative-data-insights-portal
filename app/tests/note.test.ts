@@ -52,6 +52,11 @@ test("closures, blanks and unfinished weeks are mentioned", () => {
   ]);
 });
 
+test("amounts are rounded the way people say them", () => {
+  const t = buildNote({ ...base, volume: { now: 110, typical: 138.1, contribution: -9000 } }, fee);
+  assert.match(t.details[0], /fewer entries: 110, usually 138\./);
+});
+
 test("spans across months and whole months", () => {
   assert.equal(periodSpan({ ...base, period: "2026-06-29", periodEnd: "2026-07-05" }), "29 Jun to 5 Jul");
   assert.equal(periodSpan({ ...base, grain: "month", period: "2026-06-01", periodEnd: "2026-06-30" }), "June 2026");

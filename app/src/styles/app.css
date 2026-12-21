@@ -173,6 +173,7 @@ button {
   gap: 18px;
   overflow-y: auto;
   position: relative;
+  scrollbar-color: var(--line) transparent;
 }
 
 .topbar {

@@ -4,7 +4,11 @@ import type { Insights, Measure, Move } from "./types";
 
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 
+const whole = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
+
+/** 12.3k, 905, 2.5: no more digits than an owner would say out loud. */
 export function amount(value: number, _measure?: Measure): string {
+  if (Math.abs(value) >= 100 && Math.abs(value) < 1000) return whole.format(value);
   return compact.format(value).replace("K", "k");
 }
 
