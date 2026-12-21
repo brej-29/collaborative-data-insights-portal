@@ -6,6 +6,7 @@ import { readable, reportLines } from "../lib/note";
 import type { Check, DatasetInfo, MeasureChoice, Meaning } from "../lib/types";
 
 const NONE = "";
+const measureKey = (m: MeasureChoice) => JSON.stringify(m, ["type", "column", "price", "quantity"]);
 
 /** "Check what this means": the app proposes, the owner confirms. Nothing here changes the imported rows. */
 export function CheckPanel({
@@ -23,6 +24,7 @@ export function CheckPanel({
   const [meaning, setMeaning] = useState(initial.meaning);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [pending, setPending] = useState(0);
   const latest = useRef(0);
   // Every column that started out private or comparable stays listed, so a choice can be reversed.
   const [people] = useState(() => [...new Set([...initial.categoryOptions, ...initial.meaning.personal])]);
@@ -31,12 +33,15 @@ export function CheckPanel({
     const next = { ...meaning, ...patch };
     const turn = ++latest.current;
     setMeaning(next);
+    setPending((n) => n + 1);
     setError(null);
     try {
       const result = await api.tryMeaning(dataset.name, next);
       if (turn === latest.current) setCheck(result);
     } catch (e) {
       if (turn === latest.current) setError(String(e));
+    } finally {
+      setPending((n) => n - 1);
     }
   }
 
@@ -51,7 +56,9 @@ export function CheckPanel({
     }
   }
 
-  const measures = measureOptions(check, meaning.measure);
+  const measures = measureOptions(initial);
+  const statusOptions = [...new Set([initial.meaning.statusColumn, meaning.statusColumn, ...initial.categoryOptions, ...check.categoryOptions])]
+    .filter((c): c is string => c !== null);
   const lines = reportLines(check);
   const toggle = (list: string[], value: string) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
 
@@ -63,7 +70,7 @@ export function CheckPanel({
       transition={{ type: "spring", stiffness: 170, damping: 22 }}
       onSubmit={(e) => {
         e.preventDefault();
-        confirm();
+        if (!saving && !pending && !error) confirm();
       }}
     >
       <div>
@@ -79,7 +86,7 @@ export function CheckPanel({
           When did it happen?
           <small>The date each row belongs to</small>
         </span>
-        <select value={meaning.dateColumn ?? NONE} onChange={(e) => change({ dateColumn: e.target.value || null })}>
+        <select disabled={saving} value={meaning.dateColumn ?? NONE} onChange={(e) => change({ dateColumn: e.target.value || null })}>
           {check.dateOptions.map((c) => (
             <option key={c} value={c}>
               {readable(c)}
@@ -90,7 +97,7 @@ export function CheckPanel({
       </label>
 
       {check.dateAmbiguous && (
-        <fieldset className="check__row">
+        <fieldset className="check__row" disabled={saving}>
           <legend>
             In this file, what is 5/1/2026?
             <small>The dates could be read either way</small>
@@ -111,7 +118,7 @@ export function CheckPanel({
           What should I measure?
           <small>The number you care about most</small>
         </span>
-        <select value={JSON.stringify(meaning.measure)} onChange={(e) => change({ measure: JSON.parse(e.target.value) })}>
+        <select disabled={saving} value={measureKey(meaning.measure)} onChange={(e) => change({ measure: JSON.parse(e.target.value) })}>
           {measures.map(([value, text]) => (
             <option key={value} value={value}>
               {text}
@@ -120,18 +127,26 @@ export function CheckPanel({
         </select>
       </label>
 
-      {check.categoryOptions.length + (meaning.statusColumn ? 1 : 0) > 0 && (
+      {statusOptions.length > 0 && (
         <label className="check__row">
           <span>
             Which column shows cancelled or refunded rows?
             <small>So they are not counted as business done</small>
           </span>
           <select
+            disabled={saving}
             value={meaning.statusColumn ?? NONE}
-            onChange={(e) => change({ statusColumn: e.target.value || null, excludedValues: [] })}
+            onChange={(e) => {
+              const column = e.target.value;
+              change({
+                statusColumn: column || null, excludedValues: [],
+                categories: meaning.categories.filter((c) => c !== column),
+                personal: meaning.personal.filter((c) => c !== column),
+              });
+            }}
           >
             <option value={NONE}>None of them</option>
-            {[...new Set([...(initial.meaning.statusColumn ? [initial.meaning.statusColumn] : []), ...check.categoryOptions])].map((c) => (
+            {statusOptions.map((c) => (
               <option key={c} value={c}>
                 {readable(c)}
               </option>
@@ -141,7 +156,7 @@ export function CheckPanel({
       )}
 
       {meaning.statusColumn && check.statusValues.length > 0 && (
-        <fieldset className="check__row">
+        <fieldset className="check__row" disabled={saving}>
           <legend>
             Leave out rows marked
             <small>Ticked rows are not counted</small>
@@ -162,7 +177,7 @@ export function CheckPanel({
       )}
 
       {people.length > 0 && (
-        <fieldset className="check__row">
+        <fieldset className="check__row" disabled={saving}>
           <legend>
             Which columns are private?
             <small>Names and contact details never appear in explanations</small>
@@ -193,7 +208,7 @@ export function CheckPanel({
       )}
 
       {check.duplicateRows > 0 && (
-        <fieldset className="check__row">
+        <fieldset className="check__row" disabled={saving}>
           <legend>
             Repeated rows
             <small>Two identical sales can be real, so this is off unless you say so</small>
@@ -228,11 +243,11 @@ export function CheckPanel({
           Using {formatWhole(check.rowsUsed)} of {formatWhole(check.rowsTotal)} rows
         </span>
         {onCancel && (
-          <button type="button" className="btn btn--ghost" onClick={onCancel}>
+          <button type="button" className="btn btn--ghost" disabled={saving} onClick={onCancel}>
             Keep as it was
           </button>
         )}
-        <button className="btn" disabled={saving || error !== null}>
+        <button className="btn" disabled={saving || pending > 0 || error !== null}>
           {saving ? "Working it out…" : "That’s right, show my note"}
         </button>
       </div>
@@ -261,11 +276,19 @@ function Choice({
   );
 }
 
-function measureOptions(check: Check, current: MeasureChoice): [string, string][] {
+function measureOptions(check: Check): [string, string][] {
   const out = new Map<string, string>();
-  const add = (m: MeasureChoice, text: string) => out.set(JSON.stringify(m), text);
-  if (current.type === "product") {
-    add(current, `Sales: ${readable(current.price)} times ${readable(current.quantity)}`);
+  const add = (m: MeasureChoice, text: string) => out.set(measureKey(m), text);
+  const product = (price: string, quantity: string) =>
+    add({ type: "product", price, quantity }, `Sales: ${readable(price)} times ${readable(quantity)}`);
+  if (check.meaning.measure.type === "product") {
+    product(check.meaning.measure.price, check.meaning.measure.quantity);
+  }
+  const words = (c: string) => c.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z0-9]+/);
+  const prices = check.amountOptions.filter((c) => words(c).some((w) => ["price", "rate", "cost"].includes(w)));
+  const quantities = check.amountOptions.filter((c) => words(c).some((w) => ["qty", "quantity", "units"].includes(w)));
+  for (const price of prices) {
+    for (const quantity of quantities) if (price !== quantity) product(price, quantity);
   }
   for (const column of check.amountOptions) add({ type: "sum", column }, `Total ${readable(column)}`);
   for (const column of check.amountOptions) add({ type: "average", column }, `Average ${readable(column)}`);

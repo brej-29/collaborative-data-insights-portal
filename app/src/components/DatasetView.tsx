@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 import { formatCompact, formatWhole, friendlyType } from "../lib/format";
 import { healthIssues } from "../lib/health";
+import { reportLines } from "../lib/note";
 import { amount, buildStory, percent, periodName, signedAmount, type Story } from "../lib/story";
 import type { Check, DatasetInfo, Insights, Move, Note, Preview, Profile } from "../lib/types";
 import { CheckPanel } from "./CheckPanel";
@@ -66,11 +67,11 @@ export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
   return (
     <div className="grid" key={dataset.name}>
       <div className="meaning-bar no-print">
-        <span className="muted">
-          {check.reused
-            ? "I used the same choices as your last file with these columns."
-            : `Using ${formatWhole(check.rowsUsed)} of ${formatWhole(check.rowsTotal)} rows.`}
-        </span>
+        <div className="muted">
+          {check.reused && <div>I used the same choices as your last file with these columns.</div>}
+          <div>Using {formatWhole(check.rowsUsed)} of {formatWhole(check.rowsTotal)} rows.</div>
+          {reportLines(check).map((line) => <div key={line}>{line}</div>)}
+        </div>
         <button className="chip chip--outline chip--button" onClick={() => setEditing(true)}>
           Change what this means
         </button>
@@ -158,7 +159,7 @@ function StoryTile({ insights, story, order }: { insights: Insights; story: Stor
       <motion.section className="tile story-text" variants={tiles} initial="hidden" animate="shown" custom={order}>
         <span className="mono-label">What the data says</span>
         <h2 className="story__headline">
-          <Highlighted text={story.headline.text} marks={story.headline.highlights} />
+          <Highlighted segments={story.headline.segments} />
         </h2>
         <p className="story__detail">{story.detail}</p>
         <span className="story__meta">

@@ -19,10 +19,13 @@ export function App() {
   const [datasets, setDatasets] = useState<DatasetInfo[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [fatal, setFatal] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState(0);
+  const busy = pending > 0;
   const [dragging, setDragging] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [removing, setRemoving] = useState(false);
+
+  useEffect(() => setRemoving(false), [selected]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -48,7 +51,7 @@ export function App() {
 
   const importPaths = useCallback(async (paths: string[]) => {
     if (!paths.length) return;
-    setBusy(true);
+    setPending((n) => n + 1);
     try {
       const results = await api.importFiles(paths);
       const ok = results.flatMap((r) => ("Ok" in r ? [r.Ok] : []));
@@ -60,7 +63,7 @@ export function App() {
     } catch (e) {
       setToast(`Import failed: ${String(e)}`);
     } finally {
-      setBusy(false);
+      setPending((n) => n - 1);
     }
   }, []);
 
@@ -79,18 +82,21 @@ export function App() {
 
   async function remove(name: string) {
     setRemoving(false);
+    setPending((n) => n + 1);
     try {
       await api.removeDataset(name);
       const list = await api.listDatasets();
       setDatasets(list);
-      setSelected(list.length ? list[list.length - 1].name : null);
+      setSelected((current) => current === name ? list.at(-1)?.name ?? null : current);
     } catch (e) {
       setToast(`Could not remove it: ${String(e)}`);
+    } finally {
+      setPending((n) => n - 1);
     }
   }
 
   async function example() {
-    setBusy(true);
+    setPending((n) => n + 1);
     try {
       const added = await api.importExample();
       setDatasets(await api.listDatasets());
@@ -98,7 +104,7 @@ export function App() {
     } catch (e) {
       setToast(`Could not load the example: ${String(e)}`);
     } finally {
-      setBusy(false);
+      setPending((n) => n - 1);
     }
   }
 
@@ -133,10 +139,7 @@ export function App() {
                     <span className="visually-hidden">Dataset</span>
                     <select
                       value={current.name}
-                      onChange={(e) => {
-                        setSelected(e.target.value);
-                        setRemoving(false);
-                      }}
+                      onChange={(e) => setSelected(e.target.value)}
                       style={{ border: 0, background: "transparent", color: "inherit", font: "inherit" }}
                     >
                       {datasets.map((d) => (
@@ -153,7 +156,7 @@ export function App() {
                 {removing ? (
                   <span className="chip chip--outline" role="group" aria-label="Remove this data?">
                     Remove from Ledgerlight? Your file stays.
-                    <button className="link-btn" onClick={() => remove(current.name)}>
+                    <button className="link-btn" disabled={busy} onClick={() => remove(current.name)}>
                       Remove
                     </button>
                     <button className="link-btn" onClick={() => setRemoving(false)} autoFocus>

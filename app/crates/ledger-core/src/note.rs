@@ -91,7 +91,7 @@ impl Workspace {
         let empty = if matches!(measure, MeasureChoice::Average { .. }) {
             "value"
         } else {
-            "coalesce(value,0)"
+            "CASE WHEN n IS NULL THEN 0 ELSE value END"
         };
         let sql = format!("WITH daily AS (SELECT {d}::DATE AS dt,{expr} AS v FROM {source} WHERE {d} IS NOT NULL),
             buckets AS (SELECT date_trunc({unit},dt)::DATE AS p, min(dt) AS lo,max(dt) AS hi,
@@ -99,7 +99,7 @@ impl Workspace {
             bounds AS (SELECT min(lo) AS first_day,max(hi) AS last_day,min(p) AS first_bucket,max(p) AS last_bucket FROM buckets),
             -- The last weekday this business usually trades on, if it has a habit.
             habit AS (SELECT max(dow) AS last_dow FROM (SELECT isodow(dt) AS dow FROM daily GROUP BY 1
-                HAVING count(DISTINCT date_trunc('week',dt))*2 >= (SELECT count(DISTINCT date_trunc('week',dt)) FROM daily))),
+                HAVING count(DISTINCT date_trunc('week',dt))*4 >= (SELECT count(DISTINCT date_trunc('week',dt)) FROM daily))),
             calendar AS (SELECT day::DATE AS start_day,(day + {interval}::INTERVAL)::DATE - 1 AS end_day,first_day,last_day
                 FROM bounds, generate_series(first_bucket,last_bucket,{interval}::INTERVAL) AS seq(day))
             SELECT start_day::VARCHAR,end_day::VARCHAR,{empty}::DOUBLE,coalesce(n,0),coalesce(blanks,0),
@@ -130,7 +130,9 @@ impl Workspace {
         let (m, source) = self.analysis(name)?;
         let Some(date) = &m.date_column else { return Ok(None) };
         let weeks = self.periods(&source, date, &m.measure, "week")?;
-        let (grain, periods) = if weeks.iter().filter(|p| !p.partial_start && !p.partial_end).count() >= 5 {
+        let full = weeks.iter().filter(|p| !p.partial_start && !p.partial_end);
+        let with_rows = full.clone().filter(|p| p.rows > 0).count();
+        let (grain, periods) = if with_rows >= 5 && with_rows * 2 >= full.count() {
             ("week", weeks)
         } else {
             ("month", self.periods(&source, date, &m.measure, "month")?)
@@ -191,11 +193,11 @@ impl Workspace {
             let sd = (compared.iter().map(|(_, v)| (v - base).powi(2)).sum::<f64>() / n).sqrt();
             note.unusual = (value - base).abs() > (base.abs() * 0.1).max(sd);
             if !matches!(m.measure, MeasureChoice::Average { .. }) {
-                let entries = compared.iter().map(|(p, _)| p.rows).sum::<i64>() as f64 / n;
+                let entries = compared.iter().map(|(p, _)| p.rows - p.blanks).sum::<i64>() as f64 / n;
                 let rate = base / entries;
-                let count = now.rows as f64;
+                let count = (now.rows - now.blanks) as f64;
                 let now_rate = if count > 0. { value / count } else { rate };
-                if !matches!(m.measure, MeasureChoice::Count) {
+                if !matches!(m.measure, MeasureChoice::Count) && entries > 0. {
                     note.volume = Some(Effect {
                         now: count,
                         typical: entries,

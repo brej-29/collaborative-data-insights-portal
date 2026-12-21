@@ -1,11 +1,11 @@
 // Turns the engine's latest-period numbers into the note an owner reads.
 // Every number comes from the engine. Arithmetic is described as arithmetic, never as a cause.
-import { amount, percent, periodName } from "./story.ts";
+import { amount, makeHeadline, percent, periodName } from "./story.ts";
 import type { Check, MeasureChoice, Note } from "./types";
 
 export interface NoteText {
   headline: string;
-  marks: string[];
+  segments: { text: string; highlight: boolean }[];
   details: string[];
   asides: string[];
 }
@@ -37,24 +37,24 @@ export function buildNote(note: Note, measure: MeasureChoice): NoteText {
   const asides: string[] = [];
   const gap = note.typical === null ? 0 : note.value - note.typical;
   const side = gap < 0 ? "below" : "above";
-  let headline: string;
-  let marks = [value];
+  let headline;
 
   if (note.typical === null) {
-    headline = `${periodSpan(note)}: ${name} came to ${value}.`;
-    if (note.previous !== null && note.previous !== 0) {
+    headline = makeHeadline(`${periodSpan(note)}: ${name} came to `, { mark: value }, ".");
+    if (note.previous === note.value) {
+      details.push(`That is the same as the ${unit} before.`);
+    } else if (note.previous !== null && note.previous !== 0) {
       const change = (note.value - note.previous) / Math.abs(note.previous);
       details.push(`That is ${percent(change)} ${change < 0 ? "less" : "more"} than the ${unit} before.`);
     }
     details.push(`There are not enough earlier ${unit}s yet to say what is normal for you.`);
   } else if (!note.unusual) {
-    headline = `A normal ${unit}: ${name} came to ${value}.`;
+    headline = makeHeadline(`A normal ${unit}: ${name} came to `, { mark: value }, ".");
     details.push(`Your usual ${unit} is about ${amount(note.typical)}, so nothing here needs your attention.`);
   } else {
     // A percentage of zero means nothing, so fall back to the amounts.
     const size = note.versusTypical === null ? amount(Math.abs(gap)) : percent(note.versusTypical);
-    headline = `${periodSpan(note)}: ${name} came to ${value}, ${size} ${side} a normal ${unit}.`;
-    marks = [value, size];
+    headline = makeHeadline(`${periodSpan(note)}: ${name} came to `, { mark: value }, ", ", { mark: size }, ` ${side} a normal ${unit}.`);
     const main = mainEffect(note);
     if (main) details.push(main);
     const top = note.drivers.find((d) => Math.sign(d.change) === Math.sign(gap));
@@ -66,7 +66,10 @@ export function buildNote(note: Note, measure: MeasureChoice): NoteText {
   }
 
   if (note.blankMeasureRows > 0) {
-    asides.push(`${plural(note.blankMeasureRows, "entry", "entries")} in this ${unit} had no amount, so the total may be too low.`);
+    const effect = measure.type === "average"
+      ? `${note.blankMeasureRows === 1 ? "it is" : "they are"} left out of the average`
+      : "the total may be too low";
+    asides.push(`${plural(note.blankMeasureRows, "entry", "entries")} in this ${unit} had no amount, so ${effect}.`);
   }
   for (const closed of note.closedBefore) {
     asides.push(`Nothing was recorded in ${periodName(closed, unit)}, so it is left out of what counts as normal.`);
@@ -75,7 +78,7 @@ export function buildNote(note: Note, measure: MeasureChoice): NoteText {
     const p = periodName(note.ignoredPartial, unit);
     asides.push(`${p.charAt(0).toUpperCase()}${p.slice(1)} is not complete in this file, so it is not judged.`);
   }
-  return { headline, marks, details, asides };
+  return { headline: headline.text, segments: headline.segments, details, asides };
 }
 
 /** Was it the number of entries, or the size of each one? */

@@ -1,6 +1,8 @@
 //! The desktop shell: opens the user's workspace and exposes ledger-core to the UI as
 //! Tauri commands. Every command runs on a blocking thread so DuckDB never stalls the UI.
 
+mod example;
+
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
@@ -101,14 +103,7 @@ async fn dataset_note(
 /// Load the made-up bakery file that ships with the app.
 #[tauri::command]
 async fn import_example(state: tauri::State<'_, AppState>) -> Result<DatasetInfo, String> {
-    with_workspace(state, |ws| {
-        let path = std::env::temp_dir().join("Example bakery.csv");
-        std::fs::write(&path, include_bytes!("../example/Example bakery.csv"))?;
-        let info = ws.import_file(&path);
-        let _ = std::fs::remove_file(&path);
-        info
-    })
-    .await
+    with_workspace(state, |ws| example::import(ws, &std::env::temp_dir())).await
 }
 
 /// Match the Windows title bar to the app's theme. The colours are `--bg` in app.css.

@@ -1002,12 +1002,18 @@ button {
   }
   .rail,
   .shell__glow,
-  .topbar button,
-  .topbar label,
+  .topbar > :not(.topbar__title),
   .step,
   .toast,
   .no-print {
     display: none !important;
+  }
+  .topbar,
+  .topbar__title {
+    display: block;
+  }
+  .note__how::details-content {
+    content-visibility: visible;
   }
   .tile {
     box-shadow: none;

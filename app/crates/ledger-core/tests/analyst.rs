@@ -4,6 +4,9 @@ use std::path::{Path, PathBuf};
 
 use ledger_core::{Check, Meaning, MeasureChoice, Note, Workspace};
 
+#[path = "../../../src-tauri/src/example.rs"]
+mod example;
+
 fn fixture(name: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures").join(name)
 }
@@ -45,6 +48,7 @@ fn amounts_in_every_supported_format() {
         ("\"1,20,456.00\"", 120456.0), ("\"1,200\"", 1200.0), ("\"₹1,200\"", 1200.0), ("₹ 75", 75.0), ("Rs. 500", 500.0),
         ("Rs 500", 500.0), ("$5", 5.0), ("(500)", -500.0), ("\"(1,500.50)\"", -1500.5), ("-500", -500.0), ("-₹500", -500.0),
         ("500 Dr", 500.0), ("500 Cr", 500.0), ("\"0,90 €\"", 0.9), ("\"12,5\"", 12.5), ("12.75", 12.75),
+        ("1.250 €", 1250.0), ("\"1.250,00 €\"", 1250.0), ("\"-1.234.567,89 €\"", -1234567.89),
     ] {
         let (_, v) = cells(&format!("amount,x\n{text},a\n{text},b\n"));
         let got: f64 = v[0].as_ref().unwrap_or_else(|| panic!("{text} was not read")).parse().unwrap();
@@ -57,6 +61,7 @@ fn dates_in_every_supported_format() {
     for text in [
         "2026-01-25", "2026-01-25 10:15:50.520", "2026-01-25T10:15:00", "25/1/2026", "25/01/26", "25-01-2026", "1/25/2026",
         "25-Jan-26", "25-Jan-2026", "25 January 2026", "25/01/2026 14:30", "1/25/2026 2:30 PM",
+        "2026-01-25T01:30:00+05:30", "2026-01-25 02:30:00 PM", "2026-01-25T23:58:59.123-04:00", "2026-01-25 2:30pm",
     ] {
         let (kind, v) = cells(&format!("when,x\n{text},a\n{text},b\n"));
         assert_eq!((kind.as_str(), v[0].as_deref()), ("DATE", Some("2026-01-25")), "{text}");
@@ -98,6 +103,25 @@ fn finds_the_table_under_titles_and_above_totals() {
     // A short total row, and a product that merely begins with the word.
     let ws = load("Item,Date,Amount\nTotal Care,2026-01-01,5\nTotality,2026-01-02,6\nTotal\n");
     assert_eq!(ws.check("t").unwrap().rows_total, 2);
+}
+
+#[test]
+fn two_column_titles_need_more_than_one_label() {
+    let ws = load("Bakery,\nSales register,\nDate,Amount\n2026-01-05,5\n");
+    let c = ws.check("t").unwrap();
+    assert_eq!((c.report.title_rows, c.rows_total, c.meaning.measure), (2, 1, sum("Amount")));
+}
+
+#[test]
+fn multiline_csv_headings_and_titles_skip_only_the_preamble() {
+    for eol in ["\n", "\r\n"] {
+        for (title, heading, titles) in [(format!("\"Bakery\nregister\"{eol}"), "Date", 1), (String::new(), "\"Order\nDate\"", 0)] {
+            let ws = load(&format!("{title}{heading},Amount{eol}2026-01-05,5{eol}2026-01-06,6{eol}"));
+            let c = ws.check("t").unwrap();
+            assert_eq!((c.report.header_row, c.rows_total), (titles + 1, 2));
+            assert_eq!(ws.preview("t", 1).unwrap().rows[0][0].as_deref(), Some("2026-01-05"));
+        }
+    }
 }
 
 #[test]
@@ -388,6 +412,37 @@ fn a_shop_closed_at_weekends_has_a_full_week_by_friday() {
 }
 
 #[test]
+fn sparse_weekday_trading_does_not_finish_on_monday() {
+    let mut csv = String::from("date,amount\n");
+    for day in ["01-05","01-06","01-12","01-14","01-19","01-22","01-26","01-30",
+                "02-03","02-06","02-11","02-12","02-17","02-20","02-25","02-26","03-02"] {
+        csv.push_str(&format!("2026-{day},10\n"));
+    }
+    let n = load(&csv).note("t").unwrap().unwrap();
+    assert_eq!((n.period.as_str(), n.ignored_partial.as_deref()), ("2026-02-23", Some("2026-03-02")));
+}
+
+#[test]
+fn monthly_totals_get_monthly_notes() {
+    let mut csv = String::from("date,amount\n");
+    for month in 1..=6 {
+        csv.push_str(&format!("2026-{month:02}-01,{month}\n"));
+    }
+    let n = load(&csv).note("t").unwrap().unwrap();
+    assert_eq!((n.grain.as_str(), n.period.as_str(), n.previous), ("month", "2026-05-01", Some(4.0)));
+}
+
+#[test]
+fn blank_amounts_do_not_supply_values_or_entries() {
+    let ws = steady("2026-01-05,North,\n2026-02-16,North,\n2026-02-23,North,20\n2026-03-01,North,\n");
+    let n = ws.note("t").unwrap().unwrap();
+    assert!(ws.note_for("t", Some("2026-02-16")).unwrap().is_none());
+    assert_eq!((n.previous, n.typical, n.blank_measure_rows), (None, Some(70.0), 1));
+    let (v, a) = (n.volume.unwrap(), n.average.unwrap());
+    assert_eq!((v.now, v.typical, a.now, a.typical), (1.0, 7.0, 20.0, 10.0));
+}
+
+#[test]
 fn an_unfinished_week_is_left_out() {
     let mut text = String::from("date,amount\n");
     for d in 1..=30 {
@@ -482,9 +537,9 @@ fn rows_dated_after_today_do_not_count_yet() {
 
 #[test]
 fn a_stray_later_date_does_not_make_an_empty_week_the_latest() {
-    let n = steady("2026-05-06,North,10\n").note("t").unwrap().unwrap();
+    let n = steady("2026-04-01,North,10\n").note("t").unwrap().unwrap();
     assert_eq!((n.period.as_str(), n.value, n.later), ("2026-02-09", 70.0, None));
-    assert_eq!(n.ignored_partial.as_deref(), Some("2026-05-04"), "the stray week is named");
+    assert_eq!(n.ignored_partial.as_deref(), Some("2026-03-30"), "the stray week is named");
 }
 
 #[test]
@@ -506,4 +561,22 @@ fn a_file_imported_again_can_be_told_apart() {
     let ws = Workspace::open_in_memory().unwrap();
     let labels: Vec<_> = (0..3).map(|_| ws.import_file(&path).unwrap().label).collect();
     assert_eq!(labels, ["sales.csv", "sales.csv (2)", "sales.csv (3)"]);
+}
+
+#[test]
+fn example_imports_use_fresh_directories_and_clean_up() {
+    let dir = tempfile::tempdir().unwrap();
+    let shared = dir.path().join("Example bakery.csv");
+    std::fs::write(&shared, "existing file").unwrap();
+    let ws = Workspace::open_in_memory().unwrap();
+    let first = example::import(&ws, dir.path()).unwrap();
+    let second = example::import(&ws, dir.path()).unwrap();
+    assert_eq!(first.label, "Example bakery.csv");
+    assert_ne!(first.source_path, second.source_path);
+    for info in [first, second] {
+        let parent = Path::new(&info.source_path).parent().unwrap();
+        assert_eq!(parent.parent(), Some(dir.path()));
+        assert!(!parent.exists());
+    }
+    assert_eq!(std::fs::read_to_string(shared).unwrap(), "existing file");
 }

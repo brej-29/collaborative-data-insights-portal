@@ -58,6 +58,8 @@ pub(crate) fn strings(row: &duckdb::Row<'_>, index: usize) -> duckdb::Result<Vec
 pub(crate) fn amount_sql(c: &str) -> String {
     format!(
         r"CASE WHEN isfinite(try_cast({c} AS DOUBLE)) THEN try_cast({c} AS DOUBLE)
+        WHEN regexp_full_match({c}, '[-+]?\d{{1,3}}(\.\d{{3}})+(,\d+)?\s*€')
+        THEN try_cast(replace(replace(regexp_extract({c}, '^[-+0-9.,]+'), '.', ''), ',', '.') AS DOUBLE)
         WHEN regexp_full_match({c}, '(?i)(\()?[-+]?(₹|rs\.?|\$|€)?\s*(\d+|\d{{1,3}}(,\d{{3}})+|\d{{1,2}}(,\d{{2}})+,\d{{3}})(\.\d+)?\s*(dr|cr|€)?(\))?')
           AND starts_with({c}, '(') = ends_with({c}, ')')
         THEN try_cast(regexp_replace(regexp_replace({c}, '(?i)rs\.?', ''), '[^0-9.+-]', '', 'g') AS DOUBLE)
@@ -74,8 +76,8 @@ pub(crate) fn date_sql(c: &str, day_first: bool) -> String {
         "%m/%d/%y','%m/%d/%Y','%m-%d-%y','%m-%d-%Y"
     };
     format!(
-        r"CASE WHEN regexp_matches({c}, '^\d{{4}}-\d{{1,2}}-\d{{1,2}}($|[ T])')
-        THEN try_cast(try_cast({c} AS TIMESTAMP) AS DATE)
+        r"CASE WHEN regexp_full_match({c}, '(?i)\d{{4}}-\d{{1,2}}-\d{{1,2}}([ T]([01]?\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?(\s*[ap]m)?(Z|[-+]([01]\d|2[0-3])(:?[0-5]\d)?)?)?')
+        THEN try_cast(regexp_extract({c}, '^[0-9-]+') AS DATE)
         WHEN regexp_matches({c}, '^\d{{1,2}}[- /]') THEN
         try_strptime(regexp_replace({c}, '(?i)[ T]\d{{1,2}}:\d{{2}}(:\d{{2}}(\.\d+)?)?(\s*[ap]m)?$', ''),
         ['{order}','%d-%b-%y','%d-%b-%Y','%d %B %Y'])::DATE END"
@@ -104,15 +106,7 @@ fn header(rows: &[Vec<String>]) -> Result<(usize, Vec<String>)> {
             .filter(|v| !v.is_empty() && v.parse::<f64>().is_err())
             .collect();
         let distinct: HashSet<_> = labels.iter().map(|v| v.to_ascii_lowercase()).collect();
-        if labels.len() * 2 < width || distinct.len() * 2 < width {
-            continue;
-        }
-        if width > 1
-            && labels.len() == 1
-            && i + 2 < rows.len()
-            && rows[i + 2].len() == width
-            && pair[1].iter().filter(|v| !v.trim().is_empty()).count() <= 1
-        {
+        if labels.len() * 2 <= width || distinct.len() * 2 < width {
             continue;
         }
         if width > 1000 {
@@ -142,13 +136,14 @@ fn header(rows: &[Vec<String>]) -> Result<(usize, Vec<String>)> {
 }
 
 // Only the heading sample is read here. DuckDB reads the data in bulk.
-fn csv_sample(path: &Path, delimiter: u8) -> Result<Vec<Vec<String>>> {
+fn csv_sample(path: &Path, delimiter: u8) -> Result<(Vec<Vec<String>>, &'static str)> {
     let mut input = BufReader::new(File::open(path)?);
     let mut rows = Vec::new();
     let mut row = Vec::new();
     let mut field = Vec::new();
     let mut quoted = false;
     let mut line = Vec::new();
+    let mut newline = r"\n";
     while rows.len() < 31 {
         line.clear();
         if input.read_until(b'\n', &mut line)? == 0 {
@@ -176,11 +171,14 @@ fn csv_sample(path: &Path, delimiter: u8) -> Result<Vec<Vec<String>>> {
             }
         }
         if !quoted {
+            if rows.is_empty() && line.ends_with(b"\r\n") {
+                newline = r"\r\n";
+            }
             row.push(text_field(&mut field)?);
             rows.push(std::mem::take(&mut row));
         }
     }
-    Ok(rows)
+    Ok((rows, newline))
 }
 
 fn text_field(bytes: &mut Vec<u8>) -> Result<String> {
@@ -197,29 +195,31 @@ fn stage_columns(width: usize) -> Vec<String> {
 
 fn stage_csv(conn: &Connection, path: &Path, ext: &str) -> Result<(usize, Vec<String>)> {
     let delimiters: &[u8] = if ext == "tsv" { b"\t" } else { b",\t;|" };
-    type Candidate = ((bool, usize, usize), u8, usize, Vec<String>);
+    type Candidate = ((bool, usize, usize), u8, usize, &'static str, Vec<String>);
     let mut best: Option<Candidate> = None;
     for &delimiter in delimiters {
-        let rows = csv_sample(path, delimiter)?;
+        let (rows, newline) = csv_sample(path, delimiter)?;
         if let Ok((i, names)) = header(&rows) {
             let score = rows.iter().skip(i).filter(|r| r.len() == names.len()).count();
             let rank = (names.len() > 1, score, names.len());
             if best.as_ref().is_none_or(|(r, ..)| rank > *r) {
-                best = Some((rank, delimiter, i, names));
+                best = Some((rank, delimiter, i, newline, names));
             }
         } else if rows.iter().any(|r| r.len() > 1000) {
             return Err(Error::Invalid("Files can have at most 1,000 columns.".into()));
         }
     }
-    let (_, delimiter, i, names) =
+    let (_, delimiter, i, newline, names) =
         best.ok_or_else(|| Error::Invalid("The file needs headings and at least one data row.".into()))?;
     let columns = stage_columns(names.len())
         .iter()
         .map(|c| format!("{}:'VARCHAR'", quote_literal(c)))
         .collect::<Vec<_>>()
         .join(",");
+    // DuckDB skips logical records. Detect their terminator outside quotes, so an embedded LF
+    // in a CRLF export cannot make the skip scanner count the CR and LF separately.
     let staged = conn.execute_batch(&format!("CREATE TEMP TABLE {STAGE} AS SELECT * FROM read_csv({}, columns={{{columns}}},
-        delim={}, header=false, skip={}, auto_detect=false, parallel=false, null_padding=true, strict_mode=false) LIMIT {}",
+        delim={}, new_line='{newline}', header=false, skip={}, auto_detect=false, parallel=false, null_padding=true, strict_mode=false) LIMIT {}",
         quote_literal(&path.to_string_lossy()),quote_literal(&(delimiter as char).to_string()),i+1, MAX_ROWS+1));
     staged.map_err(|e| {
         Error::Invalid(format!(

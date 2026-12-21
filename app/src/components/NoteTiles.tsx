@@ -1,18 +1,15 @@
 import { motion } from "motion/react";
 import { Fragment, useState } from "react";
 import { api } from "../lib/api";
-import { buildNote, howIGotThis, periodSpan, readable } from "../lib/note";
+import { buildNote, howIGotThis, periodSpan, readable, type NoteText } from "../lib/note";
 import { amount, percent, signedAmount } from "../lib/story";
 import type { Breakdown, Check, Note } from "../lib/types";
 import { tiles } from "./tiles";
 
-export function Highlighted({ text, marks }: { text: string; marks: string[] }) {
-  if (!marks.length) return <>{text}</>;
-  const escaped = marks.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const parts = text.split(new RegExp(`(${escaped.join("|")})`));
+export function Highlighted({ segments }: { segments: NoteText["segments"] }) {
   return (
     <>
-      {parts.map((p, i) => (marks.includes(p) ? <mark key={i}>{p}</mark> : <Fragment key={i}>{p}</Fragment>))}
+      {segments.map(({ text, highlight }, i) => (highlight ? <mark key={i}>{text}</mark> : <Fragment key={i}>{text}</Fragment>))}
     </>
   );
 }
@@ -87,7 +84,7 @@ export function NoteTiles({ dataset, latest, check }: { dataset: string; latest:
           </div>
         </div>
         <h2 className="story__headline">
-          <Highlighted text={text.headline} marks={text.marks} />
+          <Highlighted segments={text.segments} />
         </h2>
         {text.details.map((d) => (
           <p className="story__detail" key={d}>
@@ -126,7 +123,7 @@ function CompareTile({ note }: { note: Note }) {
       <div className="note__top">
         <h2>Compared with a normal {note.grain}</h2>
         {note.breakdowns.length > 1 && (
-          <label className="chip chip--outline">
+          <label className="chip chip--outline no-print">
             <span>By</span>
             <select className="plain-select" value={shown.column} onChange={(e) => setPicked(e.target.value)}>
               {note.breakdowns.map((b) => (
@@ -156,8 +153,8 @@ function CompareTile({ note }: { note: Note }) {
             return (
               <tr key={p.category}>
                 <th scope="row">{p.category}</th>
-                <td className="compare__bar-cell" aria-hidden="true">
-                  <div className="compare__track">
+                <td className="compare__bar-cell">
+                  <div className="compare__track" aria-hidden="true">
                     <div className="compare__bar" style={{ width: width(p.now) }} />
                     <div className="compare__usual" style={{ left: width(p.typical) }} />
                   </div>

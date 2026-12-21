@@ -33,6 +33,29 @@ test("too little history is admitted", () => {
   assert.match(t.details.join(" "), /not enough earlier weeks/);
 });
 
+test("equal weeks read as the same", () => {
+  const t = buildNote({ ...base, typical: null, previous: base.value }, fee);
+  assert.equal(t.details[0], "That is the same as the week before.");
+});
+
+test("blank ratings are left out of the average", () => {
+  const t = buildNote({ ...base, blankMeasureRows: 2 }, { type: "average", column: "rating" });
+  assert.match(t.asides[0], /2 entries.*left out of the average/);
+  assert.doesNotMatch(t.asides[0], /total/);
+});
+
+test("headline highlights only the stated amounts", () => {
+  const t = buildNote({ ...base, value: 5, typical: 0, versusTypical: null }, fee);
+  assert.deepEqual(t.segments, [
+    { text: "15 to 21 Jun: fee paid came to ", highlight: false },
+    { text: "5", highlight: true },
+    { text: ", ", highlight: false },
+    { text: "5", highlight: true },
+    { text: " above a normal week.", highlight: false },
+  ]);
+  assert.equal(t.segments.map((part) => part.text).join(""), t.headline);
+});
+
 test("a driver that moved the other way is never named", () => {
   const t = buildNote({ ...base, drivers: [{ category: "Cleaning", change: 500 }] }, fee);
   assert.doesNotMatch(t.details.join(" "), /Cleaning/);
