@@ -10,6 +10,31 @@
 > columns mean, and writes a plain-English note about your latest week. Asking questions is next.
 > See [docs/PRODUCT_PLAN.md](docs/PRODUCT_PLAN.md) for the roadmap.
 
+## What it does today
+
+- Reads CSV and Excel exports, including title rows, total rows, Indian amounts (`₹1,20,456`, `500 Dr`) and day-first dates.
+- Proposes what each column means, keeps personal columns private, and lets you confirm or change it.
+- Writes a note on the latest full week or month against a normal one, and says what changed: more or fewer
+  entries, bigger or smaller amounts, and which store or product moved most.
+- Lets you step back through earlier weeks, compare every category with its usual level, and print or save the note as PDF.
+- Says what it left out: cancelled rows, rows dated after today, unreadable cells, unfinished weeks.
+- Includes a made-up bakery file to try it without your own data.
+
+## How it is checked
+
+Every week the app reports on seven open datasets (up to 541,909 rows) is recomputed independently with pandas.
+All 464 weeks match. Release build on a Windows laptop:
+
+| File | Rows | Import | Each screen after that |
+|---|---|---|---|
+| Coffee sales (CSV) | 3,636 | 0.3 s | 0.1 s or less, check 0.9 s |
+| Gym check-ins (CSV) | 300,000 | 1.3 s | 0.2 s or less |
+| Hotel bookings (CSV) | 119,390 | 3.3 s | 0.5 s or less |
+| Online retail (Excel) | 541,909 | 6.2 s | 0.3 s or less |
+
+To repeat it: `app/scripts/fetch-samples.ps1`, then
+`cargo run --release -p ledger-core --example bench -- <files>`.
+
 ## Why
 
 Most small businesses have a spreadsheet, not an analyst. Ledgerlight aims to:
