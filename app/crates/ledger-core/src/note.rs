@@ -130,9 +130,12 @@ impl Workspace {
         let (m, source) = self.analysis(name)?;
         let Some(date) = &m.date_column else { return Ok(None) };
         let weeks = self.periods(&source, date, &m.measure, "week")?;
-        let full = weeks.iter().filter(|p| !p.partial_start && !p.partial_end);
-        let with_rows = full.clone().filter(|p| p.rows > 0).count();
-        let (grain, periods) = if with_rows >= 5 && with_rows * 2 >= full.count() {
+        // Weekly only when most trading weeks sit next to another one, so monthly totals go monthly
+        // but one stray far-off date does not.
+        let full: Vec<_> = weeks.iter().filter(|p| !p.partial_start && !p.partial_end).collect();
+        let with_rows = full.iter().filter(|p| p.rows > 0).count();
+        let adjacent = full.windows(2).filter(|w| w[0].rows > 0 && w[1].rows > 0).count();
+        let (grain, periods) = if with_rows >= 5 && adjacent * 2 >= with_rows {
             ("week", weeks)
         } else {
             ("month", self.periods(&source, date, &m.measure, "month")?)

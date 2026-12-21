@@ -76,7 +76,7 @@ pub(crate) fn date_sql(c: &str, day_first: bool) -> String {
         "%m/%d/%y','%m/%d/%Y','%m-%d-%y','%m-%d-%Y"
     };
     format!(
-        r"CASE WHEN regexp_full_match({c}, '(?i)\d{{4}}-\d{{1,2}}-\d{{1,2}}([ T]([01]?\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?(\s*[ap]m)?(Z|[-+]([01]\d|2[0-3])(:?[0-5]\d)?)?)?')
+        r"CASE WHEN regexp_full_match({c}, '(?i)\d{{4}}-\d{{1,2}}-\d{{1,2}}([ T]([01]?\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?(\s*[ap]m)?(\s*(Z|[-+]([01]\d|2[0-3])(:?[0-5]\d)?))?)?')
         THEN try_cast(regexp_extract({c}, '^[0-9-]+') AS DATE)
         WHEN regexp_matches({c}, '^\d{{1,2}}[- /]') THEN
         try_strptime(regexp_replace({c}, '(?i)[ T]\d{{1,2}}:\d{{2}}(:\d{{2}}(\.\d+)?)?(\s*[ap]m)?$', ''),

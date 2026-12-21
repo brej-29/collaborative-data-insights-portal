@@ -61,7 +61,7 @@ fn dates_in_every_supported_format() {
     for text in [
         "2026-01-25", "2026-01-25 10:15:50.520", "2026-01-25T10:15:00", "25/1/2026", "25/01/26", "25-01-2026", "1/25/2026",
         "25-Jan-26", "25-Jan-2026", "25 January 2026", "25/01/2026 14:30", "1/25/2026 2:30 PM",
-        "2026-01-25T01:30:00+05:30", "2026-01-25 02:30:00 PM", "2026-01-25T23:58:59.123-04:00", "2026-01-25 2:30pm",
+        "2026-01-25T01:30:00+05:30", "2026-01-25 02:30:00 PM", "2026-01-25T23:58:59.123-04:00", "2026-01-25 2:30pm", "2026-01-25 14:30:00 +05:30", "2026-01-25 14:30:00 Z",
     ] {
         let (kind, v) = cells(&format!("when,x\n{text},a\n{text},b\n"));
         assert_eq!((kind.as_str(), v[0].as_deref()), ("DATE", Some("2026-01-25")), "{text}");
@@ -537,9 +537,9 @@ fn rows_dated_after_today_do_not_count_yet() {
 
 #[test]
 fn a_stray_later_date_does_not_make_an_empty_week_the_latest() {
-    let n = steady("2026-04-01,North,10\n").note("t").unwrap().unwrap();
+    let n = steady("2026-05-06,North,10\n").note("t").unwrap().unwrap();
     assert_eq!((n.period.as_str(), n.value, n.later), ("2026-02-09", 70.0, None));
-    assert_eq!(n.ignored_partial.as_deref(), Some("2026-03-30"), "the stray week is named");
+    assert_eq!(n.ignored_partial.as_deref(), Some("2026-05-04"), "the stray week is named");
 }
 
 #[test]
