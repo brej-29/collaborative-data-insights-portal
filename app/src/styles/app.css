@@ -854,6 +854,7 @@ button {
 }
 
 .choice input {
+  flex: none;
   accent-color: var(--acc);
   width: 18px;
   height: 18px;

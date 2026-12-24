@@ -54,22 +54,23 @@ impl Settings {
     }
 }
 
-// Keys live in the operating system's credential store, one per provider.
-fn entry(provider: &Provider) -> Result<keyring::Entry, String> {
-    let user = match provider {
-        Provider::Openrouter => "openrouter",
-        Provider::Custom => "custom",
+// Keys live in the operating system's credential store. An own key is filed under its service
+// address, so it can only ever be sent back to that address.
+fn entry(settings: &Settings) -> Result<keyring::Entry, String> {
+    let user = match settings.provider {
+        Provider::Openrouter => "openrouter".to_string(),
+        Provider::Custom => format!("custom {}", settings.base_url()),
         _ => return Err("This provider has no key.".into()),
     };
-    keyring::Entry::new("Ledgerlight", user).map_err(|e| e.to_string())
+    keyring::Entry::new("Ledgerlight", &user).map_err(|e| e.to_string())
 }
 
-pub fn key(provider: &Provider) -> Option<String> {
-    entry(provider).ok()?.get_password().ok()
+pub fn key(settings: &Settings) -> Option<String> {
+    entry(settings).ok()?.get_password().ok()
 }
 
-pub fn set_key(provider: &Provider, key: &str) -> Result<(), String> {
-    let entry = entry(provider)?;
+pub fn set_key(settings: &Settings, key: &str) -> Result<(), String> {
+    let entry = entry(settings)?;
     if key.is_empty() {
         match entry.delete_credential() {
             Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
@@ -82,19 +83,25 @@ pub fn set_key(provider: &Provider, key: &str) -> Result<(), String> {
 
 /// Keys only travel encrypted, except to this computer.
 fn check_address(url: &str, key: Option<&str>) -> Result<(), String> {
-    let local = ["http://localhost", "http://127.0.0.1", "http://[::1]"].iter().any(|p| url.starts_with(p));
-    if key.is_some() && !url.starts_with("https://") && !local {
+    let uri: ureq::http::Uri = url.parse().map_err(|_| "The service address is not valid.".to_string())?;
+    if key.is_some() && uri.scheme_str() != Some("https") && !is_local(&uri) {
         return Err("The service address must start with https:// so the key is not sent in the open.".into());
     }
     Ok(())
 }
 
-fn agent() -> ureq::Agent {
-    ureq::Agent::config_builder()
-        .timeout_global(Some(Duration::from_secs(120)))
-        .http_status_as_error(false)
-        .build()
-        .into()
+fn is_local(uri: &ureq::http::Uri) -> bool {
+    uri.scheme_str() == Some("http") && matches!(uri.host(), Some("localhost" | "127.0.0.1" | "[::1]"))
+}
+
+/// Traffic to this computer never goes through a proxy; other traffic follows the system's settings.
+fn agent(url: &str) -> ureq::Agent {
+    let local = url.parse().is_ok_and(|uri| is_local(&uri));
+    let mut config = ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(120))).http_status_as_error(false);
+    if local {
+        config = config.proxy(None);
+    }
+    config.build().into()
 }
 
 fn failure(status: u16, body: &str) -> String {
@@ -114,7 +121,7 @@ fn failure(status: u16, body: &str) -> String {
 pub fn chat(settings: &Settings, key: Option<&str>, system: &str, user: &str) -> Result<(String, f64), String> {
     let url = format!("{}/chat/completions", settings.base_url());
     check_address(&url, key)?;
-    let mut request = agent().post(&url);
+    let mut request = agent(&url).post(&url);
     if let Some(key) = key {
         request = request.header("Authorization", &format!("Bearer {key}"));
     }
@@ -145,7 +152,7 @@ pub fn models(settings: &Settings, key: Option<&str>) -> Result<Vec<String>, Str
         _ => (format!("{}/models", settings.base_url()), "data", "id"),
     };
     check_address(&url, key)?;
-    let mut request = agent().get(&url);
+    let mut request = agent(&url).get(&url);
     if let Some(key) = key {
         request = request.header("Authorization", &format!("Bearer {key}"));
     }
@@ -174,7 +181,7 @@ pub struct Usage {
 }
 
 pub fn openrouter_usage(key: &str) -> Result<Usage, String> {
-    let mut response = agent()
+    let mut response = agent(OPENROUTER)
         .get(&format!("{OPENROUTER}/key"))
         .header("Authorization", &format!("Bearer {key}"))
         .call()
@@ -275,7 +282,7 @@ pub fn openrouter_sign_in(limit: Option<f64>) -> Result<String, String> {
         std::thread::sleep(Duration::from_millis(150));
     };
 
-    let mut response = agent()
+    let mut response = agent(OPENROUTER)
         .post(&format!("{OPENROUTER}/auth/keys"))
         .send_json(json!({"code": code, "code_verifier": verifier, "code_challenge_method": "S256"}))
         .map_err(|e| format!("Could not reach OpenRouter: {e}"))?;
@@ -308,7 +315,7 @@ Rules:
 
 const WORDS: &str = "Answer the owner's question in one to three short, plain sentences, using only the figures given. \
 You may round figures, but do not work out any new numbers: the change and percentage are already given when there is a comparison. \
-Name the dates in words. No advice, no guesses about causes.";
+Name the dates in words. Describe each figure as what the measure says it is (an amount of money is never units or items, and gets no currency sign because the file does not say which currency). No advice, no guesses about causes.";
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -331,8 +338,13 @@ fn json_in(reply: &str) -> Option<Value> {
 
 fn figures(a: &Answer) -> Value {
     let round = |v: f64| (v * 100.).round() / 100.;
+    let kind = match a.measure_kind.as_str() {
+        "money" => "an amount of money (not a count of items)",
+        "count" => "a count of entries",
+        _ => "an average",
+    };
     let mut f = json!({
-        "measure": a.measure,
+        "measure": format!("{}: {kind}", a.measure),
         "from": a.request.from,
         "to": a.request.to,
         "filters": a.request.filters,
@@ -372,7 +384,11 @@ pub fn ask(
     let (reply, mut cost) = call(PLAN, &first)?;
     let plan = json_in(&reply).ok_or("The AI's reply was not a request I could read. Try asking another way.")?;
     if let Some(reason) = plan["refuse"].as_str() {
-        return Ok(Outcome { text: reason.to_string(), worded_by_ai: true, refused: true, answer: None, sent: vec![first], cost });
+        // The reason is the model's own text: keep it short and free of numbers and links, or say it plainly.
+        let shown = reason.trim();
+        let plain = shown.len() <= 200 && !shown.chars().any(|c| c.is_ascii_digit()) && !shown.contains("://") && !shown.contains("www.");
+        let text = if plain && !shown.is_empty() { shown.to_string() } else { "This file does not hold what that question needs.".into() };
+        return Ok(Outcome { text, worded_by_ai: plain, refused: true, answer: None, sent: vec![first], cost });
     }
     let request: Request = serde_json::from_value(plan).map_err(|_| "The AI's reply was not a request I could read. Try asking another way.")?;
     let answer = compute(&request)?;
@@ -380,8 +396,21 @@ pub fn ask(
     let (text, words_cost) = call(WORDS, &second).unwrap_or_default();
     cost += words_cost;
     let worded_by_ai = !text.is_empty() && answer.supports(&text);
-    let text = if worded_by_ai { text } else { answer.sentence() };
+    let text = if worded_by_ai { without_currency(&text) } else { answer.sentence() };
     Ok(Outcome { text, worded_by_ai, refused: false, answer: Some(answer), sent: vec![first, second], cost })
+}
+
+/// Files rarely say which currency they hold, so a sign the model added is dropped.
+fn without_currency(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        if matches!(c, '$' | '€' | '£' | '₹') && chars.peek().is_some_and(|n| n.is_ascii_digit()) {
+            continue;
+        }
+        out.push(c);
+    }
+    out
 }
 
 #[cfg(test)]
@@ -431,6 +460,11 @@ mod tests {
     }
 
     #[test]
+    fn invented_currency_signs_are_dropped() {
+        assert_eq!(without_currency("We sold $8,645 worth, or ₹1,200; $ alone stays."), "We sold 8,645 worth, or 1,200; $ alone stays.");
+    }
+
+    #[test]
     fn a_made_up_number_is_replaced_by_the_plain_sentence() {
         let out = ask(&context(), "How did last week go?", model(&[REQUEST, "Sales were 7.1k, a record."]), answer).unwrap();
         assert!(!out.worded_by_ai);
@@ -442,6 +476,15 @@ mod tests {
         let out = ask(&context(), "Who are my best customers?", model(&[r#"{"refuse":"There are no customer names in this file."}"#]), |_| unreachable!()).unwrap();
         assert!(out.refused && out.answer.is_none());
         assert!(ask(&context(), "Hmm", model(&["I think sales were fine"]), |_| unreachable!()).is_err());
+        let out = ask(&context(), "Who?", model(&[r#"{"refuse":"Call 0800 123 or see http://x.example"}"#]), |_| unreachable!()).unwrap();
+        assert_eq!(out.text, "This file does not hold what that question needs.");
+    }
+
+    #[test]
+    #[ignore = "needs Ollama running"]
+    fn ollama_lists_its_models() {
+        let names = models(&Settings { provider: Provider::Ollama, ..Default::default() }, None).unwrap();
+        assert!(!names.is_empty());
     }
 
     #[test]
@@ -450,6 +493,10 @@ mod tests {
         assert!(check_address("http://localhost:11434/v1/models", Some("k")).is_ok());
         assert!(check_address("https://example.com/v1/models", Some("k")).is_ok());
         assert!(check_address("http://example.com/v1/models", None).is_ok());
+        assert!(check_address("http://[::1]:11434/v1/models", Some("k")).is_ok());
+        for sneaky in ["http://localhost.evil.com/v1", "http://127.0.0.1.evil.com/v1", "http://localhost@evil.com/v1"] {
+            assert!(check_address(sneaky, Some("k")).is_err(), "{sneaky}");
+        }
     }
 
     #[test]

@@ -156,7 +156,7 @@ struct AiStatus {
 }
 
 fn ai_status(settings: ai::Settings) -> AiStatus {
-    let has_key = ai::key(&settings.provider).is_some();
+    let has_key = ai::key(&settings).is_some();
     AiStatus { settings, has_key }
 }
 
@@ -175,13 +175,8 @@ async fn ai_settings(state: tauri::State<'_, AppState>) -> Result<AiStatus, Stri
 async fn save_ai_settings(state: tauri::State<'_, AppState>, settings: ai::Settings, key: Option<String>) -> Result<AiStatus, String> {
     let path = state.ai_settings.clone();
     blocking(move || {
-        let saved = ai::Settings::load(&path);
-        let moved = settings.provider == ai::Provider::Custom && saved.base_url != settings.base_url;
-        match key {
-            Some(key) => ai::set_key(&settings.provider, key.trim())?,
-            // A key saved for one address is not sent to a different one.
-            None if moved => ai::set_key(&settings.provider, "")?,
-            None => {}
+        if let Some(key) = key {
+            ai::set_key(&settings, key.trim())?;
         }
         settings.save(&path)?;
         Ok(ai_status(settings))
@@ -190,14 +185,10 @@ async fn save_ai_settings(state: tauri::State<'_, AppState>, settings: ai::Setti
 }
 
 #[tauri::command]
-async fn ai_models(state: tauri::State<'_, AppState>, settings: ai::Settings, key: Option<String>) -> Result<Vec<String>, String> {
-    let path = state.ai_settings.clone();
+async fn ai_models(settings: ai::Settings, key: Option<String>) -> Result<Vec<String>, String> {
     blocking(move || {
-        // A saved key only goes to the address it was saved with.
-        let saved = ai::Settings::load(&path);
-        let same_place = settings.provider != ai::Provider::Custom
-            || (saved.provider == ai::Provider::Custom && saved.base_url == settings.base_url);
-        let key = key.filter(|k| !k.is_empty()).or_else(|| if same_place { ai::key(&settings.provider) } else { None });
+        // A saved key is filed under its own address, so it can only go back there.
+        let key = key.filter(|k| !k.is_empty()).or_else(|| ai::key(&settings));
         ai::models(&settings, key.as_deref())
     })
     .await
@@ -209,9 +200,9 @@ async fn openrouter_sign_in(state: tauri::State<'_, AppState>, limit: Option<f64
     let path = state.ai_settings.clone();
     blocking(move || {
         let key = ai::openrouter_sign_in(limit)?;
-        ai::set_key(&ai::Provider::Openrouter, &key)?;
         let mut settings = ai::Settings::load(&path);
         settings.provider = ai::Provider::Openrouter;
+        ai::set_key(&settings, &key)?;
         settings.save(&path)?;
         Ok(ai_status(settings))
     })
@@ -220,7 +211,8 @@ async fn openrouter_sign_in(state: tauri::State<'_, AppState>, limit: Option<f64
 
 #[tauri::command]
 async fn openrouter_usage() -> Result<ai::Usage, String> {
-    blocking(|| ai::openrouter_usage(&ai::key(&ai::Provider::Openrouter).ok_or("Not signed in to OpenRouter.")?)).await
+    let openrouter = ai::Settings { provider: ai::Provider::Openrouter, ..Default::default() };
+    blocking(move || ai::openrouter_usage(&ai::key(&openrouter).ok_or("Not signed in to OpenRouter.")?)).await
 }
 
 /// A plain-English question. The engine computes the answer; the model only reads and words it.
@@ -236,7 +228,7 @@ async fn ask_question(state: tauri::State<'_, AppState>, name: String, question:
     };
     let workspace = Arc::clone(&state.workspace);
     blocking(move || {
-        let key = ai::key(&settings.provider);
+        let key = ai::key(&settings);
         ai::ask(
             &context,
             &question,

@@ -81,6 +81,14 @@ impl Workspace {
     pub fn ask_context(&self, name: &str) -> Result<Context> {
         let (m, source) = self.analysis(name)?;
         let date = m.date_column.as_deref().ok_or_else(|| Error::Invalid("Choose a date column first.".into()))?;
+        let measured: Vec<&String> = match &m.measure {
+            MeasureChoice::Sum { column } | MeasureChoice::Average { column } => vec![column],
+            MeasureChoice::Product { price, quantity } => vec![price, quantity],
+            MeasureChoice::Count => vec![],
+        };
+        if m.personal.iter().any(|p| p == date || measured.contains(&p)) {
+            return Err(Error::Invalid("The date or amount column is marked private, so questions about it are not sent anywhere.".into()));
+        }
         let d = quote_ident(date);
         let (first_date, last_date) = self.conn().query_row(
             &format!("SELECT min({d})::DATE::VARCHAR, max({d})::DATE::VARCHAR FROM {source}"),
@@ -133,7 +141,7 @@ impl Workspace {
             |r| Ok((r.get::<_, Option<String>>(0)?, r.get::<_, Option<String>>(1)?)),
         )?;
         let (Some(from), Some(to)) = (from, to) else {
-            return Err(Error::Invalid("The question needs dates I can read.".into()));
+            return Err(Error::Invalid("I could not tell which dates that question is about, or this file does not hold what it needs. Try naming a week, a month or two dates.".into()));
         };
         if from > to {
             return Err(Error::Invalid("The start date is after the end date.".into()));

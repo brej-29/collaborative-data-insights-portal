@@ -18,6 +18,12 @@
   entries, bigger or smaller amounts, and which store or product moved most.
 - Lets you step back through earlier weeks, compare every category with its usual level, and print or save the note as PDF.
 - Says what it left out: cancelled rows, rows dated after today, unreadable cells, unfinished weeks.
+- Adds a later export of the same shape to a dataset ("Add more rows"), refusing the same file twice and naming dates that overlap.
+- Saves every week's or month's numbers as a CSV for Excel.
+- Answers questions in plain English if you turn AI on: Ollama on your computer, an OpenRouter account with a spend
+  limit you set, or your own key. The engine works out every number; the AI only turns the question into a request and
+  words the answer, and any sentence holding a number that is not in the answer is replaced. Rows and private columns
+  are never sent, and "How I got this" shows exactly what was.
 - Includes a made-up bakery file to try it without your own data.
 
 ## How it is checked
@@ -31,6 +37,10 @@ All 464 weeks match. Release build on a Windows laptop:
 | Gym check-ins (CSV) | 300,000 | 1.3 s | 0.2 s or less |
 | Hotel bookings (CSV) | 119,390 | 3.3 s | 0.5 s or less |
 | Online retail (Excel) | 541,909 | 6.2 s | 0.3 s or less |
+
+Questions are scored with `cargo run --release -p ledgerlight --example ai_eval` against 16 questions on the example
+bakery file, with answers worked out in pandas (`app/src-tauri/eval/bakery.json`). qwen2.5:7b on Ollama: 15 of 16 right,
+about 8 s each on a laptop. Its one miss read "the week of 29 June" as a single day. No other model has been scored yet.
 
 To repeat it: `app/scripts/fetch-samples.ps1`, then
 `cargo run --release -p ledger-core --example bench -- <files>`.
@@ -52,7 +62,7 @@ Most small businesses have a spreadsheet, not an analyst. Ledgerlight aims to:
 | Desktop shell | [Tauri 2](https://tauri.app) (Rust), small native installer, system WebView |
 | Data engine | [DuckDB](https://duckdb.org) embedded in `crates/ledger-core` |
 | UI | React 19, TypeScript, Vite, [Motion](https://motion.dev), custom SVG charts |
-| AI (coming, optional) | Your own key, OpenRouter credits with a limit, or Ollama on your computer |
+| AI (optional) | Ollama on your computer, OpenRouter (sign-in with a spend limit), or any OpenAI-compatible key; keys in the OS credential store |
 
 Plan and decisions: [docs/PRODUCT_PLAN.md](docs/PRODUCT_PLAN.md). Earlier research: [docs/RESEARCH.md](docs/RESEARCH.md).
 Design mockups: [docs/design/](docs/design/).
