@@ -81,11 +81,11 @@ pub fn set_key(settings: &Settings, key: &str) -> Result<(), String> {
     }
 }
 
-/// Keys only travel encrypted, except to this computer.
-fn check_address(url: &str, key: Option<&str>) -> Result<(), String> {
+/// Questions and keys only travel encrypted, except to this computer.
+fn check_address(url: &str) -> Result<(), String> {
     let uri: ureq::http::Uri = url.parse().map_err(|_| "The service address is not valid.".to_string())?;
-    if key.is_some() && uri.scheme_str() != Some("https") && !is_local(&uri) {
-        return Err("The service address must start with https:// so the key is not sent in the open.".into());
+    if uri.scheme_str() != Some("https") && !is_local(&uri) {
+        return Err("The service address must start with https:// so questions and keys are not sent in the open.".into());
     }
     Ok(())
 }
@@ -120,7 +120,7 @@ fn failure(status: u16, body: &str) -> String {
 /// One chat call. Returns the reply and its cost in US dollars when the service reports it.
 pub fn chat(settings: &Settings, key: Option<&str>, system: &str, user: &str) -> Result<(String, f64), String> {
     let url = format!("{}/chat/completions", settings.base_url());
-    check_address(&url, key)?;
+    check_address(&url)?;
     let mut request = agent(&url).post(&url);
     if let Some(key) = key {
         request = request.header("Authorization", &format!("Bearer {key}"));
@@ -151,7 +151,7 @@ pub fn models(settings: &Settings, key: Option<&str>) -> Result<Vec<String>, Str
         Provider::Off => return Ok(Vec::new()),
         _ => (format!("{}/models", settings.base_url()), "data", "id"),
     };
-    check_address(&url, key)?;
+    check_address(&url)?;
     let mut request = agent(&url).get(&url);
     if let Some(key) = key {
         request = request.header("Authorization", &format!("Bearer {key}"));
@@ -488,14 +488,13 @@ mod tests {
     }
 
     #[test]
-    fn keys_are_not_sent_in_the_open() {
-        assert!(check_address("http://example.com/v1/models", Some("k")).is_err());
-        assert!(check_address("http://localhost:11434/v1/models", Some("k")).is_ok());
-        assert!(check_address("https://example.com/v1/models", Some("k")).is_ok());
-        assert!(check_address("http://example.com/v1/models", None).is_ok());
-        assert!(check_address("http://[::1]:11434/v1/models", Some("k")).is_ok());
+    fn nothing_is_sent_in_the_open() {
+        assert!(check_address("http://localhost:11434/v1/models").is_ok());
+        assert!(check_address("https://example.com/v1/models").is_ok());
+        assert!(check_address("http://example.com/v1/models").is_err(), "questions are private too");
+        assert!(check_address("http://[::1]:11434/v1/models").is_ok());
         for sneaky in ["http://localhost.evil.com/v1", "http://127.0.0.1.evil.com/v1", "http://localhost@evil.com/v1"] {
-            assert!(check_address(sneaky, Some("k")).is_err(), "{sneaky}");
+            assert!(check_address(sneaky).is_err(), "{sneaky}");
         }
     }
 
