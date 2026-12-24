@@ -1,7 +1,7 @@
 // A stand-in backend for working on the UI in a browser. It serves a small made-up
 // bakery dataset so every screen can be seen without the desktop shell.
 import type { Api } from "./api";
-import type { DatasetInfo, Insights, Preview, Profile } from "./types";
+import type { AiStatus, Check, DatasetInfo, Insights, Meaning, Note, Preview, Profile } from "./types";
 
 const stores = ["Riverside", "Harbor", "Old Town", "Online"];
 const products = ["Sourdough", "Croissant", "Baguette", "Cinnamon bun", "Rye loaf"];
@@ -26,9 +26,74 @@ const bakery: DatasetInfo = {
 };
 
 let datasets: DatasetInfo[] = [];
+let confirmed = false;
+let meaning: Meaning = {
+  dateColumn: "day",
+  dayFirst: true,
+  measure: { type: "product", price: "price", quantity: "qty" },
+  categories: ["store", "product"],
+  personal: ["customer_name"],
+  statusColumn: "status",
+  excludedValues: ["Refunded"],
+  removeDuplicates: false,
+};
+const rowCount = () => datasets[0]?.rows ?? bakery.rows;
+const checkOf = (m: Meaning): Check => ({
+  meaning: m,
+  confirmed,
+  reused: false,
+  dateOptions: ["day"],
+  amountOptions: ["qty", "price"],
+  categoryOptions: ["store", "product"],
+  statusValues: m.statusColumn === "status" ? [{ value: "Paid", rows: 8371 }, { value: "Refunded", rows: 41 }] : [],
+  dateAmbiguous: true,
+  duplicateRows: 6,
+  futureRows: 0,
+  rowsTotal: rowCount(),
+  rowsUsed: rowCount() - (m.excludedValues.includes("Refunded") ? 41 : 0) - (m.excludedValues.includes("Paid") ? 8371 : 0) - (m.removeDuplicates ? 6 : 0),
+  report: {
+    headerRow: 4,
+    titleRows: 3,
+    totalRows: 1,
+    unreadable: [{ column: "price", cells: 2, examples: ["ERROR"] }],
+    sheet: null,
+    otherSheets: [],
+  },
+});
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+let ai: AiStatus = { settings: { provider: "off", baseUrl: "", model: "" }, hasKey: false };
+
 export const mockApi: Api = {
+  async aiSettings() {
+    return ai;
+  },
+  async saveAiSettings(settings, key) {
+    ai = { settings, hasKey: key === undefined ? ai.hasKey : key !== "" };
+    return ai;
+  },
+  async aiModels(settings) {
+    if (settings.provider === "ollama") return ["llama3.2:3b", "qwen2.5:7b"];
+    return [];
+  },
+  async openrouterSignIn() {
+    throw new Error("Open Ledgerlight on the desktop to sign in.");
+  },
+  async openrouterUsage() {
+    return { limit: null, remaining: null, usedThisMonth: null };
+  },
+  async ask() {
+    throw new Error("Open Ledgerlight on the desktop to ask questions.");
+  },
+  async appendFile(name) {
+    const target = datasets.find((d) => d.name === name);
+    if (!target || target.rows !== bakery.rows) throw new Error("This sample has already been added.");
+    datasets = [{ ...target, rows: target.rows + rows.length }];
+    return { rowsAdded: rows.length, unreadableCells: 0, overlapDates: ["2026-01-03"] };
+  },
+  async saveNoteCsv() {
+    throw new Error("Open Ledgerlight on the desktop to save a CSV.");
+  },
   async listDatasets() {
     await wait(120);
     return datasets;
@@ -36,6 +101,7 @@ export const mockApi: Api = {
   async importFiles(paths) {
     await wait(700);
     datasets = [bakery];
+    confirmed = false;
     return paths.map(() => ({ Ok: bakery }));
   },
   async preview(): Promise<Preview> {
@@ -49,13 +115,13 @@ export const mockApi: Api = {
         { name: "price", dataType: "DOUBLE" },
       ],
       rows,
-      totalRows: bakery.rows,
+      totalRows: rowCount(),
     };
   },
   async profile(): Promise<Profile> {
     await wait(200);
     return {
-      rows: bakery.rows,
+      rows: rowCount(),
       duplicateRows: 6,
       columns: [
         { name: "day", dataType: "DATE", min: "2026-01-02", max: "2026-06-29", approxUnique: 171, nullPercent: 0 },
@@ -111,8 +177,88 @@ export const mockApi: Api = {
       topCategory: { column: "store", category: "Riverside", value: 103500, share: 0.346 },
     };
   },
-  async pickFiles() {
-    return ["Bakery sales 2026.csv"];
+  async check() {
+    await wait(100);
+    return checkOf(meaning);
+  },
+  async tryMeaning(_name, m) {
+    await wait(60);
+    return checkOf(m);
+  },
+  async confirmMeaning(_name, m) {
+    await wait(200);
+    confirmed = true;
+    meaning = m;
+    return checkOf(m);
+  },
+  async importExample() {
+    await wait(400);
+    datasets = [bakery];
+    confirmed = false;
+    return bakery;
+  },
+  async setTitleBar() {},
+  async note(_name, period): Promise<Note> {
+    await wait(150);
+    const breakdowns = [
+      {
+        column: "store",
+        more: 0,
+        parts: [
+          { category: "Riverside", now: 3490, typical: 4800 },
+          { category: "Harbor", now: 3180, typical: 3600 },
+          { category: "Old Town", now: 2830, typical: 2650 },
+          { category: "Online", now: 1900, typical: 1900 },
+        ],
+      },
+      {
+        column: "product",
+        more: 1,
+        parts: [
+          { category: "Sourdough", now: 5100, typical: 6050 },
+          { category: "Croissant", now: 6300, typical: 6900 },
+        ],
+      },
+    ];
+    if (period === "2026-06-08") {
+      return {
+        grain: "week", period, periodEnd: "2026-06-14", value: 13100, previous: 12800, typical: 12900, typicalPeriods: 8,
+        versusTypical: 0.0155, unusual: false, volume: null, average: null, drivers: [], driverColumn: "store", closedBefore: [],
+        ignoredPartial: null, blankMeasureRows: 0, rowsUsed: 70, earlier: null, later: "2026-06-15", breakdowns,
+      };
+    }
+    return {
+      earlier: "2026-06-08",
+      later: null,
+      breakdowns,
+      grain: "week",
+      period: "2026-06-15",
+      periodEnd: "2026-06-21",
+      value: 11400,
+      previous: 13100,
+      typical: 12950,
+      typicalPeriods: 8,
+      versusTypical: -0.1197,
+      unusual: true,
+      volume: { now: 58, typical: 70, contribution: -2220 },
+      average: { now: 196.6, typical: 185, contribution: 670 },
+      drivers: [
+        { category: "Riverside", change: -1310 },
+        { category: "Harbor", change: -420 },
+        { category: "Old Town", change: 180 },
+      ],
+      driverColumn: "store",
+      closedBefore: ["2026-05-04"],
+      ignoredPartial: "2026-06-22",
+      blankMeasureRows: 2,
+      rowsUsed: 58,
+    };
+  },
+  async removeDataset() {
+    datasets = [];
+  },
+  async pickFiles(multiple = true) {
+    return [multiple ? "Bakery sales 2026.csv" : "More bakery sales.csv"];
   },
   async onFileDrop({ over, drop }) {
     const onOver = (e: DragEvent) => {

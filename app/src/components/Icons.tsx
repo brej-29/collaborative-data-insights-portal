@@ -14,13 +14,6 @@ export const AskIcon = ({ size = 20 }: P) => (
   </svg>
 );
 
-export const BoardsIcon = ({ size = 20 }: P) => (
-  <svg width={size} height={size} viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
-    <rect x="3" y="3" width="6" height="6" rx="1.5" />
-    <rect x="11" y="3" width="6" height="6" rx="1.5" />
-    <rect x="3" y="11" width="14" height="6" rx="1.5" />
-  </svg>
-);
 
 export const DataIcon = ({ size = 20 }: P) => (
   <svg width={size} height={size} viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">

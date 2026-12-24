@@ -1,22 +1,17 @@
-import { motion, type Variants } from "motion/react";
-import { Fragment, useEffect, useState } from "react";
+import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 import { formatCompact, formatWhole, friendlyType } from "../lib/format";
 import { healthIssues } from "../lib/health";
+import { reportLines } from "../lib/note";
 import { amount, buildStory, percent, periodName, signedAmount, type Story } from "../lib/story";
-import type { DatasetInfo, Insights, Move, Preview, Profile } from "../lib/types";
+import type { Check, DatasetInfo, Insights, Move, Note, Preview, Profile } from "../lib/types";
+import { AskTile } from "./AskTile";
+import { CheckPanel } from "./CheckPanel";
 import { CountUp } from "./CountUp";
+import { Highlighted, NoteTiles } from "./NoteTiles";
+import { tiles } from "./tiles";
 import { TrendChart } from "./TrendChart";
-
-const tiles: Variants = {
-  hidden: { opacity: 0, y: 16, scale: 0.985 },
-  shown: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { type: "spring", stiffness: 170, damping: 20, delay: 0.08 * i },
-  }),
-};
 
 const isNumeric = (t: string) => /INT|DOUBLE|FLOAT|DECIMAL|REAL/i.test(t);
 
@@ -24,35 +19,97 @@ interface Loaded {
   preview: Preview;
   profile: Profile;
   insights: Insights | null;
+  note: Note | null;
+  check: Check;
 }
 
-export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
+export function DatasetView({ dataset, onRowsAdded, onSettings }: { dataset: DatasetInfo; onRowsAdded: (name: string, rows: number) => void; onSettings: () => void }) {
   const [data, setData] = useState<Loaded | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [version, setVersion] = useState(0);
+
+  const [adding, setAdding] = useState(false);
+  const [report, setReport] = useState("");
+
+  async function addRows() {
+    setAdding(true);
+    try {
+      const [path] = await api.pickFiles(false);
+      if (!path) return;
+      const { rowsAdded, unreadableCells, overlapDates } = await api.appendFile(dataset.name, path);
+      const days = overlapDates.length;
+      const overlap = days
+        ? ` ${formatWhole(days)} ${days === 1 ? "date was" : "dates were"} already here (${overlapDates[0]}${days > 1 ? ` to ${overlapDates[days - 1]}` : ""}). If this file repeats those sales, choose “Count exact copies only once”.`
+        : "";
+      const blanks = unreadableCells ? ` ${formatWhole(unreadableCells)} cells could not be read and were left blank.` : "";
+      setReport(`Added ${formatWhole(rowsAdded)} rows.${blanks}${overlap}`);
+      onRowsAdded(dataset.name, rowsAdded);
+      setVersion((v) => v + 1);
+    } catch (e) {
+      setReport(String(e));
+    } finally {
+      setAdding(false);
+    }
+  }
 
   useEffect(() => {
     let live = true;
     setData(null);
     setError(null);
-    Promise.all([api.preview(dataset.name, 100), api.profile(dataset.name), api.insights(dataset.name)])
-      .then(([preview, profile, insights]) => live && setData({ preview, profile, insights }))
+    setEditing(false);
+    Promise.all([
+      api.preview(dataset.name, 100),
+      api.profile(dataset.name),
+      api.insights(dataset.name),
+      api.note(dataset.name),
+      api.check(dataset.name),
+    ])
+      .then(([preview, profile, insights, note, check]) => live && setData({ preview, profile, insights, note, check }))
       .catch((e) => live && setError(String(e)));
     return () => {
       live = false;
     };
-  }, [dataset.name]);
+  }, [dataset.name, version]);
 
   if (error) return <p role="alert">Could not read this dataset: {error}</p>;
   if (!data) return <p className="muted">Reading {dataset.label}…</p>;
 
-  const { preview, profile, insights } = data;
+  const { preview, profile, insights, note, check } = data;
+  if (editing || !(check.confirmed || check.reused)) {
+    return (
+      <CheckPanel
+        dataset={dataset}
+        initial={check}
+        onDone={() => setVersion((v) => v + 1)}
+        onCancel={editing ? () => setEditing(false) : undefined}
+      />
+    );
+  }
   const story = insights ? buildStory(insights) : null;
-  let n = 0;
+  let n = note ? 2 : 0;
 
   return (
     <div className="grid" key={dataset.name}>
+      <div className="meaning-bar no-print">
+        <div className="muted">
+          {check.reused && <div>I used the same choices as your last file with these columns.</div>}
+          <div>Using {formatWhole(check.rowsUsed)} of {formatWhole(check.rowsTotal)} rows.</div>
+          {report && <div role="status">{report}</div>}
+          {reportLines(check).map((line) => <div key={line}>{line}</div>)}
+        </div>
+        <button className="chip chip--outline chip--button" onClick={addRows} disabled={adding}>
+          {adding ? "Reading…" : "Add more rows"}
+        </button>
+        <button className="chip chip--outline chip--button" onClick={() => setEditing(true)}>
+          Change what this means
+        </button>
+      </div>
+      {note && <NoteTiles dataset={dataset.name} latest={note} check={check} />}
+      {check.meaning.dateColumn && <AskTile dataset={dataset.name} order={n++} onSettings={onSettings} />}
       {insights && story ? (
         <>
+          {note && <h2 className="section-title">The longer view</h2>}
           <StoryTile insights={insights} story={story} order={n++} />
           <MoveTile insights={insights} focus={story.focus} order={n++} />
           {story.focus && story.focus.breakdown.length > 1 && (
@@ -64,17 +121,17 @@ export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
             insights={insights}
             order={n++}
           />
-          <h2 className="section-title">About this file</h2>
+          <h2 className="section-title no-print">About this file</h2>
         </>
       ) : (
         <motion.section className="tile tile--full" variants={tiles} initial="hidden" animate="shown" custom={n++}>
           <span className="mono-label">What the data says</span>
-          <h2>No dates in this file, so there is no trend to show yet.</h2>
-          <span className="muted">When a file has a date column, Ledgerlight draws how things changed over time here.</span>
+          <h2>{check.meaning.dateColumn ? "There is not enough history to show a trend yet." : "No date column is chosen, so there is no trend to show."}</h2>
+          <span className="muted">Ledgerlight needs a date on each row, and a few weeks or months of them.</span>
         </motion.section>
       )}
 
-      <motion.section className="tile tile--hero" variants={tiles} initial="hidden" animate="shown" custom={n++} style={{ minHeight: 200 }}>
+      <motion.section className="tile tile--hero no-print" variants={tiles} initial="hidden" animate="shown" custom={n++} style={{ minHeight: 200 }}>
         <div className="hero-orb" />
         <span className="mono-label">Rows in this file</span>
         <div style={{ display: "flex", flexDirection: "column", gap: 6, position: "relative" }}>
@@ -89,7 +146,7 @@ export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
 
       <HealthTile profile={profile} order={n++} />
 
-      <motion.section className="tile tile--full" variants={tiles} initial="hidden" animate="shown" custom={n++}>
+      <motion.section className="tile tile--full no-print" variants={tiles} initial="hidden" animate="shown" custom={n++}>
         <span className="mono-label">What is in each column</span>
         <div className="columns">
           {profile.columns.map((col, i) => {
@@ -126,24 +183,13 @@ export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
   );
 }
 
-function Highlighted({ text, marks }: { text: string; marks: string[] }) {
-  if (!marks.length) return <>{text}</>;
-  const escaped = marks.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const parts = text.split(new RegExp(`(${escaped.join("|")})`));
-  return (
-    <>
-      {parts.map((p, i) => (marks.includes(p) ? <mark key={i}>{p}</mark> : <Fragment key={i}>{p}</Fragment>))}
-    </>
-  );
-}
-
 function StoryTile({ insights, story, order }: { insights: Insights; story: Story; order: number }) {
   return (
     <>
       <motion.section className="tile story-text" variants={tiles} initial="hidden" animate="shown" custom={order}>
         <span className="mono-label">What the data says</span>
         <h2 className="story__headline">
-          <Highlighted text={story.headline.text} marks={story.headline.highlights} />
+          <Highlighted segments={story.headline.segments} />
         </h2>
         <p className="story__detail">{story.detail}</p>
         <span className="story__meta">
@@ -263,7 +309,7 @@ function NotesTile({ story, wide, insights, order }: { story: Story; wide: boole
 function HealthTile({ profile, order }: { profile: Profile; order: number }) {
   const issues = healthIssues(profile);
   return (
-    <motion.section className="tile tile--wide" variants={tiles} initial="hidden" animate="shown" custom={order}>
+    <motion.section className="tile tile--wide no-print" variants={tiles} initial="hidden" animate="shown" custom={order}>
       <span className="mono-label">Data health</span>
       <h2>
         {issues.length === 0
@@ -281,7 +327,7 @@ function HealthTile({ profile, order }: { profile: Profile; order: number }) {
         </ul>
       )}
       <span className="muted" style={{ fontSize: 12, marginTop: "auto" }}>
-        One-click fixes arrive in the next update.
+        These describe the whole file, before your choices about what to leave out.
       </span>
     </motion.section>
   );
@@ -289,7 +335,7 @@ function HealthTile({ profile, order }: { profile: Profile; order: number }) {
 
 function PreviewTile({ preview, label, order }: { preview: Preview; label: string; order: number }) {
   return (
-    <motion.section className="tile tile--full" variants={tiles} initial="hidden" animate="shown" custom={order}>
+    <motion.section className="tile tile--full no-print" variants={tiles} initial="hidden" animate="shown" custom={order}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
         <span className="mono-label">First rows</span>
         <span className="muted" style={{ fontSize: 12 }}>

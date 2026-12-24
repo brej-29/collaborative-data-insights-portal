@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 
-export function EmptyState({ busy, onPick }: { busy: boolean; onPick: () => void }) {
+export function EmptyState({ busy, onPick, onExample }: { busy: boolean; onPick: () => void; onExample: () => void }) {
   return (
     <div className="empty">
       <motion.section
@@ -10,14 +10,17 @@ export function EmptyState({ busy, onPick }: { busy: boolean; onPick: () => void
         transition={{ type: "spring", stiffness: 180, damping: 22 }}
       >
         <SparkLine />
-        <span className="mono-label">Step 1 of 3 · bring your data</span>
+        <span className="mono-label">Bring your data</span>
         <h1>Drop in a spreadsheet. Get answers you can read.</h1>
         <p>
-          CSV files work today. Everything stays on this computer: the file is copied into a private
-          workspace and never uploaded.
+          Excel and CSV files work, including exports with titles and totals. Everything stays on this computer:
+          the file is copied into a private workspace and never uploaded.
         </p>
         <button className="btn" onClick={onPick} disabled={busy}>
           {busy ? "Reading your file…" : "Choose a file"}
+        </button>
+        <button className="link-btn" onClick={onExample} disabled={busy}>
+          Try it with an example bakery
         </button>
         <span className="muted" style={{ fontSize: 12 }}>
           or drag it anywhere onto this window

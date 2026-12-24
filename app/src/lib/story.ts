@@ -4,7 +4,11 @@ import type { Insights, Measure, Move } from "./types";
 
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 
+const whole = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
+
+/** 12.3k, 905, 2.5: no more digits than an owner would say out loud. */
 export function amount(value: number, _measure?: Measure): string {
+  if (Math.abs(value) >= 100 && Math.abs(value) < 1000) return whole.format(value);
   return compact.format(value).replace("K", "k");
 }
 
@@ -53,8 +57,15 @@ export function axisLabel(iso: string, grain: Insights["grain"]): string {
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+export function makeHeadline(...parts: (string | { mark: string })[]) {
+  const segments = parts.map((part) =>
+    typeof part === "string" ? { text: part, highlight: false } : { text: part.mark, highlight: true },
+  );
+  return { text: segments.map((s) => s.text).join(""), segments };
+}
+
 export interface Story {
-  headline: { text: string; highlights: string[] };
+  headline: ReturnType<typeof makeHeadline>;
   detail: string;
   notes: { id: string; text: string }[];
   focus: Move | null;
@@ -80,12 +91,10 @@ export function buildStory(ins: Insights): Story | null {
     const pct = percent(drop.percent);
     const val = amount(drop.value, measure);
     if (drop.driver) {
-      headline = {
-        text: `${cap(name(drop.period))} fell ${pct} to ${val}. ${shareWords(drop.driver.share)} of the drop came from ${drop.driver.category}.`,
-        highlights: [pct, drop.driver.category],
-      };
+      headline = makeHeadline(`${cap(name(drop.period))} fell `, { mark: pct },
+        ` to ${val}. ${shareWords(drop.driver.share)} of the drop came from `, { mark: drop.driver.category }, ".");
     } else {
-      headline = { text: `${cap(name(drop.period))} fell ${pct} to ${val}, the biggest drop in this data.`, highlights: [pct] };
+      headline = makeHeadline(`${cap(name(drop.period))} fell `, { mark: pct }, ` to ${val}, the biggest drop in this data.`);
     }
     const after = series.length - 1 - drop.index - (ins.partialLast ? 1 : 0);
     if (after >= 1 && ins.risingStreak >= after) {
@@ -97,10 +106,8 @@ export function buildStory(ins: Insights): Story | null {
     }
   } else {
     const pct = percent(ins.overallPercent ?? 0);
-    headline = {
-      text: `${cap(m)} ${grew ? "grew" : "fell"} ${pct} between ${name(ins.first.period)} and ${name(ins.last.period)}.`,
-      highlights: [pct],
-    };
+    headline = makeHeadline(`${cap(m)} ${grew ? "grew" : "fell"} `, { mark: pct },
+      ` between ${name(ins.first.period)} and ${name(ins.last.period)}.`);
     detail =
       ins.risingStreak >= 2
         ? `${cap(m)} ${have} gone up ${ins.risingStreak} ${grain}s in a row.`

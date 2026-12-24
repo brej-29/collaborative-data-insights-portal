@@ -42,9 +42,9 @@ export function TrendChart({ insights, focus, label }: { insights: Insights; foc
     const values = series.map((p) => p.value);
     const min = Math.min(...values);
     const max = Math.max(...values);
-    const span = max - min || Math.abs(max) || 1;
-    const lo = min - span * 0.35;
-    const hi = max + span * 0.12;
+    // A filled area must start at zero, or small changes look like crashes.
+    const lo = Math.min(0, min);
+    const hi = Math.max(0, max) + (Math.max(0, max) - lo || 1) * 0.12;
     const innerW = width - PAD.left - PAD.right;
     const innerH = HEIGHT - PAD.top - PAD.bottom;
     const x = (i: number) => PAD.left + (innerW * i) / (series.length - 1);

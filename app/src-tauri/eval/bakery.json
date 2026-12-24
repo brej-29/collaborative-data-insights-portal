@@ -1,0 +1,130 @@
+{
+ "file": "Example bakery.csv",
+ "note": "Expected numbers are sales (qty x price) with Refunded rows left out, computed with pandas.",
+ "questions": [
+  {
+   "question": "What were total sales in the week of 29 June 2026?",
+   "expected": {
+    "total": 5239.2
+   }
+  },
+  {
+   "question": "How much did we sell in March 2026?",
+   "expected": {
+    "total": 30141.15
+   }
+  },
+  {
+   "question": "Sales between 1 and 14 February 2026?",
+   "expected": {
+    "total": 13065.9
+   }
+  },
+  {
+   "question": "How much sourdough did we sell in May 2026?",
+   "expected": {
+    "total": 8645.0
+   }
+  },
+  {
+   "question": "What did the Riverside store take in April 2026?",
+   "expected": {
+    "total": 9519.15
+   }
+  },
+  {
+   "question": "Break down sales by store for June 2026",
+   "expected": {
+    "split": {
+     "Harbor": 7390.6,
+     "Old Town": 6117.15,
+     "Online": 4710.2,
+     "Riverside": 10046.3
+    }
+   }
+  },
+  {
+   "question": "Which product sold most in the week of 29 June 2026?",
+   "expected": {
+    "split": {
+     "Baguette": 768.0,
+     "Cinnamon bun": 907.5,
+     "Croissant": 590.8,
+     "Rye loaf": 1510.4,
+     "Sourdough": 1462.5
+    }
+   }
+  },
+  {
+   "question": "Croissant and baguette sales together in January 2026?",
+   "expected": {
+    "total": 6672.0
+   }
+  },
+  {
+   "question": "Sales by product at Old Town in March 2026",
+   "expected": {
+    "split": {
+     "Baguette": 780.8,
+     "Cinnamon bun": 1428.75,
+     "Croissant": 770.0,
+     "Rye loaf": 1557.6,
+     "Sourdough": 2203.5
+    }
+   }
+  },
+  {
+   "question": "Total sales in the first quarter of 2026",
+   "expected": {
+    "total": 82558.0
+   }
+  },
+  {
+   "question": "How did the week of 29 June 2026 compare with the week before?",
+   "expected": {
+    "total": 5239.2,
+    "previous": 6765.25
+   }
+  },
+  {
+   "question": "Rye loaf sales in the week of 22 June 2026",
+   "expected": {
+    "total": 1893.9
+   }
+  },
+  {
+   "question": "How much did each store sell in total in 2026 so far?",
+   "expected": {
+    "split": {
+     "Harbor": 46990.4,
+     "Old Town": 37538.7,
+     "Online": 29863.95,
+     "Riverside": 60899.7
+    }
+   }
+  },
+  {
+   "question": "What were sales on 15 April 2026?",
+   "expected": {
+    "total": 737.5
+   }
+  },
+  {
+   "question": "Cinnamon bun sales by store in June 2026",
+   "expected": {
+    "split": {
+     "Harbor": 1102.5,
+     "Old Town": 813.75,
+     "Online": 555.0,
+     "Riverside": 1627.5
+    }
+   }
+  },
+  {
+   "question": "Show me the customer names who bought the most",
+   "expected": {
+    "refuse": true
+   }
+  }
+ ]
+}

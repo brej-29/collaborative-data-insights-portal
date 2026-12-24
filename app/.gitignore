@@ -3,3 +3,4 @@ dist/
 target/
 *.duckdb
 *.duckdb.wal
+samples/

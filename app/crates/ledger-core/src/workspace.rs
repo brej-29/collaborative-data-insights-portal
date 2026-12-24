@@ -3,7 +3,7 @@ use std::path::Path;
 use duckdb::{params, Connection};
 use serde::Serialize;
 
-use crate::ident::{quote_ident, quote_literal, table_name_from};
+use crate::ident::quote_ident;
 use crate::{Error, Result};
 
 /// One DuckDB database holding the user's datasets and Ledgerlight's bookkeeping.
@@ -66,6 +66,20 @@ const SCHEMA: &str = "
         source_path VARCHAR NOT NULL,
         imported_at TIMESTAMP NOT NULL DEFAULT current_timestamp
     );
+    CREATE SCHEMA IF NOT EXISTS ledger_raw;
+    CREATE TABLE IF NOT EXISTS ledger_meta.files (name VARCHAR, fingerprint VARCHAR, PRIMARY KEY(name,fingerprint));
+    CREATE TABLE IF NOT EXISTS ledger_meta.imports (
+        name VARCHAR PRIMARY KEY, header_row BIGINT, total_rows BIGINT, sheet VARCHAR, other_sheets VARCHAR[]
+    );
+    CREATE TABLE IF NOT EXISTS ledger_meta.conversions (
+        name VARCHAR, col VARCHAR, day_first BOOLEAN, ambiguous BOOLEAN,
+        unreadable BIGINT, examples VARCHAR[], PRIMARY KEY(name,col)
+    );
+    CREATE TABLE IF NOT EXISTS ledger_meta.choices (
+        name VARCHAR PRIMARY KEY, shape VARCHAR[], date_col VARCHAR, day_first BOOLEAN,
+        measure VARCHAR, amount VARCHAR, quantity VARCHAR, categories VARCHAR[], personal VARCHAR[],
+        status_col VARCHAR, excluded VARCHAR[], deduplicate BOOLEAN, saved_at TIMESTAMP
+    );
 ";
 
 impl Workspace {
@@ -88,43 +102,7 @@ impl Workspace {
         Ok(Self { conn })
     }
 
-    /// Import a CSV or TSV file as a new dataset. Column types are detected by DuckDB.
-    /// Importing a file with the same name again creates `name_2`, `name_3`, ….
-    pub fn import_file(&self, path: &Path) -> Result<DatasetInfo> {
-        if !path.is_file() {
-            return Err(Error::FileNotFound(path.display().to_string()));
-        }
-        let ext = path
-            .extension()
-            .and_then(|e| e.to_str())
-            .map(str::to_ascii_lowercase)
-            .unwrap_or_default();
-        if !matches!(ext.as_str(), "csv" | "tsv" | "txt") {
-            return Err(Error::UnsupportedFile(ext));
-        }
-
-        let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or("dataset");
-        let name = self.unique_name(&table_name_from(stem))?;
-        let label = path
-            .file_name()
-            .and_then(|s| s.to_str())
-            .unwrap_or(stem)
-            .to_string();
-        let source = path.display().to_string();
-
-        self.conn.execute_batch(&format!(
-            "CREATE TABLE {} AS SELECT * FROM read_csv({}, auto_detect = true, sample_size = -1);",
-            quote_ident(&name),
-            quote_literal(&source)
-        ))?;
-        self.conn.execute(
-            "INSERT INTO ledger_meta.datasets (name, label, source_path) VALUES (?, ?, ?)",
-            params![name, label, source],
-        )?;
-        self.dataset(&name)
-    }
-
-    fn unique_name(&self, base: &str) -> Result<String> {
+    pub(crate) fn unique_name(&self, base: &str) -> Result<String> {
         let mut candidate = base.to_string();
         let mut n = 2;
         while self.table_exists(&candidate)? {
@@ -237,8 +215,12 @@ impl Workspace {
             })?
             .collect::<std::result::Result<Vec<_>, _>>()?;
         let rows = self.row_count(name)?;
+        // Converted dates lose their time, so copies are counted on the cells as they were read.
+        let imported: bool =
+            self.conn.query_row("SELECT count(*) > 0 FROM ledger_meta.imports WHERE name = ?", [name], |r| r.get(0))?;
+        let original = if imported { format!("ledger_raw.{table}") } else { table };
         let distinct: i64 = self.conn.query_row(
-            &format!("SELECT count(*) FROM (SELECT DISTINCT * FROM {table})"),
+            &format!("SELECT count(*) FROM (SELECT DISTINCT * FROM {original})"),
             [],
             |row| row.get(0),
         )?;

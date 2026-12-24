@@ -2,7 +2,7 @@ name: Desktop app
 
 on:
   push:
-    branches: [main, "claude/**"]
+    branches: [main]
     paths: ["app/**", ".github/workflows/desktop.yml"]
   pull_request:
     paths: ["app/**", ".github/workflows/desktop.yml"]
@@ -33,6 +33,7 @@ jobs:
           cache-dependency-path: app/package-lock.json
       - run: cargo test -p ledger-core
       - run: npm ci
+      - run: npm test
       - run: npm run build
 
   windows:

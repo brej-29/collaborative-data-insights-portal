@@ -1,5 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
+import { AiSettings } from "./components/AiSettings";
 import { DatasetView } from "./components/DatasetView";
 import { EmptyState } from "./components/EmptyState";
 import { PlusIcon } from "./components/Icons";
@@ -18,20 +19,30 @@ export function App() {
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [datasets, setDatasets] = useState<DatasetInfo[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [fatal, setFatal] = useState<string | null>(null);
+  const [pending, setPending] = useState(0);
+  const busy = pending > 0;
   const [dragging, setDragging] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [removing, setRemoving] = useState(false);
+  const [settings, setSettings] = useState(false);
+
+  useEffect(() => setRemoving(false), [selected]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("ledgerlight.theme", theme);
+    api.setTitleBar(theme === "dark").catch(() => {}); // cosmetic
   }, [theme]);
 
   useEffect(() => {
-    api.listDatasets().then((list) => {
-      setDatasets(list);
-      if (list.length) setSelected(list[list.length - 1].name);
-    });
+    api
+      .listDatasets()
+      .then((list) => {
+        setDatasets(list);
+        if (list.length) setSelected(list[list.length - 1].name);
+      })
+      .catch((e) => setFatal(String(e)));
   }, []);
 
   useEffect(() => {
@@ -42,7 +53,7 @@ export function App() {
 
   const importPaths = useCallback(async (paths: string[]) => {
     if (!paths.length) return;
-    setBusy(true);
+    setPending((n) => n + 1);
     try {
       const results = await api.importFiles(paths);
       const ok = results.flatMap((r) => ("Ok" in r ? [r.Ok] : []));
@@ -54,7 +65,7 @@ export function App() {
     } catch (e) {
       setToast(`Import failed: ${String(e)}`);
     } finally {
-      setBusy(false);
+      setPending((n) => n - 1);
     }
   }, []);
 
@@ -71,6 +82,34 @@ export function App() {
     };
   }, [importPaths]);
 
+  async function remove(name: string) {
+    setRemoving(false);
+    setPending((n) => n + 1);
+    try {
+      await api.removeDataset(name);
+      const list = await api.listDatasets();
+      setDatasets(list);
+      setSelected((current) => current === name ? list.at(-1)?.name ?? null : current);
+    } catch (e) {
+      setToast(`Could not remove it: ${String(e)}`);
+    } finally {
+      setPending((n) => n - 1);
+    }
+  }
+
+  async function example() {
+    setPending((n) => n + 1);
+    try {
+      const added = await api.importExample();
+      setDatasets(await api.listDatasets());
+      setSelected(added.name);
+    } catch (e) {
+      setToast(`Could not load the example: ${String(e)}`);
+    } finally {
+      setPending((n) => n - 1);
+    }
+  }
+
   const pick = async () => importPaths(await api.pickFiles());
   const current = datasets?.find((d) => d.name === selected) ?? null;
 
@@ -78,10 +117,19 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div className="shell">
         <div className="shell__glow" />
-        <Rail theme={theme} onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")} />
+        <Rail theme={theme} onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")} onSettings={() => setSettings(true)} />
         <main className="main">
-          {datasets === null ? null : datasets.length === 0 || !current ? (
-            <EmptyState busy={busy} onPick={pick} />
+          {fatal ? (
+            <section className="tile" role="alert" style={{ margin: "auto", maxWidth: 560 }}>
+              <h2>Ledgerlight could not open your saved data.</h2>
+              <p className="story__detail">{fatal}</p>
+              <p className="story__detail">
+                Your original spreadsheets are safe. Restart the computer and try again. If it still fails, move the file
+                named above somewhere else and Ledgerlight will start fresh.
+              </p>
+            </section>
+          ) : datasets === null ? null : datasets.length === 0 || !current ? (
+            <EmptyState busy={busy} onPick={pick} onExample={example} />
           ) : (
             <>
               <header className="topbar">
@@ -107,13 +155,31 @@ export function App() {
                 <button className="chip chip--outline chip--button" onClick={pick} disabled={busy}>
                   <PlusIcon /> {busy ? "Reading…" : "Add data"}
                 </button>
+                {removing ? (
+                  <span className="chip chip--outline" role="group" aria-label="Remove this data?">
+                    Remove from Ledgerlight? Your file stays.
+                    <button className="link-btn" disabled={busy} onClick={() => remove(current.name)}>
+                      Remove
+                    </button>
+                    <button className="link-btn" onClick={() => setRemoving(false)} autoFocus>
+                      Keep
+                    </button>
+                  </span>
+                ) : (
+                  <button className="chip chip--outline chip--button" onClick={() => setRemoving(true)} disabled={busy}>
+                    Remove
+                  </button>
+                )}
                 {!inDesktop && <span className="chip">Browser preview · sample data</span>}
               </header>
-              <DatasetView dataset={current} />
+              <DatasetView key={current.name} dataset={current} onSettings={() => setSettings(true)} onRowsAdded={(name, rows) =>
+                setDatasets((list) => list?.map((d) => d.name === name ? { ...d, rows: d.rows + rows } : d) ?? null)
+              } />
             </>
           )}
         </main>
       </div>
+      {settings && <AiSettings onClose={() => setSettings(false)} />}
       <AnimatePresence>
         {dragging && (
           <motion.div

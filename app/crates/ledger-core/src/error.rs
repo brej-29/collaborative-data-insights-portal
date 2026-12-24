@@ -2,6 +2,10 @@ use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum Error {
+    #[error("{0}")]
+    Invalid(String),
+    #[error("Could not read file: {0}")]
+    Io(#[from] std::io::Error),
     #[error("database error: {0}")]
     Db(#[from] duckdb::Error),
     #[error("unsupported file type: {0}")]

@@ -1,7 +1,7 @@
 //! Automatic trend analysis: find the story in a dataset without any AI.
 //!
 //! The steps are deliberately simple and explainable:
-//! 1. pick a date column and a measure (sales = price × qty, an amount column, or a row count);
+//! 1. take the date column and measure from the dataset's meaning (proposed, or confirmed by the owner);
 //! 2. add the measure up per month, week or day;
 //! 3. find the overall change, the biggest drop and rise, the peak and the current streak;
 //! 4. for the biggest drop, find which category (store, product, …) caused most of it.
@@ -13,8 +13,7 @@ use duckdb::params;
 use serde::Serialize;
 
 use crate::ident::quote_ident;
-use crate::workspace::{ColumnInfo, Workspace};
-use crate::Result;
+use crate::{MeasureChoice, Result, Workspace};
 
 #[derive(Debug, Clone, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -85,6 +84,8 @@ pub struct Insights {
     /// "month", "week" or "day".
     pub grain: String,
     pub series: Vec<Point>,
+    /// The first period starts part-way through, so it is drawn but not judged.
+    pub partial_first: bool,
     /// The last period has much less data than a full one (e.g. the month is not over).
     /// It is drawn but left out of the findings so it does not look like a crash.
     pub partial_last: bool,
@@ -101,71 +102,17 @@ pub struct Insights {
 
 const MIN_PERIODS: usize = 3;
 const MIN_DRIVER_SHARE: f64 = 0.4;
-const MAX_CATEGORIES: i64 = 20;
-
-fn is_numeric(t: &str) -> bool {
-    let t = t.to_ascii_uppercase();
-    t.contains("INT") || t.starts_with("DECIMAL") || ["DOUBLE", "FLOAT", "REAL"].contains(&t.as_str())
-}
-
-fn is_temporal(t: &str) -> bool {
-    let t = t.to_ascii_uppercase();
-    t == "DATE" || t.starts_with("TIMESTAMP")
-}
-
-fn name_has(name: &str, words: &[&str]) -> bool {
-    let n = name.to_ascii_lowercase();
-    words.iter().any(|w| n.contains(w))
-}
-
-/// Choose what to add up. Returns the SQL expression and how to describe it.
-fn choose_measure(columns: &[ColumnInfo]) -> (String, Measure) {
-    let numeric: Vec<&ColumnInfo> = columns.iter().filter(|c| is_numeric(&c.data_type)).collect();
-    let find = |words: &[&str]| numeric.iter().find(|c| name_has(&c.name, words)).copied();
-
-    let qty = find(&["qty", "quantity", "units", "unit_count"]);
-    let price = find(&["price", "unit_cost", "rate"]);
-    if let (Some(q), Some(p)) = (qty, price) {
-        return (
-            format!("{} * {}", quote_ident(&p.name), quote_ident(&q.name)),
-            Measure {
-                label: "sales".into(),
-                explanation: format!("{} × {}", p.name, q.name),
-                kind: "money".into(),
-            },
-        );
-    }
-    if let Some(c) = find(&["sales", "revenue", "amount", "total", "income", "spend", "value", "price", "cost"]) {
-        return (
-            quote_ident(&c.name),
-            Measure { label: c.name.clone(), explanation: format!("total of {}", c.name), kind: "money".into() },
-        );
-    }
-    let skip = ["id", "year", "month", "day", "week", "zip", "code", "phone", "number"];
-    if let Some(c) = numeric.iter().find(|c| !name_has(&c.name, &skip)) {
-        return (
-            quote_ident(&c.name),
-            Measure { label: c.name.clone(), explanation: format!("total of {}", c.name), kind: "number".into() },
-        );
-    }
-    (
-        "1".into(),
-        Measure { label: "rows".into(), explanation: "number of rows".into(), kind: "count".into() },
-    )
-}
 
 impl Workspace {
     /// Find the main trend and what stands out in it. `Ok(None)` when the dataset has no
     /// date column or too few periods to say anything useful.
     pub fn insights(&self, name: &str) -> Result<Option<Insights>> {
-        self.dataset(name)?;
-        let columns = self.columns(name)?;
-        let Some(date_col) = columns.iter().find(|c| is_temporal(&c.data_type)) else {
-            return Ok(None);
-        };
-        let table = quote_ident(name);
-        let d = format!("CAST({} AS DATE)", quote_ident(&date_col.name));
-        let (expr, measure) = choose_measure(&columns);
+        let (meaning, source) = self.analysis(name)?;
+        let Some(date_column) = meaning.date_column.clone() else { return Ok(None) };
+        let table = source;
+        let d = format!("CAST({} AS DATE)", quote_ident(&date_column));
+        let expr = meaning.measure.expression();
+        let measure = meaning.measure.description();
 
         // Pick a grain that gives a readable number of points.
         let span_days: Option<i64> = self.conn().query_row(
@@ -174,37 +121,36 @@ impl Workspace {
             |row| row.get(0),
         )?;
         let Some(span_days) = span_days else { return Ok(None) };
-        let (grain, grain_days) = if span_days > 120 {
-            ("month", 30.0)
+        let grain = if span_days > 120 {
+            "month"
         } else if span_days > 21 {
-            ("week", 7.0)
+            "week"
         } else {
-            ("day", 1.0)
+            "day"
         };
         let period = format!("CAST(date_trunc('{grain}', {d}) AS DATE)");
 
-        let mut series = Vec::new();
-        let mut last_coverage_days = 0i64;
-        {
-            let mut stmt = self.conn().prepare(&format!(
-                "SELECT CAST({period} AS VARCHAR), CAST(coalesce(sum({expr}), 0) AS DOUBLE),
-                        date_diff('day', {period}, max({d})) + 1
-                 FROM {table} WHERE {d} IS NOT NULL GROUP BY 1, {period} ORDER BY {period}"
-            ))?;
-            let mut rows = stmt.query([])?;
-            while let Some(row) = rows.next()? {
-                series.push(Point { period: row.get(0)?, value: row.get(1)? });
-                last_coverage_days = row.get(2)?;
-            }
+        // An average has no value in an empty period, so those are not drawn.
+        let mut periods = self.periods(&table, &date_column, &meaning.measure, grain)?;
+        periods.retain(|p| p.value.is_some());
+        let series: Vec<Point> =
+            periods.iter().map(|p| Point { period: p.start.clone(), value: p.value.unwrap_or(0.0) }).collect();
+        let partial_first = periods.first().is_some_and(|p| p.partial_start);
+        let partial_last = periods.last().is_some_and(|p| p.partial_end);
+        let start = usize::from(partial_first);
+        let mut end = (series.len() - usize::from(partial_last)).max(start);
+        // Empty periods before a stray late date are not a collapse.
+        while end > start && periods[end - 1].rows == 0 {
+            end -= 1;
         }
-        let partial_last = grain != "day" && series.len() > MIN_PERIODS && (last_coverage_days as f64) < grain_days * 0.6;
-        let full: &[Point] = if partial_last { &series[..series.len() - 1] } else { &series };
+        let full = &series[start..end];
         if full.len() < MIN_PERIODS {
             return Ok(Some(Insights {
-                date_column: date_col.name.clone(),
+                date_column,
                 measure,
                 grain: grain.into(),
                 series,
+                partial_first,
                 partial_last,
                 first: None,
                 last: None,
@@ -228,7 +174,7 @@ impl Workspace {
             .windows(2)
             .enumerate()
             .map(|(i, w)| Move {
-                index: i + 1,
+                index: start + i + 1,
                 period: w[1].period.clone(),
                 previous_period: w[0].period.clone(),
                 value: w[1].value,
@@ -239,20 +185,23 @@ impl Workspace {
                 breakdown: Vec::new(),
             })
             .collect();
+        // Closing and reopening are not a fall and a rise in business.
+        let traded = |m: &&Move| periods[m.index].rows > 0 && periods[m.index - 1].rows > 0;
         let biggest_drop = moves
             .iter()
-            .filter(|m| m.change < 0.0)
+            .filter(|m| m.change < 0.0 && traded(m))
             .min_by(|a, b| a.change.total_cmp(&b.change))
             .cloned();
         let biggest_rise = moves
             .iter()
-            .filter(|m| m.change > 0.0)
+            .filter(|m| m.change > 0.0 && traded(m))
             .max_by(|a, b| a.change.total_cmp(&b.change))
             .cloned();
         let peak = full.iter().max_by(|a, b| a.value.total_cmp(&b.value)).cloned();
         let rising_streak = moves.iter().rev().take_while(|m| m.change > 0.0).count();
 
-        let categories = self.category_columns(name, &columns)?;
+        // Parts of an average do not add up to it, so nothing is credited with the change.
+        let categories = if matches!(meaning.measure, MeasureChoice::Average { .. }) { Vec::new() } else { meaning.categories };
         let biggest_drop = match biggest_drop {
             Some(mut m) => {
                 m.driver = self.driver(&table, &period, &expr, &categories, &m)?;
@@ -286,10 +235,11 @@ impl Workspace {
         };
 
         Ok(Some(Insights {
-            date_column: date_col.name.clone(),
+            date_column,
             measure,
             grain: grain.into(),
             series,
+            partial_first,
             partial_last,
             first,
             last,
@@ -300,22 +250,6 @@ impl Workspace {
             rising_streak,
             top_category,
         }))
-    }
-
-    /// Text columns with a handful of distinct values (stores, products, regions).
-    fn category_columns(&self, name: &str, columns: &[ColumnInfo]) -> Result<Vec<String>> {
-        let mut out = Vec::new();
-        for c in columns.iter().filter(|c| c.data_type.eq_ignore_ascii_case("VARCHAR")) {
-            let n: i64 = self.conn().query_row(
-                &format!("SELECT count(DISTINCT {}) FROM {}", quote_ident(&c.name), quote_ident(name)),
-                [],
-                |row| row.get(0),
-            )?;
-            if (2..=MAX_CATEGORIES).contains(&n) {
-                out.push(c.name.clone());
-            }
-        }
-        Ok(out)
     }
 
     /// The single category that explains most of a move, if one does.

@@ -21,25 +21,28 @@
   color-scheme: light;
 }
 
-[data-theme="dark"] {
-  --bg: #0b0d12;
-  --tile: #12151c;
-  --lift: #05070a;
-  --ink: #e8eaf0;
-  --mut: #9097a6;
-  --line: #222733;
-  --chip: #1a1f2b;
-  --acc: #7cc4ff;
-  --acc-text: #7cc4ff;
-  --hot: #f5b455;
-  --hot-text: #f5b455;
-  --hero: #161a24;
-  --note: #2e2a1a;
-  --note-ink: #fff1c2;
-  --glow: rgba(124, 196, 255, 0.55);
-  --area-top: 0.32;
-  --shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-  color-scheme: dark;
+/* Screen only, so printed notes are always dark on white. */
+@media screen {
+  [data-theme="dark"] {
+    --bg: #0b0d12;
+    --tile: #12151c;
+    --lift: #05070a;
+    --ink: #e8eaf0;
+    --mut: #9097a6;
+    --line: #222733;
+    --chip: #1a1f2b;
+    --acc: #7cc4ff;
+    --acc-text: #7cc4ff;
+    --hot: #f5b455;
+    --hot-text: #f5b455;
+    --hero: #161a24;
+    --note: #2e2a1a;
+    --note-ink: #fff1c2;
+    --glow: rgba(124, 196, 255, 0.55);
+    --area-top: 0.32;
+    --shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
 }
 
 :root {
@@ -91,6 +94,7 @@ button {
 
 .shell {
   height: 100%;
+  overflow: clip; /* the glow is wider than a small window */
   display: flex;
   position: relative;
 }
@@ -169,6 +173,7 @@ button {
   gap: 18px;
   overflow-y: auto;
   position: relative;
+  scrollbar-color: var(--line) transparent;
 }
 
 .topbar {
@@ -738,4 +743,335 @@ button {
   font-weight: 600;
   font-size: 18px;
   grid-column: 1 / -1;
+}
+
+/* The note and the check screen */
+.meaning-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.note__top,
+.check__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.note .story__headline,
+.note .story__detail {
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.note .story__detail {
+  max-width: 68ch;
+}
+
+.note__how summary {
+  cursor: pointer;
+  color: var(--acc-text);
+  width: fit-content;
+}
+
+.note__how p {
+  color: var(--mut);
+  max-width: 72ch;
+  margin: 8px 0 0;
+}
+
+.check {
+  max-width: 820px;
+  margin: 0 auto;
+  gap: 22px;
+}
+
+.check__row {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 8px 24px;
+  align-items: start;
+}
+
+.check__row > span,
+.check__row > legend {
+  font-weight: 600;
+  padding: 0;
+}
+
+/* A legend ignores grid placement unless it floats. */
+.check__row > legend {
+  float: left;
+  width: 100%;
+}
+
+.check small {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.check select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--mut);
+  border-radius: 12px;
+  background: var(--tile);
+  color: var(--ink);
+  font: inherit;
+}
+
+.check__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--acc);
+  background: var(--chip);
+}
+
+.choice input {
+  flex: none;
+  accent-color: var(--acc);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.choice small {
+  display: inline;
+  margin-left: 4px;
+}
+
+.check__foot {
+  flex-wrap: wrap;
+}
+
+.check__foot [role="status"] {
+  flex: 1;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  padding: 4px 6px;
+  color: var(--acc-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Comparison table */
+.note__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.step[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.plain-select {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.plain-select option {
+  background: var(--tile);
+}
+
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.compare th,
+.compare td {
+  padding: 9px 12px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.compare th:first-child {
+  text-align: left;
+  padding-left: 0;
+  font-weight: 600;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.compare thead th {
+  color: var(--mut);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.compare__bar-cell {
+  width: 45%;
+}
+
+.compare__track {
+  position: relative;
+  height: 14px;
+  margin-right: 3px;
+}
+
+.compare__bar {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--acc);
+  transition: width 0.3s ease-out;
+}
+
+.compare__usual {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--hot);
+  box-shadow: 0 0 0 1.5px var(--tile);
+  transition: left 0.3s ease-out;
+}
+
+.compare__foot {
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compare__bar,
+  .compare__usual {
+    transition: none;
+  }
+}
+
+@media print {
+  html,
+  body,
+  #root,
+  .shell {
+    height: auto;
+    overflow: visible;
+  }
+  body {
+    background: #fff;
+    print-color-adjust: exact;
+  }
+  .main {
+    overflow: visible;
+    padding: 0;
+  }
+  .rail,
+  .shell__glow,
+  .topbar > :not(.topbar__title),
+  .step,
+  .toast,
+  .no-print {
+    display: none !important;
+  }
+  .topbar,
+  .topbar__title {
+    display: block;
+  }
+  .note__how::details-content {
+    content-visibility: visible;
+  }
+  .tile {
+    box-shadow: none;
+    border: 1px solid var(--line);
+    break-inside: avoid;
+  }
+}
+
+/* Asking questions */
+.field {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--mut);
+  border-radius: 12px;
+  background: var(--tile);
+  color: var(--ink);
+  font: inherit;
+}
+
+.ask {
+  display: grid;
+  gap: 14px;
+}
+
+.ask__form {
+  display: flex;
+  gap: 10px;
+}
+
+.ask__form .field {
+  flex: 1;
+}
+
+.ask__sent {
+  white-space: pre-wrap;
+  font-size: 12px;
+  max-height: 220px;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--chip);
+  color: var(--ink);
+}
+
+.settings {
+  width: min(760px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.settings::backdrop {
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.settings .check {
+  display: grid;
 }
