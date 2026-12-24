@@ -347,6 +347,123 @@ fn shop_workspace(closed: bool) -> Workspace {
 }
 
 #[test]
+fn append_refuses_missing_and_extra_columns_without_adding_rows() {
+    let ws = load("Sale Date,amount\n2026-01-05,5\n");
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("next.csv");
+    std::fs::write(&path, "SALEDATE,price\n2026-01-06,7\n").unwrap();
+    let err = ws.append_file("t", &path).unwrap_err().to_string();
+    assert!(err.contains("Missing: amount") && err.contains("Extra: price"), "{err}");
+    assert_eq!(ws.dataset("t").unwrap().rows, 1);
+}
+
+#[test]
+fn append_remembers_file_contents_per_dataset_across_reopen() {
+    let dir = tempfile::tempdir().unwrap();
+    let db = dir.path().join("workspace.duckdb");
+    let original = dir.path().join("sales.csv");
+    let next = dir.path().join("next.csv");
+    let renamed = dir.path().join("copy.csv");
+    std::fs::write(&original, "amount\n5\n").unwrap();
+    std::fs::write(&next, "amount\n7\n").unwrap();
+    let ws = Workspace::open(&db).unwrap();
+    ws.import_file(&original).unwrap();
+    ws.import_file(&original).unwrap();
+    std::fs::copy(&original, &renamed).unwrap();
+    assert!(ws.append_file("sales", &renamed).unwrap_err().to_string().contains("already"));
+    ws.append_file("sales", &next).unwrap();
+    drop(ws);
+    let ws = Workspace::open(&db).unwrap();
+    std::fs::copy(&next, &renamed).unwrap();
+    assert!(ws.append_file("sales", &renamed).unwrap_err().to_string().contains("already"));
+    assert_eq!(ws.dataset("sales").unwrap().rows, 2);
+    ws.append_file("sales_2", &renamed).unwrap();
+    ws.remove_dataset("sales").unwrap();
+    ws.import_file(&original).unwrap();
+    ws.append_file("sales", &next).unwrap();
+}
+
+#[test]
+fn append_uses_existing_types_and_counts_only_unreadable_cells() {
+    let ws = load("Sale Date,amount,code\n2026-01-05,5.5,001\n");
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("next.tsv");
+    std::fs::write(&path, "CODE\tAmount\tSaleDate\n002\tbad\tbad\n003\t$7\t2026-01-06\n004\tN/A\t2026-01-07\n").unwrap();
+    let report = ws.append_file("t", &path).unwrap();
+    assert_eq!((report.rows_added, report.unreadable_cells), (3, 2));
+    let p = ws.preview("t", 10).unwrap();
+    assert_eq!(p.rows[1], [None, None, Some("002".into())]);
+    assert_eq!(p.rows[2][1].as_ref().unwrap().parse::<f64>().unwrap(), 7.);
+    assert_eq!(ws.check("t").unwrap().report.unreadable.len(), 2);
+}
+
+#[test]
+fn append_accepts_formatted_whole_amounts_without_rounding_fractions() {
+    let ws = load("amount\n10\n");
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("next.csv");
+    std::fs::write(&path, "amount\n\"$1,200.00\"\n1.5\n9007199254740993\n").unwrap();
+    assert_eq!(ws.append_file("t", &path).unwrap().unreadable_cells, 1);
+    let p = ws.preview("t", 10).unwrap();
+    assert_eq!(p.columns[0].data_type, "BIGINT");
+    assert_eq!((p.rows[1][0].as_deref(), p.rows[2][0].as_deref(), p.rows[3][0].as_deref()),
+        (Some("1200"), None, Some("9007199254740993")));
+}
+
+#[test]
+fn append_reports_shared_dates_using_confirmed_meaning_and_keeps_raw_copies() {
+    let ws = load("date,amount\n03/05/2026,5\n03/07/2026,6\n");
+    let m = Meaning { day_first: false, remove_duplicates: true, measure: MeasureChoice::Count, ..ws.check("t").unwrap().meaning };
+    ws.confirm("t", &m).unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("next.csv");
+    std::fs::write(&path, "date,amount\n03/05/2026,5\n03/06/2026,8\n03/13/2026,9\n").unwrap();
+    let report = ws.append_file("t", &path).unwrap();
+    assert_eq!(report.overlap_dates, ["2026-03-05"]);
+    assert_eq!(report.unreadable_cells, 0);
+    let c = ws.check("t").unwrap();
+    assert!(c.confirmed);
+    assert_eq!((c.meaning, c.rows_total, c.rows_used, c.duplicate_rows), (m, 5, 4, 1));
+}
+
+#[test]
+fn csv_includes_every_period_and_matches_the_notes() {
+    let ws = shop_workspace(true);
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("note.csv");
+    ws.save_note_csv("t", &path).unwrap();
+    let csv = std::fs::read_to_string(path).unwrap();
+    let mut lines = csv.lines();
+    assert_eq!(lines.next(), Some("Start,End,Value,Entries,Usual level,Difference,Judged"));
+    let rows: Vec<_> = lines.map(|line| line.split(',').collect::<Vec<_>>()).collect();
+    assert_eq!(rows.len(), 9);
+    assert_eq!(rows[4], ["2026-02-02", "2026-02-08", "0", "0", "", "", "no"]);
+    for row in rows.iter().filter(|r| r[3] != "0") {
+        let n = ws.note_for("t", Some(row[0])).unwrap().unwrap();
+        assert_eq!((row[1], row[3].parse::<i64>().unwrap()), (n.period_end.as_str(), n.rows_used - n.blank_measure_rows));
+        close(row[2].parse().unwrap(), n.value);
+        assert_eq!(row[4].is_empty(), n.typical.is_none());
+        if let Some(v) = n.typical {
+            close(row[4].parse().unwrap(), v);
+            close(row[5].parse().unwrap(), n.value - v);
+        }
+        assert_eq!(row[6], if n.typical.is_some() { "yes" } else { "no" });
+    }
+}
+
+#[test]
+fn monthly_csv_keeps_the_unfinished_month_and_counts_only_readable_entries() {
+    let ws = load("date,amount\n2026-01-01,1\n2026-02-01,2\n2026-03-01,3\n2026-04-01,4\n2026-05-01,5\n2026-05-01,\n2026-06-01,6\n");
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("months.csv");
+    ws.save_note_csv("t", &path).unwrap();
+    let csv = std::fs::read_to_string(path).unwrap();
+    assert_eq!(csv.lines().count(), 7);
+    assert!(csv.lines().any(|line| line == "2026-05-01,2026-05-31,5,1,2.5,2.5,yes"));
+    assert_eq!(csv.lines().last(), Some("2026-06-01,2026-06-30,6,1,,,no"));
+}
+
+#[test]
 fn every_category_is_compared_with_its_usual_level() {
     let n = shop(false);
     let branch = n.breakdowns.iter().find(|b| b.column == "branch").unwrap();

@@ -37,6 +37,7 @@ let meaning: Meaning = {
   excludedValues: ["Refunded"],
   removeDuplicates: false,
 };
+const rowCount = () => datasets[0]?.rows ?? bakery.rows;
 const checkOf = (m: Meaning): Check => ({
   meaning: m,
   confirmed,
@@ -48,8 +49,8 @@ const checkOf = (m: Meaning): Check => ({
   dateAmbiguous: true,
   duplicateRows: 6,
   futureRows: 0,
-  rowsTotal: bakery.rows,
-  rowsUsed: bakery.rows - (m.excludedValues.includes("Refunded") ? 41 : 0) - (m.excludedValues.includes("Paid") ? 8371 : 0) - (m.removeDuplicates ? 6 : 0),
+  rowsTotal: rowCount(),
+  rowsUsed: rowCount() - (m.excludedValues.includes("Refunded") ? 41 : 0) - (m.excludedValues.includes("Paid") ? 8371 : 0) - (m.removeDuplicates ? 6 : 0),
   report: {
     headerRow: 4,
     titleRows: 3,
@@ -62,6 +63,15 @@ const checkOf = (m: Meaning): Check => ({
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export const mockApi: Api = {
+  async appendFile(name) {
+    const target = datasets.find((d) => d.name === name);
+    if (!target || target.rows !== bakery.rows) throw new Error("This sample has already been added.");
+    datasets = [{ ...target, rows: target.rows + rows.length }];
+    return { rowsAdded: rows.length, unreadableCells: 0, overlapDates: ["2026-01-03"] };
+  },
+  async saveNoteCsv() {
+    throw new Error("Open Ledgerlight on the desktop to save a CSV.");
+  },
   async listDatasets() {
     await wait(120);
     return datasets;
@@ -83,13 +93,13 @@ export const mockApi: Api = {
         { name: "price", dataType: "DOUBLE" },
       ],
       rows,
-      totalRows: bakery.rows,
+      totalRows: rowCount(),
     };
   },
   async profile(): Promise<Profile> {
     await wait(200);
     return {
-      rows: bakery.rows,
+      rows: rowCount(),
       duplicateRows: 6,
       columns: [
         { name: "day", dataType: "DATE", min: "2026-01-02", max: "2026-06-29", approxUnique: 171, nullPercent: 0 },
@@ -225,8 +235,8 @@ export const mockApi: Api = {
   async removeDataset() {
     datasets = [];
   },
-  async pickFiles() {
-    return ["Bakery sales 2026.csv"];
+  async pickFiles(multiple = true) {
+    return [multiple ? "Bakery sales 2026.csv" : "More bakery sales.csv"];
   },
   async onFileDrop({ over, drop }) {
     const onOver = (e: DragEvent) => {

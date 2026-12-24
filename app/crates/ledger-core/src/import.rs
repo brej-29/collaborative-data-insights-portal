@@ -9,7 +9,7 @@ use serde::Serialize;
 
 use crate::ident::{quote_ident, quote_literal, table_name_from};
 use crate::meaning::{has_word, is_identifier};
-use crate::{DatasetInfo, Error, Result, Workspace};
+use crate::{ColumnInfo, DatasetInfo, Error, Result, Workspace};
 
 #[derive(Debug, Clone, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -28,6 +28,14 @@ pub struct Unreadable {
     pub column: String,
     pub cells: i64,
     pub examples: Vec<String>,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AppendReport {
+    pub rows_added: i64,
+    pub unreadable_cells: i64,
+    pub overlap_dates: Vec<String>,
 }
 
 const MAX_ROWS: usize = 5_000_000;
@@ -245,8 +253,16 @@ fn cell_text(cell: &Data) -> Option<String> {
     }
 }
 
-impl Workspace {
-    pub fn import_file(&self, path: &Path) -> Result<DatasetInfo> {
+struct Export {
+    names: Vec<String>,
+    title_rows: usize,
+    total_rows: usize,
+    sheet: Option<String>,
+    other_sheets: Vec<String>,
+}
+
+impl Export {
+    fn read(tx: &Connection, path: &Path, destination: &str) -> Result<Self> {
         if !path.is_file() {
             return Err(Error::FileNotFound(path.display().to_string()));
         }
@@ -258,13 +274,10 @@ impl Workspace {
             .unwrap_or_default()
             .to_string_lossy()
             .to_ascii_lowercase();
-        let tx = self.conn().unchecked_transaction()?;
-        let stem = path.file_stem().and_then(|v| v.to_str()).unwrap_or("dataset");
-        let name = self.unique_name(&table_name_from(stem))?;
         let mut sheet = None;
         let mut other_sheets = Vec::new();
         let (title_rows, names) = match ext.as_str() {
-            "csv" | "tsv" | "txt" => stage_csv(&tx, path, &ext)?,
+            "csv" | "tsv" | "txt" => stage_csv(tx, path, &ext)?,
             "xlsx" | "xls" | "xlsb" | "xlsm" => {
                 let mut book =
                     open_workbook_auto(path).map_err(|e| Error::Invalid(format!("Could not read workbook: {e}")))?;
@@ -308,7 +321,6 @@ impl Workspace {
             }
             _ => return Err(Error::UnsupportedFile(ext)),
         };
-        let raw = format!("ledger_raw.{}", quote_ident(&name));
         let cols = stage_columns(names.len());
         let filled = cols
             .iter()
@@ -339,7 +351,31 @@ impl Workspace {
             .map(|(c, n)| format!("{c} AS {}", quote_ident(n)))
             .collect::<Vec<_>>()
             .join(",");
-        tx.execute_batch(&format!("CREATE TABLE {raw} AS SELECT {projection} FROM {STAGE} WHERE rowid <= {last} AND NOT ({blank}) ORDER BY rowid; DROP TABLE {STAGE}"))?;
+        tx.execute_batch(&format!("CREATE {destination} AS SELECT {projection} FROM {STAGE} WHERE rowid <= {last} AND NOT ({blank}) ORDER BY rowid; DROP TABLE {STAGE}"))?;
+        Ok(Self { names, title_rows, total_rows, sheet, other_sheets })
+    }
+}
+
+fn remember_file(conn: &Connection, name: &str, path: &Path) -> Result<()> {
+    let fingerprint: String = conn.query_row("SELECT sha256(content) FROM read_blob(?)", [path.to_string_lossy().as_ref()], |r| r.get(0))?;
+    let added = conn.execute(
+        "INSERT INTO ledger_meta.files VALUES (?,?) ON CONFLICT DO NOTHING",
+        params![name, fingerprint],
+    )?;
+    if added == 0 {
+        return Err(Error::Invalid("This file has already been added to this dataset.".into()));
+    }
+    Ok(())
+}
+
+impl Workspace {
+    pub fn import_file(&self, path: &Path) -> Result<DatasetInfo> {
+        let tx = self.conn().unchecked_transaction()?;
+        let stem = path.file_stem().and_then(|v| v.to_str()).unwrap_or("dataset");
+        let name = self.unique_name(&table_name_from(stem))?;
+        let raw = format!("ledger_raw.{}", quote_ident(&name));
+        let Export { names, title_rows, total_rows, sheet, other_sheets } = Export::read(&tx, path, &format!("TABLE {raw}"))?;
+        remember_file(&tx, &name, path)?;
         let mut typed = Vec::new();
         for col in &names {
             let expr = infer_column(&tx, &name, &raw, col)?;
@@ -381,6 +417,124 @@ impl Workspace {
 
 fn row_limit() -> Error {
     Error::Invalid("Files can have at most 5 million data rows.".into())
+}
+
+// Match exact headings first so that, for example, "AB" and "A B" can coexist.
+fn match_columns(columns: &[ColumnInfo], names: &[String]) -> Result<Vec<String>> {
+    let key = |name: &str| name.split_whitespace().collect::<String>().to_lowercase();
+    let mut remaining = names.to_vec();
+    let mut matched: Vec<_> = columns.iter().map(|col| {
+        remaining.iter().position(|s| s.eq_ignore_ascii_case(&col.name)).map(|i| remaining.remove(i))
+    }).collect();
+    let mut missing = Vec::new();
+    for (col, slot) in columns.iter().zip(&mut matched) {
+        if slot.is_some() { continue; }
+        let wanted = key(&col.name);
+        let mut candidates = remaining.iter().enumerate().filter(|(_, n)| key(n) == wanted);
+        if let Some((i, _)) = candidates.next() {
+            if candidates.next().is_some() {
+                return Err(Error::Invalid(format!("More than one heading matches {}. Use the original headings.", col.name)));
+            }
+            *slot = Some(remaining.remove(i));
+        } else {
+            missing.push(col.name.clone());
+        }
+    }
+    if !missing.is_empty() || !remaining.is_empty() {
+        let list = |v: Vec<String>| if v.is_empty() { "none".into() } else { v.join(", ") };
+        return Err(Error::Invalid(format!("Columns do not match. Missing: {}. Extra: {}.", list(missing), list(remaining))));
+    }
+    Ok(matched.into_iter().flatten().collect())
+}
+
+pub(crate) fn typed_cell(column: &str, kind: &str, day_first: bool) -> String {
+    let v = format!("trim({})", quote_ident(column));
+    match kind {
+        "VARCHAR" => v,
+        "DATE" => date_sql(&v, day_first),
+        "DOUBLE" => amount_sql(&v),
+        "BIGINT" => {
+            // Keep plain integers exact. Only use the amount reader for formatted values,
+            // within the range where DOUBLE can distinguish consecutive whole numbers.
+            let amount = amount_sql(&v);
+            format!(r"CASE WHEN regexp_full_match({v}, '[-+]?\d+(\.0+)?') THEN try_cast({v} AS BIGINT)
+                WHEN abs({amount}) < 9007199254740992 AND ({amount}) = trunc({amount}) THEN try_cast(({amount}) AS BIGINT) END")
+        }
+        _ => format!("try_cast({v} AS {kind})"),
+    }
+}
+
+impl Workspace {
+    pub fn append_file(&self, name: &str, path: &Path) -> Result<AppendReport> {
+        let tx = self.conn().unchecked_transaction()?;
+        let (meaning, _) = self.analysis(name)?;
+        let columns = self.columns(name)?;
+        let export = Export::read(&tx, path, "TEMP TABLE \"incoming rows\"")?;
+        remember_file(&tx, name, path)?;
+        let incoming = match_columns(&columns, &export.names)?;
+        let projection = incoming.iter().zip(&columns).map(|(src, col)| {
+            format!("{} AS {}", quote_ident(src), quote_ident(&col.name))
+        }).collect::<Vec<_>>().join(",");
+        let incoming_rows = format!("(SELECT {projection} FROM temp.main.\"incoming rows\")");
+        let table = quote_ident(name);
+        let raw = format!("ledger_raw.{table}");
+        let has_raw: bool = tx.query_row("SELECT count(*) > 0 FROM ledger_meta.imports WHERE name=?", [name], |r| r.get(0))?;
+        let mut unreadable_cells = 0;
+        let mut overlap_dates = Vec::new();
+        let mut typed = Vec::new();
+        let mut changed_order = false;
+        for col in &columns {
+            let c = quote_ident(&col.name);
+            let is_note_date = meaning.date_column.as_ref() == Some(&col.name);
+            let original_order: bool = if col.data_type == "DATE" {
+                tx.query_row("SELECT coalesce(first(day_first),true) FROM ledger_meta.conversions WHERE name=? AND col=?",
+                    params![name, col.name], |r| r.get(0))?
+            } else { true };
+            let order = if is_note_date { meaning.day_first } else { original_order };
+            let expr = typed_cell(&col.name, &col.data_type, order);
+            if is_note_date {
+                changed_order = has_raw && order != original_order;
+                let old = if changed_order { format!("SELECT {expr} FROM {raw}") } else { format!("SELECT {c}::DATE FROM {table}") };
+                let mut stmt = tx.prepare(&format!("SELECT dt::VARCHAR FROM (SELECT ({expr})::DATE AS dt FROM {incoming_rows} INTERSECT {old}) WHERE dt IS NOT NULL ORDER BY dt"))?;
+                overlap_dates = stmt.query_map([], |r| r.get(0))?.collect::<duckdb::Result<_>>()?;
+            }
+            if col.data_type != "VARCHAR" {
+                let bad = format!("FROM {incoming_rows} WHERE lower(trim({c})) NOT IN {BLANK} AND ({expr}) IS NULL");
+                let cells: i64 = tx.query_row(&format!("SELECT count(*) {bad}"), [], |r| r.get(0))?;
+                if cells > 0 {
+                    tx.execute(&format!("INSERT INTO ledger_meta.conversions (name,col,unreadable,examples)
+                        SELECT ?,?,?,list(v) FROM (SELECT DISTINCT {c} AS v {bad} ORDER BY v LIMIT 3)
+                        ON CONFLICT(name,col) DO UPDATE SET unreadable=conversions.unreadable+excluded.unreadable,
+                        examples=list_slice(list_distinct(list_concat(conversions.examples,excluded.examples)),1,3)"),
+                        params![name, col.name, cells])?;
+                    unreadable_cells += cells;
+                }
+            }
+            typed.push(format!("{expr} AS {c}"));
+        }
+        let rows_added = tx.query_row(&format!("SELECT count(*) FROM {incoming_rows}"), [], |r| r.get(0))?;
+        if has_raw {
+            tx.execute_batch(&format!("INSERT INTO {raw} SELECT * FROM {incoming_rows}"))?;
+            tx.execute("UPDATE ledger_meta.imports SET total_rows=total_rows+? WHERE name=?", params![export.total_rows, name])?;
+        }
+        let projection = typed.join(",");
+        if changed_order {
+            // Materialize the confirmed date reading for both the original and the new rows.
+            tx.execute_batch(&format!("CREATE OR REPLACE TABLE {table} AS SELECT {projection} FROM {raw}"))?;
+            let date = meaning.date_column.as_deref().expect("date order changed");
+            let c = quote_ident(date);
+            let expr = typed_cell(date, "DATE", meaning.day_first);
+            let bad = format!("FROM {raw} WHERE lower(trim({c})) NOT IN {BLANK} AND ({expr}) IS NULL");
+            tx.execute(&format!("UPDATE ledger_meta.conversions SET day_first=?, unreadable=(SELECT count(*) {bad}),
+                examples=ARRAY(SELECT DISTINCT {c} {bad} ORDER BY 1 LIMIT 3) WHERE name=? AND col=?"),
+                params![meaning.day_first, name, date])?;
+        } else {
+            tx.execute_batch(&format!("INSERT INTO {table} SELECT {projection} FROM {incoming_rows}"))?;
+        }
+        tx.execute_batch("DROP TABLE temp.main.\"incoming rows\"")?;
+        tx.commit()?;
+        Ok(AppendReport { rows_added, unreadable_cells, overlap_dates })
+    }
 }
 
 fn infer_column(conn: &Connection, name: &str, raw: &str, column: &str) -> Result<String> {

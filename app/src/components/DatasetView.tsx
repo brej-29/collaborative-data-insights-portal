@@ -22,11 +22,35 @@ interface Loaded {
   check: Check;
 }
 
-export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
+export function DatasetView({ dataset, onRowsAdded }: { dataset: DatasetInfo; onRowsAdded: (name: string, rows: number) => void }) {
   const [data, setData] = useState<Loaded | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
   const [version, setVersion] = useState(0);
+
+  const [adding, setAdding] = useState(false);
+  const [report, setReport] = useState("");
+
+  async function addRows() {
+    setAdding(true);
+    try {
+      const [path] = await api.pickFiles(false);
+      if (!path) return;
+      const { rowsAdded, unreadableCells, overlapDates } = await api.appendFile(dataset.name, path);
+      const days = overlapDates.length;
+      const overlap = days
+        ? ` ${formatWhole(days)} ${days === 1 ? "date was" : "dates were"} already here (${overlapDates[0]}${days > 1 ? ` to ${overlapDates[days - 1]}` : ""}). If this file repeats those sales, choose “Count exact copies only once”.`
+        : "";
+      const blanks = unreadableCells ? ` ${formatWhole(unreadableCells)} cells could not be read and were left blank.` : "";
+      setReport(`Added ${formatWhole(rowsAdded)} rows.${blanks}${overlap}`);
+      onRowsAdded(dataset.name, rowsAdded);
+      setVersion((v) => v + 1);
+    } catch (e) {
+      setReport(String(e));
+    } finally {
+      setAdding(false);
+    }
+  }
 
   useEffect(() => {
     let live = true;
@@ -70,8 +94,12 @@ export function DatasetView({ dataset }: { dataset: DatasetInfo }) {
         <div className="muted">
           {check.reused && <div>I used the same choices as your last file with these columns.</div>}
           <div>Using {formatWhole(check.rowsUsed)} of {formatWhole(check.rowsTotal)} rows.</div>
+          {report && <div role="status">{report}</div>}
           {reportLines(check).map((line) => <div key={line}>{line}</div>)}
         </div>
+        <button className="chip chip--outline chip--button" onClick={addRows} disabled={adding}>
+          {adding ? "Reading…" : "Add more rows"}
+        </button>
         <button className="chip chip--outline chip--button" onClick={() => setEditing(true)}>
           Change what this means
         </button>

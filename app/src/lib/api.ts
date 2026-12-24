@@ -10,6 +10,8 @@ async function call<T>(cmd: string, args?: Record<string, unknown>): Promise<T> 
 }
 
 export interface Api {
+  appendFile(name: string, path: string): Promise<{ rowsAdded: number; unreadableCells: number; overlapDates: string[] }>;
+  saveNoteCsv(name: string): Promise<boolean>;
   listDatasets(): Promise<DatasetInfo[]>;
   importFiles(paths: string[]): Promise<ImportResult[]>;
   preview(name: string, limit?: number): Promise<Preview>;
@@ -24,11 +26,13 @@ export interface Api {
   importExample(): Promise<DatasetInfo>;
   setTitleBar(dark: boolean): Promise<void>;
   removeDataset(name: string): Promise<void>;
-  pickFiles(): Promise<string[]>;
+  pickFiles(multiple?: boolean): Promise<string[]>;
   onFileDrop(handlers: { over: (on: boolean) => void; drop: (paths: string[]) => void }): Promise<() => void>;
 }
 
 const desktopApi: Api = {
+  appendFile: (name, path) => call("append_file", { name, path }),
+  saveNoteCsv: (name) => call("save_note_csv", { name }),
   listDatasets: () => call("list_datasets"),
   importFiles: (paths) => call("import_files", { paths }),
   preview: (name, limit) => call("preview_dataset", { name, limit }),
@@ -41,10 +45,10 @@ const desktopApi: Api = {
   importExample: () => call("import_example"),
   setTitleBar: (dark) => call("set_title_bar", { dark }),
   removeDataset: (name) => call("remove_dataset", { name }),
-  async pickFiles() {
+  async pickFiles(multiple = true) {
     const { open } = await import("@tauri-apps/plugin-dialog");
     const picked = await open({
-      multiple: true,
+      multiple,
       filters: [{ name: "Spreadsheets", extensions: ["xlsx", "xls", "csv", "tsv", "txt"] }],
     });
     if (!picked) return [];

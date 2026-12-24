@@ -170,7 +170,9 @@ export function App() {
                 )}
                 {!inDesktop && <span className="chip">Browser preview · sample data</span>}
               </header>
-              <DatasetView dataset={current} />
+              <DatasetView key={current.name} dataset={current} onRowsAdded={(name, rows) =>
+                setDatasets((list) => list?.map((d) => d.name === name ? { ...d, rows: d.rows + rows } : d) ?? null)
+              } />
             </>
           )}
         </main>

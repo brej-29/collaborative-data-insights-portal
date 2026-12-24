@@ -4,7 +4,7 @@ use duckdb::{params, OptionalExt};
 use serde::{Deserialize, Serialize};
 
 use crate::ident::{quote_ident, quote_literal};
-use crate::import::{amount_sql, date_sql, sql_list, strings};
+use crate::import::{sql_list, strings, typed_cell};
 use crate::{ColumnInfo, Error, ImportReport, Measure, Result, Unreadable, Workspace};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -255,20 +255,12 @@ impl Schema {
                 .iter()
                 .map(|col| {
                     let c = quote_ident(&col.name);
-                    let v = format!("trim({c})");
-                    let expr = match col.data_type.as_str() {
-                        "DATE" => date_sql(
-                            &v,
-                            if m.date_column.as_ref() == Some(&col.name) {
-                                m.day_first
-                            } else {
-                                self.orders[&col.name].0
-                            },
-                        ),
-                        "DOUBLE" => amount_sql(&v),
-                        "BIGINT" => format!("try_cast({v} AS BIGINT)"),
-                        _ => v,
+                    let day_first = if m.date_column.as_ref() == Some(&col.name) {
+                        m.day_first
+                    } else {
+                        self.orders.get(&col.name).is_none_or(|&(day_first, _)| day_first)
                     };
+                    let expr = typed_cell(&col.name, &col.data_type, day_first);
                     format!("{expr} AS {c}")
                 })
                 .collect::<Vec<_>>()
@@ -614,7 +606,7 @@ impl Workspace {
         self.dataset(name)?;
         let table = quote_ident(name);
         tx.execute_batch(&format!("DROP TABLE {table}; DROP TABLE IF EXISTS ledger_raw.{table}"))?;
-        for relation in ["datasets", "imports", "conversions", "choices"] {
+        for relation in ["datasets", "imports", "conversions", "choices", "files"] {
             tx.execute(
                 &format!("DELETE FROM ledger_meta.{} WHERE name=?", quote_ident(relation)),
                 [name],

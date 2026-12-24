@@ -67,6 +67,7 @@ const SCHEMA: &str = "
         imported_at TIMESTAMP NOT NULL DEFAULT current_timestamp
     );
     CREATE SCHEMA IF NOT EXISTS ledger_raw;
+    CREATE TABLE IF NOT EXISTS ledger_meta.files (name VARCHAR, fingerprint VARCHAR, PRIMARY KEY(name,fingerprint));
     CREATE TABLE IF NOT EXISTS ledger_meta.imports (
         name VARCHAR PRIMARY KEY, header_row BIGINT, total_rows BIGINT, sheet VARCHAR, other_sheets VARCHAR[]
     );

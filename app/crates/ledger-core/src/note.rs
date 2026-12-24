@@ -67,6 +67,42 @@ pub(crate) struct Period {
     pub partial_end: bool,
 }
 
+fn comparison(history: &[Period]) -> (Vec<(&Period, f64)>, Vec<String>) {
+    let mut closed_before = Vec::new();
+    let mut compared = Vec::new();
+    for p in history.iter().rev().filter(|p| !p.partial_start) {
+        if p.rows == 0 {
+            closed_before.push(p.start.clone())
+        } else if let Some(v) = p.value {
+            compared.push((p, v))
+        }
+        if compared.len() == 8 {
+            break;
+        }
+    }
+    closed_before.reverse();
+    (compared, closed_before)
+}
+
+fn usual_level(compared: &[(&Period, f64)]) -> Option<f64> {
+    (compared.len() >= 4).then(|| compared.iter().map(|(_, v)| v).sum::<f64>() / compared.len() as f64)
+}
+
+impl Period {
+    fn readable(&self) -> bool {
+        !self.partial_end && !self.partial_start && self.value.is_some() && self.rows > 0
+    }
+}
+
+fn csv_text(text: &str) -> String {
+    let prefix = if text.starts_with(['=', '+', '-', '@']) { "'" } else { "" };
+    if text.contains([',', '"', '\r', '\n']) {
+        format!("\"{prefix}{}\"", text.replace('"', "\"\""))
+    } else {
+        format!("{prefix}{text}")
+    }
+}
+
 impl Workspace {
     pub(crate) fn periods(
         &self,
@@ -120,6 +156,20 @@ impl Workspace {
         Ok(periods.collect::<duckdb::Result<_>>()?)
     }
 
+    fn note_periods(&self, source: &str, date: &str, measure: &MeasureChoice) -> Result<(&'static str, Vec<Period>)> {
+        let weeks = self.periods(source, date, measure, "week")?;
+        // Weekly only when most trading weeks sit next to another one, so monthly totals go monthly
+        // but one stray far-off date does not.
+        let full: Vec<_> = weeks.iter().filter(|p| !p.partial_start && !p.partial_end).collect();
+        let with_rows = full.iter().filter(|p| p.rows > 0).count();
+        let adjacent = full.windows(2).filter(|w| w[0].rows > 0 && w[1].rows > 0).count();
+        Ok(if with_rows >= 5 && adjacent * 2 >= with_rows {
+            ("week", weeks)
+        } else {
+            ("month", self.periods(source, date, measure, "month")?)
+        })
+    }
+
     /// The note for the latest full period.
     pub fn note(&self, name: &str) -> Result<Option<Note>> {
         self.note_for(name, None)
@@ -129,19 +179,9 @@ impl Workspace {
     pub fn note_for(&self, name: &str, start: Option<&str>) -> Result<Option<Note>> {
         let (m, source) = self.analysis(name)?;
         let Some(date) = &m.date_column else { return Ok(None) };
-        let weeks = self.periods(&source, date, &m.measure, "week")?;
-        // Weekly only when most trading weeks sit next to another one, so monthly totals go monthly
-        // but one stray far-off date does not.
-        let full: Vec<_> = weeks.iter().filter(|p| !p.partial_start && !p.partial_end).collect();
-        let with_rows = full.iter().filter(|p| p.rows > 0).count();
-        let adjacent = full.windows(2).filter(|w| w[0].rows > 0 && w[1].rows > 0).count();
-        let (grain, periods) = if with_rows >= 5 && adjacent * 2 >= with_rows {
-            ("week", weeks)
-        } else {
-            ("month", self.periods(&source, date, &m.measure, "month")?)
-        };
+        let (grain, periods) = self.note_periods(&source, date, &m.measure)?;
         // An empty period is named as closed in later notes, but has no note of its own.
-        let readable = |p: &&Period| !p.partial_end && !p.partial_start && p.value.is_some() && p.rows > 0;
+        let readable = |p: &&Period| p.readable();
         let found = match start {
             Some(s) => periods.iter().position(|p| p.start == s && readable(&p)),
             None => periods.iter().rposition(|p| readable(&p)),
@@ -152,21 +192,9 @@ impl Workspace {
         let later = periods[index + 1..].iter().find(readable).map(|p| p.start.clone());
         let history = &periods[..index];
         let previous = history.last().filter(|p| !p.partial_start).and_then(|p| p.value);
-        let mut closed_before = Vec::new();
-        let mut compared = Vec::new();
-        for p in history.iter().rev().filter(|p| !p.partial_start) {
-            if p.rows == 0 {
-                closed_before.push(p.start.clone())
-            } else if let Some(v) = p.value {
-                compared.push((p, v))
-            }
-            if compared.len() == 8 {
-                break;
-            }
-        }
-        closed_before.reverse();
+        let (compared, closed_before) = comparison(history);
         let n = compared.len() as f64;
-        let typical = (compared.len() >= 4).then(|| compared.iter().map(|(_, v)| v).sum::<f64>() / n);
+        let typical = usual_level(&compared);
         let mut note = Note {
             grain: grain.into(),
             period: now.start.clone(),
@@ -229,6 +257,24 @@ impl Workspace {
         Ok(Some(note))
     }
 
+    pub fn save_note_csv(&self, name: &str, path: &std::path::Path) -> Result<()> {
+        use std::fmt::Write;
+        let (m, source) = self.analysis(name)?;
+        let date = m.date_column.as_deref().ok_or_else(|| crate::Error::Invalid("Choose a date column first.".into()))?;
+        let (_, periods) = self.note_periods(&source, date, &m.measure)?;
+        let mut csv = String::from("Start,End,Value,Entries,Usual level,Difference,Judged\r\n");
+        // Cents are enough for a spreadsheet; this also hides float noise like 5239.200000000001.
+        let number = |v: Option<f64>| v.map(|x| ((x * 100.).round() / 100.).to_string()).unwrap_or_default();
+        for (i, p) in periods.iter().enumerate() {
+            let typical = if p.readable() { usual_level(&comparison(&periods[..i]).0) } else { None };
+            let difference = typical.zip(p.value).map(|(base, v)| v - base);
+            write!(csv, "{},{},{},{},{},{},{}\r\n", csv_text(&p.start), csv_text(&p.end), number(p.value),
+                p.rows - p.blanks, number(typical), number(difference), if typical.is_some() { "yes" } else { "no" })
+                .expect("writing to a String");
+        }
+        Ok(std::fs::write(path, csv)?)
+    }
+
     /// Every category column, and the index of the one that says most about the gap.
     #[allow(clippy::too_many_arguments)]
     fn note_breakdowns(
@@ -280,5 +326,16 @@ impl Workspace {
             all.push(Breakdown { column: col.clone(), parts, more });
         }
         Ok((best, all))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn csv_text_guards_formula_prefixes_and_quotes_special_characters() {
+        for text in ["=1+1", "+1", "-1", "@x"] {
+            assert_eq!(super::csv_text(text), format!("'{text}"));
+        }
+        assert_eq!(super::csv_text("=a,\"b\""), "\"'=a,\"\"b\"\"\"");
     }
 }

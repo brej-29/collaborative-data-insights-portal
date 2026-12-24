@@ -6,8 +6,9 @@ mod example;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
-use ledger_core::{Check, DatasetInfo, Insights, Meaning, Note, Preview, Profile, Workspace};
+use ledger_core::{AppendReport, Check, DatasetInfo, Insights, Meaning, Note, Preview, Profile, Workspace};
 use tauri::Manager;
+use tauri_plugin_dialog::DialogExt;
 
 struct AppState {
     /// The error is kept so the window can open and say what is wrong.
@@ -47,6 +48,22 @@ async fn import_files(
             .collect())
     })
     .await
+}
+
+#[tauri::command]
+async fn append_file(state: tauri::State<'_, AppState>, name: String, path: PathBuf) -> Result<AppendReport, String> {
+    with_workspace(state, move |ws| ws.append_file(&name, &path)).await
+}
+
+#[tauri::command]
+async fn save_note_csv(state: tauri::State<'_, AppState>, window: tauri::WebviewWindow, name: String) -> Result<bool, String> {
+    let dialog = window.dialog().file().set_parent(&window).add_filter("CSV", &["csv"])
+        .set_file_name(format!("{name}.csv"));
+    let picked = tauri::async_runtime::spawn_blocking(move || dialog.blocking_save_file()).await.map_err(|e| e.to_string())?;
+    let Some(file) = picked else { return Ok(false) };
+    let path = file.into_path().map_err(|e| e.to_string())?;
+    with_workspace(state, move |ws| ws.save_note_csv(&name, &path)).await?;
+    Ok(true)
 }
 
 #[tauri::command]
@@ -150,6 +167,8 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             list_datasets,
             import_files,
+            append_file,
+            save_note_csv,
             preview_dataset,
             profile_dataset,
             dataset_insights,

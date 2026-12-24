@@ -41,6 +41,24 @@ fn coffee_shop() {
 
 #[test]
 #[ignore = "needs downloaded samples"]
+fn coffee_shop_in_two_exports_adds_up_to_the_whole() {
+    let text = std::fs::read_to_string(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../samples/coffee/index_1.csv")).unwrap();
+    let lines: Vec<_> = text.lines().collect();
+    let half = lines.len() / 2;
+    let dir = tempfile::tempdir().unwrap();
+    let (first, second) = (dir.path().join("index_1.csv"), dir.path().join("later.csv"));
+    std::fs::write(&first, lines[..half].join("\n")).unwrap();
+    std::fs::write(&second, [&lines[..1], &lines[half..]].concat().join("\n")).unwrap();
+    let ws = Workspace::open_in_memory().unwrap();
+    ws.import_file(&first).unwrap();
+    let added = ws.append_file("index_1", &second).unwrap();
+    assert_eq!(added.rows_added as usize, lines.len() - half);
+    assert_eq!(added.unreadable_cells, 0);
+    expect(&ws, "index_1", "2025-03-17", (3378.44, 2979.24, 2792.84, 109));
+}
+
+#[test]
+#[ignore = "needs downloaded samples"]
 fn gym_check_ins() {
     let (ws, c) = load("gym/checkin_checkout_history_updated.csv", "checkin_checkout_history_updated");
     assert_eq!((c.rows_total, c.meaning.date_column.as_deref()), (300_000, Some("checkin_time")));

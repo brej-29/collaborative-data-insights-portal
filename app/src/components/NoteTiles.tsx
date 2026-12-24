@@ -35,6 +35,18 @@ export function NoteTiles({ dataset, latest, check }: { dataset: string; latest:
     }
   }
 
+  async function saveCsv() {
+    setBusy(true);
+    setMessage("");
+    try {
+      if (await api.saveNoteCsv(dataset)) setMessage("CSV saved");
+    } catch (e) {
+      setMessage(String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function copy() {
     try {
       await navigator.clipboard.writeText([text.headline, ...text.details, ...text.asides, working].join("\n"));
@@ -80,6 +92,9 @@ export function NoteTiles({ dataset, latest, check }: { dataset: string; latest:
             </button>
             <button className="chip chip--outline chip--button" onClick={() => window.print()}>
               Print or save as PDF
+            </button>
+            <button className="chip chip--outline chip--button" disabled={busy} onClick={saveCsv}>
+              Save as CSV
             </button>
           </div>
         </div>
