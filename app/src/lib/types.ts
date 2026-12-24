@@ -182,3 +182,43 @@ export interface Breakdown {
   parts: { category: string; now: number; typical: number }[];
   more: number;
 }
+
+export type Provider = "off" | "ollama" | "openrouter" | "custom";
+export interface AiSettings {
+  provider: Provider;
+  baseUrl: string;
+  model: string;
+}
+export interface AiStatus {
+  settings: AiSettings;
+  hasKey: boolean;
+}
+export interface AiUsage {
+  limit: number | null;
+  remaining: number | null;
+  usedThisMonth: number | null;
+}
+export interface AskRequest {
+  from: string;
+  to: string;
+  filters: { column: string; values: string[] }[];
+  split_by: string | null;
+  compare_previous: boolean;
+}
+export interface AskAnswer {
+  request: AskRequest;
+  measure: string;
+  measureKind: string;
+  value: number | null;
+  rows: number;
+  split: { category: string; value: number }[];
+  previous: { from: string; to: string; value: number | null } | null;
+}
+export interface AskOutcome {
+  text: string;
+  wordedByAi: boolean;
+  refused: boolean;
+  answer: AskAnswer | null;
+  sent: string[];
+  cost: number;
+}

@@ -2,7 +2,7 @@ import { AskIcon, DataIcon, LogoMark, MoonIcon, SunIcon } from "./Icons";
 
 export type Theme = "light" | "dark";
 
-export function Rail({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () => void }) {
+export function Rail({ theme, onToggleTheme, onSettings }: { theme: Theme; onToggleTheme: () => void; onSettings: () => void }) {
   return (
     <nav className="rail" aria-label="Main">
       <div className="rail__logo">
@@ -11,7 +11,7 @@ export function Rail({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: ()
       <button className="rail__btn" aria-label="Data" aria-current="page">
         <DataIcon />
       </button>
-      <button className="rail__btn" aria-label="Ask (coming soon)" title="Ask (coming soon)" disabled>
+      <button className="rail__btn" aria-label="Asking questions: settings" title="Asking questions: settings" onClick={onSettings}>
         <AskIcon />
       </button>
       <button

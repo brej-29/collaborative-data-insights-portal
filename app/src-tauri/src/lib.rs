@@ -1,6 +1,7 @@
 //! The desktop shell: opens the user's workspace and exposes ledger-core to the UI as
 //! Tauri commands. Every command runs on a blocking thread so DuckDB never stalls the UI.
 
+pub mod ai;
 mod example;
 
 use std::path::PathBuf;
@@ -13,6 +14,8 @@ use tauri_plugin_dialog::DialogExt;
 struct AppState {
     /// The error is kept so the window can open and say what is wrong.
     workspace: Arc<Mutex<Result<Workspace, String>>>,
+    /// Which AI provider and model to use. Keys are in the OS credential store, not here.
+    ai_settings: PathBuf,
 }
 
 /// Run `f` against the workspace off the main thread, turning errors into text for the UI.
@@ -145,6 +148,108 @@ async fn remove_dataset(state: tauri::State<'_, AppState>, name: String) -> Resu
     with_workspace(state, move |ws| ws.remove_dataset(&name)).await
 }
 
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+struct AiStatus {
+    settings: ai::Settings,
+    has_key: bool,
+}
+
+fn ai_status(settings: ai::Settings) -> AiStatus {
+    let has_key = ai::key(&settings.provider).is_some();
+    AiStatus { settings, has_key }
+}
+
+async fn blocking<T: Send + 'static>(f: impl FnOnce() -> Result<T, String> + Send + 'static) -> Result<T, String> {
+    tauri::async_runtime::spawn_blocking(f).await.map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+async fn ai_settings(state: tauri::State<'_, AppState>) -> Result<AiStatus, String> {
+    let path = state.ai_settings.clone();
+    blocking(move || Ok(ai_status(ai::Settings::load(&path)))).await
+}
+
+/// Save the provider and model. A key, when given, goes to the OS credential store; "" removes it.
+#[tauri::command]
+async fn save_ai_settings(state: tauri::State<'_, AppState>, settings: ai::Settings, key: Option<String>) -> Result<AiStatus, String> {
+    let path = state.ai_settings.clone();
+    blocking(move || {
+        let saved = ai::Settings::load(&path);
+        let moved = settings.provider == ai::Provider::Custom && saved.base_url != settings.base_url;
+        match key {
+            Some(key) => ai::set_key(&settings.provider, key.trim())?,
+            // A key saved for one address is not sent to a different one.
+            None if moved => ai::set_key(&settings.provider, "")?,
+            None => {}
+        }
+        settings.save(&path)?;
+        Ok(ai_status(settings))
+    })
+    .await
+}
+
+#[tauri::command]
+async fn ai_models(state: tauri::State<'_, AppState>, settings: ai::Settings, key: Option<String>) -> Result<Vec<String>, String> {
+    let path = state.ai_settings.clone();
+    blocking(move || {
+        // A saved key only goes to the address it was saved with.
+        let saved = ai::Settings::load(&path);
+        let same_place = settings.provider != ai::Provider::Custom
+            || (saved.provider == ai::Provider::Custom && saved.base_url == settings.base_url);
+        let key = key.filter(|k| !k.is_empty()).or_else(|| if same_place { ai::key(&settings.provider) } else { None });
+        ai::models(&settings, key.as_deref())
+    })
+    .await
+}
+
+/// Opens OpenRouter in the browser and waits for the owner to approve a key with this spend limit.
+#[tauri::command]
+async fn openrouter_sign_in(state: tauri::State<'_, AppState>, limit: Option<f64>) -> Result<AiStatus, String> {
+    let path = state.ai_settings.clone();
+    blocking(move || {
+        let key = ai::openrouter_sign_in(limit)?;
+        ai::set_key(&ai::Provider::Openrouter, &key)?;
+        let mut settings = ai::Settings::load(&path);
+        settings.provider = ai::Provider::Openrouter;
+        settings.save(&path)?;
+        Ok(ai_status(settings))
+    })
+    .await
+}
+
+#[tauri::command]
+async fn openrouter_usage() -> Result<ai::Usage, String> {
+    blocking(|| ai::openrouter_usage(&ai::key(&ai::Provider::Openrouter).ok_or("Not signed in to OpenRouter.")?)).await
+}
+
+/// A plain-English question. The engine computes the answer; the model only reads and words it.
+#[tauri::command]
+async fn ask_question(state: tauri::State<'_, AppState>, name: String, question: String) -> Result<ai::Outcome, String> {
+    let settings = ai::Settings::load(&state.ai_settings);
+    if settings.provider == ai::Provider::Off || settings.model.is_empty() {
+        return Err("Choose an AI provider and model in Settings first.".into());
+    }
+    let context = {
+        let name = name.clone();
+        with_workspace(state.clone(), move |ws| ws.ask_context(&name)).await?
+    };
+    let workspace = Arc::clone(&state.workspace);
+    blocking(move || {
+        let key = ai::key(&settings.provider);
+        ai::ask(
+            &context,
+            &question,
+            |system, user| ai::chat(&settings, key.as_deref(), system, user),
+            |request| {
+                let ws = workspace.lock().map_err(|_| "workspace lock poisoned".to_string())?;
+                ws.as_ref().map_err(Clone::clone)?.answer(&name, request).map_err(|e| e.to_string())
+            },
+        )
+    })
+    .await
+}
+
 pub fn run() {
     tauri::Builder::default()
         // Only one copy can hold the data file, so a second start brings the first window forward.
@@ -161,7 +266,8 @@ pub fn run() {
             let file = dir.join("workspace.duckdb");
             let workspace =
                 Workspace::open(&file).map_err(|e| format!("Could not open your data at {}. {e}", file.display()));
-            app.manage(AppState { workspace: Arc::new(Mutex::new(workspace)) });
+            let ai_settings = app.path().app_config_dir()?.join("ai.json");
+            app.manage(AppState { workspace: Arc::new(Mutex::new(workspace)), ai_settings });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -178,7 +284,13 @@ pub fn run() {
             dataset_note,
             import_example,
             set_title_bar,
-            remove_dataset
+            remove_dataset,
+            ai_settings,
+            save_ai_settings,
+            ai_models,
+            openrouter_sign_in,
+            openrouter_usage,
+            ask_question
         ])
         .run(tauri::generate_context!())
         .expect("error while running Ledgerlight");

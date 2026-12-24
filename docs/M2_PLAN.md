@@ -42,8 +42,9 @@ engine can run, and puts the engine's numbers into words.
 
 1. The model gets the question and a summary of the dataset: the column roles, the date range, and
    category names from columns that are not private. No rows, no private columns.
-2. The model replies with a small JSON request from a fixed set: which period(s), an optional
-   category filter, an optional "split by" column, and what to compare with (previous, usual, none).
+2. The model replies with a small JSON request from a fixed set: the dates (or any day of a week,
+   which the engine turns into Monday to Sunday), optional category filters, an optional "split by"
+   column, and whether to add the same length of time just before.
 3. Rust checks the request (known columns only, private columns refused, valid dates) and the engine
    computes the table.
 4. The model writes one to three sentences from that table only. The app checks that every number
@@ -53,7 +54,12 @@ engine can run, and puts the engine's numbers into words.
 ### Checks
 
 - Unit tests with a fake model: request validation, private columns refused, number check.
-- An evaluation set on the example bakery file (questions with expected answers), run against any
-  provider from the command line, reporting how many answers are exactly right.
+- An evaluation set on the example bakery file (`app/src-tauri/eval/bakery.json`, answers from
+  pandas), run against any provider with `cargo run --release -p ledgerlight --example ai_eval`.
+
+| Model (run on 24 Dec 2026) | Right | Notes |
+|---|---|---|
+| qwen2.5:7b on Ollama | 15 of 16 | Missed one: used a single day for "the week of 29 June" |
+| Hosted models through OmniRoute | not run | The service listed no models |
 
 Not in this build: chat history, charts drawn by AI, answers across several datasets.

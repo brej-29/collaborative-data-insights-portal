@@ -6,6 +6,7 @@ import { healthIssues } from "../lib/health";
 import { reportLines } from "../lib/note";
 import { amount, buildStory, percent, periodName, signedAmount, type Story } from "../lib/story";
 import type { Check, DatasetInfo, Insights, Move, Note, Preview, Profile } from "../lib/types";
+import { AskTile } from "./AskTile";
 import { CheckPanel } from "./CheckPanel";
 import { CountUp } from "./CountUp";
 import { Highlighted, NoteTiles } from "./NoteTiles";
@@ -22,7 +23,7 @@ interface Loaded {
   check: Check;
 }
 
-export function DatasetView({ dataset, onRowsAdded }: { dataset: DatasetInfo; onRowsAdded: (name: string, rows: number) => void }) {
+export function DatasetView({ dataset, onRowsAdded, onSettings }: { dataset: DatasetInfo; onRowsAdded: (name: string, rows: number) => void; onSettings: () => void }) {
   const [data, setData] = useState<Loaded | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
@@ -105,6 +106,7 @@ export function DatasetView({ dataset, onRowsAdded }: { dataset: DatasetInfo; on
         </button>
       </div>
       {note && <NoteTiles dataset={dataset.name} latest={note} check={check} />}
+      {check.meaning.dateColumn && <AskTile dataset={dataset.name} order={n++} onSettings={onSettings} />}
       {insights && story ? (
         <>
           {note && <h2 className="section-title">The longer view</h2>}

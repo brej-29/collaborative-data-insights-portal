@@ -1021,3 +1021,56 @@ button {
     break-inside: avoid;
   }
 }
+
+/* Asking questions */
+.field {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--mut);
+  border-radius: 12px;
+  background: var(--tile);
+  color: var(--ink);
+  font: inherit;
+}
+
+.ask {
+  display: grid;
+  gap: 14px;
+}
+
+.ask__form {
+  display: flex;
+  gap: 10px;
+}
+
+.ask__form .field {
+  flex: 1;
+}
+
+.ask__sent {
+  white-space: pre-wrap;
+  font-size: 12px;
+  max-height: 220px;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--chip);
+  color: var(--ink);
+}
+
+.settings {
+  width: min(760px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.settings::backdrop {
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.settings .check {
+  display: grid;
+}

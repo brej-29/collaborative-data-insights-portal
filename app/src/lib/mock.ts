@@ -1,7 +1,7 @@
 // A stand-in backend for working on the UI in a browser. It serves a small made-up
 // bakery dataset so every screen can be seen without the desktop shell.
 import type { Api } from "./api";
-import type { Check, DatasetInfo, Insights, Meaning, Note, Preview, Profile } from "./types";
+import type { AiStatus, Check, DatasetInfo, Insights, Meaning, Note, Preview, Profile } from "./types";
 
 const stores = ["Riverside", "Harbor", "Old Town", "Online"];
 const products = ["Sourdough", "Croissant", "Baguette", "Cinnamon bun", "Rye loaf"];
@@ -62,7 +62,29 @@ const checkOf = (m: Meaning): Check => ({
 });
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+let ai: AiStatus = { settings: { provider: "off", baseUrl: "", model: "" }, hasKey: false };
+
 export const mockApi: Api = {
+  async aiSettings() {
+    return ai;
+  },
+  async saveAiSettings(settings, key) {
+    ai = { settings, hasKey: key === undefined ? ai.hasKey : key !== "" };
+    return ai;
+  },
+  async aiModels(settings) {
+    if (settings.provider === "ollama") return ["llama3.2:3b", "qwen2.5:7b"];
+    return [];
+  },
+  async openrouterSignIn() {
+    throw new Error("Open Ledgerlight on the desktop to sign in.");
+  },
+  async openrouterUsage() {
+    return { limit: null, remaining: null, usedThisMonth: null };
+  },
+  async ask() {
+    throw new Error("Open Ledgerlight on the desktop to ask questions.");
+  },
   async appendFile(name) {
     const target = datasets.find((d) => d.name === name);
     if (!target || target.rows !== bakery.rows) throw new Error("This sample has already been added.");

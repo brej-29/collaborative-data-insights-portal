@@ -1,4 +1,4 @@
-import type { Check, DatasetInfo, ImportResult, Insights, Meaning, Note, Preview, Profile } from "./types";
+import type { AiSettings, AiStatus, AiUsage, AskOutcome, Check, DatasetInfo, ImportResult, Insights, Meaning, Note, Preview, Profile } from "./types";
 import { mockApi } from "./mock";
 
 /** True inside the desktop app; false in a plain browser (`npm run dev`), where a mock backend is used. */
@@ -10,6 +10,12 @@ async function call<T>(cmd: string, args?: Record<string, unknown>): Promise<T> 
 }
 
 export interface Api {
+  aiSettings(): Promise<AiStatus>;
+  saveAiSettings(settings: AiSettings, key?: string): Promise<AiStatus>;
+  aiModels(settings: AiSettings, key?: string): Promise<string[]>;
+  openrouterSignIn(limit: number | null): Promise<AiStatus>;
+  openrouterUsage(): Promise<AiUsage>;
+  ask(name: string, question: string): Promise<AskOutcome>;
   appendFile(name: string, path: string): Promise<{ rowsAdded: number; unreadableCells: number; overlapDates: string[] }>;
   saveNoteCsv(name: string): Promise<boolean>;
   listDatasets(): Promise<DatasetInfo[]>;
@@ -31,6 +37,12 @@ export interface Api {
 }
 
 const desktopApi: Api = {
+  aiSettings: () => call("ai_settings"),
+  saveAiSettings: (settings, key) => call("save_ai_settings", { settings, key }),
+  aiModels: (settings, key) => call("ai_models", { settings, key }),
+  openrouterSignIn: (limit) => call("openrouter_sign_in", { limit }),
+  openrouterUsage: () => call("openrouter_usage"),
+  ask: (name, question) => call("ask_question", { name, question }),
   appendFile: (name, path) => call("append_file", { name, path }),
   saveNoteCsv: (name) => call("save_note_csv", { name }),
   listDatasets: () => call("list_datasets"),

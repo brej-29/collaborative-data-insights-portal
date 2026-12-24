@@ -697,3 +697,72 @@ fn example_imports_use_fresh_directories_and_clean_up() {
     }
     assert_eq!(std::fs::read_to_string(shared).unwrap(), "existing file");
 }
+
+fn bakery() -> Workspace {
+    let path = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../src-tauri/example/Example bakery.csv");
+    let ws = Workspace::open_in_memory().unwrap();
+    ws.import_file(&path).unwrap();
+    ws
+}
+
+fn ask(from: &str, to: &str, filters: &[(&str, &[&str])], split: Option<&str>, previous: bool) -> ledger_core::Request {
+    ledger_core::Request {
+        from: from.into(),
+        to: to.into(),
+        week_of: None,
+        filters: filters.iter().map(|(c, v)| ledger_core::Filter { column: (*c).into(), values: v.iter().map(|s| s.to_string()).collect() }).collect(),
+        split_by: split.map(Into::into),
+        compare_previous: previous,
+    }
+}
+
+// Expected numbers come from app/src-tauri/eval/bakery.json, worked out with pandas.
+#[test]
+fn questions_are_answered_by_the_engine() {
+    let ws = bakery();
+    let a = ws.answer("example_bakery", &ask("2026-06-29", "2026-07-05", &[], None, true)).unwrap();
+    close(a.value.unwrap(), 5239.2);
+    close(a.previous.as_ref().unwrap().value.unwrap(), 6765.25);
+    assert_eq!(a.previous.unwrap().from, "2026-06-22");
+    let a = ws.answer("example_bakery", &ask("2026-05-01", "2026-05-31", &[("product", &["Sourdough"])], None, false)).unwrap();
+    close(a.value.unwrap(), 8645.0);
+    let a = ws.answer("example_bakery", &ask("2026-03-01", "2026-03-31", &[("store", &["Old Town"])], Some("product"), true)).unwrap();
+    let got: Vec<_> = a.split.iter().map(|p| (p.category.as_str(), (p.value * 100.).round() / 100.)).collect();
+    assert_eq!(got[0], ("Sourdough", 2203.5));
+    assert_eq!(got.len(), 5);
+    assert_eq!(a.previous.unwrap().from, "2026-02-01", "a whole month is compared with the month before");
+}
+
+#[test]
+fn questions_cannot_reach_private_or_unknown_columns() {
+    let ws = bakery();
+    let mut m = ws.check("example_bakery").unwrap().meaning;
+    m.categories.retain(|c| c != "store");
+    m.personal.push("store".into());
+    ws.confirm("example_bakery", &m).unwrap();
+    for request in [ask("2026-01-01", "2026-01-31", &[], Some("store"), false), ask("2026-01-01", "2026-01-31", &[("store", &["Harbor"])], None, false),
+        ask("2026-01-01", "2026-01-31", &[], Some("customer"), false)] {
+        assert!(ws.answer("example_bakery", &request).is_err(), "{request:?}");
+    }
+    let context = ws.ask_context("example_bakery").unwrap();
+    assert!(context.columns.iter().all(|(c, _)| c != "store"));
+    assert!(!format!("{context:?}").contains("Harbor"), "private values are not described");
+    assert_eq!(context.latest_week, Some(("2026-06-29".into(), "2026-07-05".into())));
+}
+
+#[test]
+fn the_engine_works_out_which_week_a_day_is_in() {
+    let ws = bakery();
+    let request = ledger_core::Request { week_of: Some("2026-07-02".into()), ..ask("", "", &[], None, true) };
+    let a = ws.answer("example_bakery", &request).unwrap();
+    assert_eq!((a.request.from.as_str(), a.request.to.as_str()), ("2026-06-29", "2026-07-05"));
+    close(a.value.unwrap(), 5239.2);
+    close(a.previous.unwrap().value.unwrap(), 6765.25);
+}
+
+#[test]
+fn unreadable_question_dates_are_refused() {
+    let ws = bakery();
+    assert!(ws.answer("example_bakery", &ask("last week", "2026-01-31", &[], None, false)).is_err());
+    assert!(ws.answer("example_bakery", &ask("2026-02-01", "2026-01-31", &[], None, false)).is_err());
+}

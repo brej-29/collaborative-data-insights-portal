@@ -1,5 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
+import { AiSettings } from "./components/AiSettings";
 import { DatasetView } from "./components/DatasetView";
 import { EmptyState } from "./components/EmptyState";
 import { PlusIcon } from "./components/Icons";
@@ -24,6 +25,7 @@ export function App() {
   const [dragging, setDragging] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [removing, setRemoving] = useState(false);
+  const [settings, setSettings] = useState(false);
 
   useEffect(() => setRemoving(false), [selected]);
 
@@ -115,7 +117,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div className="shell">
         <div className="shell__glow" />
-        <Rail theme={theme} onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")} />
+        <Rail theme={theme} onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")} onSettings={() => setSettings(true)} />
         <main className="main">
           {fatal ? (
             <section className="tile" role="alert" style={{ margin: "auto", maxWidth: 560 }}>
@@ -170,13 +172,14 @@ export function App() {
                 )}
                 {!inDesktop && <span className="chip">Browser preview · sample data</span>}
               </header>
-              <DatasetView key={current.name} dataset={current} onRowsAdded={(name, rows) =>
+              <DatasetView key={current.name} dataset={current} onSettings={() => setSettings(true)} onRowsAdded={(name, rows) =>
                 setDatasets((list) => list?.map((d) => d.name === name ? { ...d, rows: d.rows + rows } : d) ?? null)
               } />
             </>
           )}
         </main>
       </div>
+      {settings && <AiSettings onClose={() => setSettings(false)} />}
       <AnimatePresence>
         {dragging && (
           <motion.div
